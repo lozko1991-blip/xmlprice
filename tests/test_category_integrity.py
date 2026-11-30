@@ -961,5 +961,95 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(rules_yav['200042231']['status'], 'NO_EVA_CATEGORY')  # Военная форма
         self.assertEqual(rules_yav['200040863']['status'], 'NO_EVA_CATEGORY')  # Ролеты
 
+    def test_supplier_1300_category_mapping_integrity(self):
+        """Supplier 1300 (Sonechko) must have complete, verified category mapping under EVA (101 rules)."""
+        csv_path = os.path.join(os.path.dirname(__file__), '..', 'docs', 'eva_category_mapping.csv')
+        rules_1300 = {}
+        with open(csv_path, 'r', encoding='utf-8') as f:
+            reader = csv.DictReader(f)
+            for r in reader:
+                if r.get('supplier') == '1300' and r.get('cat_id') != '1300':
+                    rules_1300[r['cat_id']] = r
+
+        self.assertEqual(len(rules_1300), 101, f"Supplier 1300 must have exactly 101 rules, got {len(rules_1300)}")
+
+        # Verify key base categories
+        self.assertEqual(rules_1300['1300132409354']['eva_id'], '104056')  # Товари для дому та саду -> Органайзери
+        self.assertEqual(rules_1300['1300132409358']['eva_id'], '112356')  # Сезонний товар -> Світлодіодні гірлянди
+        self.assertEqual(rules_1300['1300132409363']['eva_id'], '119658')  # PowerBank -> Універсальні мобільні батареї
+        self.assertEqual(rules_1300['1300132409364']['eva_id'], '100911')  # Все для кухні -> Харчові контейнери
+        self.assertEqual(rules_1300['1300132409365']['eva_id'], '117906')  # Електроніка -> Тримачі
+        self.assertEqual(rules_1300['1300132412823']['eva_id'], '122804')  # Дитячий світ -> Сюжетно-рольові набори
+        self.assertEqual(rules_1300['1300132413062']['eva_id'], '116273')  # Спорт -> Електричні масажери
+
+        # Verify legitimate unmapped base categories
+        self.assertEqual(rules_1300['1300132409361']['status'], 'NO_EVA_CATEGORY')  # Мисливство та Рибалка
+        self.assertEqual(rules_1300['1300132409362']['status'], 'NO_EVA_CATEGORY')  # Автотовари та важкий інструмент
+        self.assertEqual(rules_1300['1300132409366']['status'], 'NO_EVA_CATEGORY')  # Ігрові девайси для ПК
+
+        # Verify high-value virtual categories
+        self.assertEqual(rules_1300['1300122876']['eva_id'], '122876')  # Фени та фени-щітки
+        self.assertEqual(rules_1300['1300121456']['eva_id'], '121456')  # Блендери
+        self.assertEqual(rules_1300['1300121458']['eva_id'], '121458')  # Електрочайники
+        self.assertEqual(rules_1300['1300122868']['eva_id'], '122868')  # Аерофритюрниці
+        self.assertEqual(rules_1300['1300122255']['eva_id'], '122255')  # Вентилятори
+        self.assertEqual(rules_1300['1300110856']['eva_id'], '110856')  # Відпарювачі
+        self.assertEqual(rules_1300['1300116270']['eva_id'], '116270')  # Ліхтарі
+
+    def test_supplier_1300_category_resolver(self):
+        """Verify that catch-all umbrella items of supplier 1300 resolve to accurate EVA categories."""
+        from masterevaxml import resolve_supplier_1300_category
+
+        # Beauty & Care
+        self.assertEqual(resolve_supplier_1300_category("Професійний фен для волосся Gemei GM-1765"), "1300122876")
+        self.assertEqual(resolve_supplier_1300_category("Плойка для волос Geemy GM 2815"), "1300104116")
+        self.assertEqual(resolve_supplier_1300_category("Машинка для стрижки волосся VGR V-055"), "1300104154")
+        self.assertEqual(resolve_supplier_1300_category("Електробритва чоловіча бездротова VGR V-326"), "1300104153")
+        self.assertEqual(resolve_supplier_1300_category("Електрична зубна щітка Shuke SK-601 з 4 насадками"), "1300100833")
+        self.assertEqual(resolve_supplier_1300_category("Спонж для макіяжу у футлярі Beauty Blender"), "1300101707")
+        self.assertEqual(resolve_supplier_1300_category("Воскоплав баночний Pro-Wax 100"), "1300100820")
+        self.assertEqual(resolve_supplier_1300_category("Фрезер для манікюру та педикюру Nail Master"), "1300103704")
+
+        # Kitchen
+        self.assertEqual(resolve_supplier_1300_category("Заглибний блендер 4в1 Zepline ZP-073 1500Вт"), "1300121456")
+        self.assertEqual(resolve_supplier_1300_category("Скляний електрочайник Zepline ZP-991 2.0Л"), "1300121458")
+        self.assertEqual(resolve_supplier_1300_category("Електрична м’ясорубка Rainberg RB-2271"), "1300122805")
+        self.assertEqual(resolve_supplier_1300_category("Крапельна кавоварка Rainberg RB-613"), "1300121557")
+        self.assertEqual(resolve_supplier_1300_category("Кавомолка електрична Crownberg CB-692"), "1300104068")
+        self.assertEqual(resolve_supplier_1300_category("Аерофритюрниця мультипіч Zepline ZP-00343 на 13 л"), "1300122868")
+        self.assertEqual(resolve_supplier_1300_category("Вакууматор для продуктів Freshpack Pro"), "1300121459")
+        self.assertEqual(resolve_supplier_1300_category("Сковорода антипригарна алюмінієва 24 см"), "1300100933")
+        self.assertEqual(resolve_supplier_1300_category("Набір каструль 12 предметів з нержавіючої сталі"), "1300113858")
+        self.assertEqual(resolve_supplier_1300_category("Термос металевий харчовий 1 л"), "1300113755")
+
+        # Home & Climate
+        self.assertEqual(resolve_supplier_1300_category("Підлоговий вентилятор Rainberg RB-1801"), "1300122255")
+        self.assertEqual(resolve_supplier_1300_category("Ручний відпарювач для одягу Hoffen"), "1300110856")
+        self.assertEqual(resolve_supplier_1300_category("Машинка від катишків Gemei GM-230"), "1300104404")
+        self.assertEqual(resolve_supplier_1300_category("Зволожувач повітря mini usb humidifier"), "1300104264")
+        self.assertEqual(resolve_supplier_1300_category("Електрична сушарка для взуття"), "1300103352")
+        self.assertEqual(resolve_supplier_1300_category("Світлодіодна гірлянда штора 3x3 м"), "1300112356")
+        self.assertEqual(resolve_supplier_1300_category("Троянда в колбі з LED підсвічуванням нічник"), "1300102253")
+
+        # Electronics & Gadgets
+        self.assertEqual(resolve_supplier_1300_category("Power Bank Inkax 20000mAh"), "1300119658")
+        self.assertEqual(resolve_supplier_1300_category("Бездротові Bluetooth навушники TWS F9"), "1300122717")
+        self.assertEqual(resolve_supplier_1300_category("Смарт-годинник Smart Watch Series 8"), "1300122706")
+        self.assertEqual(resolve_supplier_1300_category("Штатив трипод для смартфона Q515"), "1300117906")
+        self.assertEqual(resolve_supplier_1300_category("Автомобільний бездротовий пилосос"), "1300122267")
+        self.assertEqual(resolve_supplier_1300_category("Акумуляторний ліхтар світлодіодний"), "1300116270")
+
+        # Sport & Kids
+        self.assertEqual(resolve_supplier_1300_category("М'язовий масажер Fascial Gun"), "1300116273")
+        self.assertEqual(resolve_supplier_1300_category("Дитячий магнітний конструктор 66 деталей"), "1300105338")
+        self.assertEqual(resolve_supplier_1300_category("3D ручка акумуляторна з трафаретом"), "1300117854")
+
+    def test_supplier_1300_virtual_categories_protected(self):
+        """Supplier 1300 virtual categories must not be pruned by is_thin_category."""
+        from masterevaxml import is_thin_category, _SUPPLIER_1300_VIRTUAL_CATEGORIES
+        self.assertEqual(len(_SUPPLIER_1300_VIRTUAL_CATEGORIES), 88)
+        for v_id in _SUPPLIER_1300_VIRTUAL_CATEGORIES:
+            self.assertFalse(is_thin_category(v_id, 1, is_parent=False), f"Virtual category {v_id} was pruned by is_thin_category")
+
 if __name__ == '__main__':
     unittest.main()
