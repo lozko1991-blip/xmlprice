@@ -9,6 +9,7 @@ __pycache__/
 Masterevanew.xml
 
 # Analysis & backup scratch files
+scratch/
 masterevaxml_BACKUP*.py
 top15_yavshoke.txt
 top30_categories.xlsx

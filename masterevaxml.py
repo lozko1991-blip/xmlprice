@@ -1001,15 +1001,29 @@ _SUPPLIER_1100_VIRTUAL_CATEGORIES = {
     '1100122723': 'Стилуси і аксесуари',
     '1100122879': 'Акупунктурні товари та механічні масажери',
     '1100122918': 'Жіночі сумки',
+    '1100112110': 'Статуетки',
+    '1100100333': 'Заколки для волосся',
+    '1100101136': 'Губки кухонні',
+    '1100111752': 'Поясна сумка (бананка)',
+    '1100115804': 'Упори для віджимань',
+    '1100121267': 'Складані меблі',
+    '1100105920': 'Намети, тунелі',
+    '1100105924': 'Антистрес',
+    '1100120714': 'Іграшкова зброя',
+    '1100118308': 'Папір офісний',
+    '1100123035': 'Жувальні цукерки',
+    '1100100292': 'Майка жіноча, футболки для дому',
+    '1100101564': 'Гребінці для волосся',
+    '1100122945': 'Труси чоловічі',
+    '1100122925': 'Портативний душ',
+    '1100100212': 'Крем для тіла',
 }
 
 def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
     n = (name or "").lower()
-    d = (desc or "").lower()
-    text = f"{n} {d}"
 
     # 1. Посуд для напоїв: Чашки, кружки
-    if ('чашк' in n or 'кружк' in n) and not ('лопатк' in n or 'підставк' in n and 'для' not in n):
+    if ('чашк' in n or 'круж' in n) and not ('лопатк' in n or 'підставк' in n and 'для' not in n):
         if 'термокружк' in n or 'термочашк' in n or 'термос' in n:
             return '1100113755'
         return '1100100943'
@@ -1032,26 +1046,26 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
             return '1100100994'
         return '1100101013'
 
-    # 3. Обробні дошки
+    # 3. Обробні дошки та спортивні упори
     if 'доска' in n or 'дошка' in n or 'досточка' in n:
         if 'магнитная' in n or 'магнітна' in n:
             return '1100112105'
         if 'для отжиманий' in n or 'для віджимань' in n:
-            return '1100122315' if '1100122315' in _SUPPLIER_1100_VIRTUAL_CATEGORIES else '110000717'
+            return '1100115804'
         return '1100100984'
 
-    # 4. Тертки, овочерізки, овочечистки
+    # 4. Тертки, овочерізки, овочечистки, машинки від кісточок
     if 'овощечистк' in n or 'овочечистк' in n or 'пиллер' in n or 'экономка' in n:
         return '1100101014'
-    if 'терк' in n or 'тертк' in n or 'овощерезк' in n or 'овочерізк' in n or 'слайсер' in n:
+    if 'терк' in n or 'тертк' in n or 'овощерезк' in n or 'овочерізк' in n or 'слайсер' in n or 'тендерайзер' in n or 'для косточек' in n or 'для кісточок' in n or 'пресс для' in n or 'прес для' in n:
         if 'для стоп' in n or 'для ног' in n or 'для ніг' in n or 'для пят' in n:
             return '1100122879'
         return '1100105454'
 
     # 5. Кухарське приладдя
-    if 'лопатк' in n or 'половник' in n or 'ополоник' in n or 'шумовк' in n or 'кист' in n and 'кулинар' in n or 'пенз' in n and 'кулінар' in n or 'щипцы' in n or 'щипці' in n or 'вінчик' in n or 'венчик' in n:
+    if 'лопатк' in n or 'половник' in n or 'ополоник' in n or 'шумовк' in n or 'кист' in n and 'кулинар' in n or 'пенз' in n and 'кулінар' in n or 'щипцы' in n or 'щипці' in n or 'вінчик' in n or 'венчик' in n or 'шпажк' in n or 'ложка для' in n:
         return '1100113657'
-    if ('дуршлаг' in n or 'друшляк' in n or 'сито' in n or 'ситечк' in n) and ('термос' not in n and 'термокружк' not in n and 'чайник' not in n and 'заварник' not in n):
+    if ('дуршлаг' in n or 'друшляк' in n or 'сито' in n or 'ситечк' in n or 'фильтр для мытья' in n or 'фільтр для миття' in n) and ('термос' not in n and 'термокружк' not in n and 'чайник' not in n and 'заварник' not in n):
         return '1100101035'
     if 'таймер' in n and ('кухон' in n or 'яйцо' in n or 'яйц' in n or 'хвилин' in n or 'минут' in n):
         return '1100104402'
@@ -1063,21 +1077,21 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
         return '1100113858'
     if 'крышк' in n or 'кришк' in n or 'крышек' in n or 'кришок' in n:
         return '1100100995'
-    if 'ланч-бокс' in n or 'ланчбокс' in n or 'lunch' in n or 'контейнер для' in n or 'емкость для хранени' in n or 'ємність для зберіган' in n:
+    if 'ланч-бокс' in n or 'ланчбокс' in n or 'lunch' in n or 'контейнер для' in n or 'емкость для хранени' in n or 'ємність для зберіган' in n or 'судоч' in n:
         if 'детский' in n or 'дитяч' in n:
             return '1100101217'
         return '1100100911'
-    if 'форма для выпечк' in n or 'форма для випічк' in n or 'форма для запекан' in n or 'форма для запікан' in n or 'пасок' in n or 'силиконовый конверт' in n or 'силіконовий конверт' in n or 'коврик для выпечк' in n or 'килимок для випічк' in n or 'для печень' in n or 'для печива' in n:
+    if 'форма для выпечк' in n or 'форма для випічк' in n or 'форма для запекан' in n or 'форма для запікан' in n or 'пасок' in n or 'силиконовый конверт' in n or 'силіконовий конверт' in n or 'коврик для выпечк' in n or 'килимок для випічк' in n or 'для печень' in n or 'для печива' in n or 'формочек для' in n:
         return '1100114003'
-    if 'форма для льд' in n or 'форма для льоду' in n or 'форма для яиц' in n or 'форма для яєць' in n or 'для варки яиц' in n or 'для варіння яєць' in n or 'для жарки яиц' in n or 'для смаження яєць' in n:
+    if 'форма для льд' in n or 'форма для льоду' in n or 'форма для яиц' in n or 'форма для яєць' in n or 'для варки яиц' in n or 'для варіння яєць' in n or 'для жарки яиц' in n or 'для смаження яєць' in n or 'ice cube' in n:
         return '1100113707'
-    if 'солонк' in n or 'перечниц' in n or 'мельница для специй' in n or 'млин для спецій' in n or 'перцемолк' in n or 'для специй' in n or 'для спецій' in n:
+    if 'солонк' in n or 'перечниц' in n or 'мельница для специй' in n or 'млин для спецій' in n or 'перцемолк' in n or 'для специй' in n or 'для спецій' in n or 'соусниц' in n:
         return '1100101077'
     if 'бутылка для масла' in n or 'пляшка для олії' in n or 'дозатор для масла' in n or 'дозатор для олії' in n or 'для уксуса' in n or 'для оцту' in n:
         return '1100100920'
     if 'сушилк' in n and ('посуд' in n or 'тарелок' in n or 'тарілок' in n) or 'органайзер для посуд' in n or 'підставка для столових' in n:
         return '1100113702'
-    if 'мерный стакан' in n or 'мірний стакан' in n or 'весы' in n and 'кухон' in n or 'ваги' in n and 'кухон' in n or 'кантер' in n:
+    if 'мерный стакан' in n or 'мірний стакан' in n or 'мерная ложк' in n or 'мірна ложк' in n or 'мерных лож' in n or 'весы' in n and 'кухон' in n or 'ваги' in n and 'кухон' in n or 'кантер' in n:
         return '1100101008'
 
     # 7. Бар та напої
@@ -1089,22 +1103,20 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
         return '1100100946'
     if 'камни для виски' in n or 'камені для віскі' in n or 'whiskey stones' in n:
         return '1100114012'
-    if 'пробка для бутылк' in n or 'пробка для пляшк' in n or 'пробка-дозатор' in n or 'гейзер' in n or 'трубочки для коктейл' in n:
+    if 'пробка для бутылк' in n or 'пробка для пляшк' in n or 'пробка-дозатор' in n or 'гейзер' in n or 'трубочки для коктейл' in n or 'лейка складная' in n or 'лійка складн' in n:
         return '1100113807'
     if 'штопор' in n or 'открывалка' in n or 'відкривачка' in n:
         return '1100101046'
-    if 'фляг' in n or 'фляжк' in n:
-        return '1100113805'
-    if 'шейкер' in n or 'набор для бара' in n or 'набір для бару' in n or 'барный набор' in n or 'барний набір' in n:
+    if 'фляг' in n or 'фляжк' in n or 'шейкер' in n or 'набор для бара' in n or 'набір для бару' in n or 'барный набор' in n or 'барний набір' in n:
         return '1100113805'
     if 'термос' in n or 'термокружк' in n or 'термочашк' in n or 'термобутылк' in n or 'термопляшк' in n:
         return '1100113755'
-    if 'бутылка для воды' in n or 'пляшка для води' in n or 'бутылочка для воды' in n or 'my bottle' in n:
+    if 'бутылка для воды' in n or 'пляшка для води' in n or 'бутылочка для воды' in n or 'my bottle' in n or 'бутылка распылитель' in n or 'пляшка розпилювач' in n:
         return '1100100919'
     if 'поднос' in n or 'піднос' in n or 'столик для завтрака' in n or 'столик поднос' in n or 'столик для сніданку' in n:
         return '1100100952'
 
-    # 8. Домашній текстиль, капці, маски для сну
+    # 8. Домашній текстиль, капці, маски для сну, одяг
     if 'подушк' in n:
         return '1100100879'
     if 'фартук' in n or 'фартух' in n or 'передник' in n:
@@ -1122,7 +1134,7 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
     if 'плед' in n or 'покрывал' in n or 'покривал' in n or 'одеяло' in n or 'ковдра' in n:
         return '1100100879'
     if 'килим' in n or 'коврик' in n or 'підстилк' in n or 'подстилк' in n:
-        if 'пляжн' in n or 'антипесок' in n or 'антипісок' in n or 'пікнік' in n or 'пикник' in n:
+        if 'пляжн' in n or 'антипесок' in n or 'антипісок' in n or 'пікнік' in n or 'пикник' in n or 'сидушка' in n:
             return '1100121261'
         return '1100112103'
     if 'кигуруми' in n or 'кігурумі' in n or 'піжам' in n or 'пижам' in n:
@@ -1131,33 +1143,37 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
         if 'женск' in n or 'жіноч' in n:
             return '1100100290'
         return '1100100349'
+    if 'футболк' in n or 'майк' in n:
+        return '1100100292'
+    if 'трусы' in n or 'труси' in n:
+        return '1100122945'
     if 'зонт' in n or 'парасол' in n or 'дождевик' in n or 'дощовик' in n:
         return '1100100341'
 
-    # 9. Освітлення, гірлянди, ліхтарі
+    # 9. Освітлення, гірлянди, ліхтарі, годинники-нічники
     if 'гірлянд' in n or 'гирлянд' in n:
         return '1100112356'
-    if 'ночник' in n or 'нічник' in n or 'проектор звезд' in n or 'проектор зорян' in n or 'лайткуб' in n:
+    if 'ночник' in n or 'нічник' in n or 'проектор звезд' in n or 'проектор зорян' in n or 'лайткуб' in n or 'будильник' in n or 'часы настольные' in n or 'годинник настільний' in n or 'led clock' in n or 'white clock' in n or 'часы в виде цифр' in n:
         return '1100102253'
-    if 'настольная лампа' in n or 'настільна лампа' in n or 'лампа для чтени' in n or 'usb лампа' in n:
+    if 'настольная лампа' in n or 'настільна лампа' in n or 'лампа для чтени' in n or 'usb лампа' in n or 'лампа настольная' in n:
         return '1100117861'
-    if 'фонар' in n or 'ліхтар' in n or 'прожектор' in n:
+    if 'фонар' in n or 'ліхтар' in n or 'прожектор' in n or 'подсветка' in n or 'підсвітка' in n:
         return '1100116270'
-    if 'светодиодная лент' in n or 'світлодіодна стрічк' in n or 'led лент' in n or 'led стрічк' in n:
+    if 'светодиодная лент' in n or 'світлодіодна стрічк' in n or 'led лент' in n or 'led стрічк' in n or 'led 5050' in n:
         return '1100114011'
     if 'светильник' in n or 'світильник' in n:
         return '1100102253'
 
-    # 10. Декор, рамки, скриньки, таблички, вази
-    if 'табличк' in n or 'наклейк' in n or 'наліпк' in n or 'стикер' in n or 'стікер' in n or 'трафарет' in n:
+    # 10. Декор, рамки, скриньки, таблички, вази, настінний декор
+    if 'табличк' in n or 'наклейк' in n or 'наліпк' in n or 'стикер' in n or 'стікер' in n or 'трафарет' in n or 'ростомер' in n or 'ростомір' in n:
         return '1100112112'
     if 'фоторамк' in n or 'рамка для фото' in n:
         return '1100112153'
-    if 'панно' in n or 'мудборд' in n:
+    if 'панно' in n or 'мудборд' in n or 'виниловые часы' in n or 'вініловий годинник' in n or 'часы настенные' in n or 'годинник настінний' in n or 'часы идут в обратную' in n:
         return '1100112107'
     if 'постер' in n or 'картина' in n:
         return '1100112108'
-    if 'скретч-карт' in n or 'карта мира' in n or 'карта украины' in n or 'карта світу' in n or 'карта україни' in n:
+    if 'скретч' in n and 'карт' in n or 'карта мира' in n or 'карта украины' in n or 'карта світу' in n or 'карта україни' in n or 'карта мародёров' in n:
         return '1100112102'
     if 'шкатулк' in n or 'скриньк' in n or 'комод для косметик' in n or 'книга сейф' in n or 'книга-сейф' in n:
         return '1100112154'
@@ -1165,10 +1181,10 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
         return '1100104309'
     if 'копилк' in n or 'скарбничк' in n:
         return '1100121869'
-    if 'бижутерниц' in n or 'підставка для прикрас' in n or 'подставка для украшений' in n or 'подставка под бижутерию' in n:
-        return '1100007183'
     if 'вешалка' in n or 'вішалк' in n or 'крючок' in n or 'гачок' in n or 'ключниц' in n:
         return '1100104206'
+    if 'магнит' in n or 'магніт' in n:
+        return '1100112110'
 
     # 11. Організація простору, чохли, пакети, кошики
     if 'вакуумный пакет' in n or 'вакуумні пакет' in n:
@@ -1179,7 +1195,9 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
         return '1100113808'
     if 'корзина для белья' in n or 'кошик для білизни' in n or 'кошик для' in n or 'корзина для' in n:
         return '1100104205'
-    if 'органайзер' in n:
+    if 'губка' in n and ('посуд' in n or 'кухн' in n or 'кухон' in n):
+        return '1100101136'
+    if 'органайзер' in n or 'бокс для салфеток' in n:
         if 'для кабел' in n or 'для проводов' in n or 'для проводів' in n:
             return '1100122718'
         return '1100104056'
@@ -1198,11 +1216,17 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
     if 'ершик' in n or 'йоржик' in n:
         return '1100104006'
 
-    # 13. Краса, здоров'я, техніка догляду
+    # 13. Краса, здоров'я, догляд
     if 'зеркало' in n or 'дзеркало' in n:
         return '1100117902'
     if 'косметичк' in n:
         return '1100101257'
+    if 'расческа' in n or 'гребінець' in n or 'гребін' in n or 'гребень' in n or 'щетка для волос' in n or 'щітка для волос' in n or ('браш' in n and 'hair' in n):
+        return '1100101564'
+    if 'заколк' in n or 'крабик' in n or 'шпильк' in n:
+        return '1100100333'
+    if ('для рук' in n or 'для тела' in n or 'для тіла' in n) and 'крем' in n:
+        return '1100100212'
     if 'массажер' in n or 'масажер' in n:
         if 'электр' in n or 'електр' in n or 'вибро' in n or 'вібро' in n:
             return '1100116273'
@@ -1215,11 +1239,11 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
         return '1100104152'
     if 'триммер' in n or 'тример' in n:
         return '1100104154'
-    if 'катышек' in n or 'ковтунц' in n:
+    if 'катыш' in n or 'ковтун' in n:
         return '1100104404'
     if 'весы' in n and ('напольн' in n or 'для веса' in n or 'для пола' in n) or 'ваги' in n and ('підлогов' in n or 'для ваги' in n):
         return '1100104263'
-    if 'отпариватель' in n or 'відпарювач' in n:
+    if 'отпариватель' in n or 'відпарювач' in n or 'утюг' in n or 'праска' in n:
         return '1100110856'
     if 'сушилка для обуви' in n or 'сушарка для взуття' in n:
         return '1100103352'
@@ -1248,8 +1272,8 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
     if 'термометр' in n or 'гигрометр' in n or 'гігрометр' in n:
         return '1100122665'
 
-    # 15. Ігри, розваги, свято, карнавал, подарунки
-    if 'покер' in n or 'карты игральные' in n or 'карти гральні' in n or 'шахматы' in n or 'шахи' in n or 'домино' in n or 'доміно' in n or 'настольная игра' in n or 'настільна гра' in n or 'фішки' in n or 'фишки' in n:
+    # 15. Ігри, розваги, свято, карнавал, солодощі, подарунки
+    if 'покер' in n or 'карты игральные' in n or 'карти гральні' in n or 'шахматы' in n or 'шахи' in n or 'домино' in n or 'доміно' in n or 'настольная игра' in n or 'настільна гра' in n or 'фішки' in n or 'фишки' in n or 'дартс' in n:
         return '1100104207'
     if 'камасутра' in n or '18+' in n or 'для пар' in n and 'игра' in n or 'эротическ' in n or 'еротичн' in n:
         return '1100112560'
@@ -1257,19 +1281,29 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
         return '1100105308'
     if 'конструктор' in n:
         return '1100105338'
+    if 'пазл' in n:
+        return '1100105311'
+    if 'антистресс' in n or 'антистрес' in n or 'сквиш' in n or 'сквіш' in n:
+        return '1100105924'
+    if 'шатер' in n or 'палатка детск' in n or 'намет дитяч' in n:
+        return '1100105920'
+    if 'тир' in n and 'пистолет' in n or 'дротиками' in n or 'зброя' in n or 'оружие' in n:
+        return '1100120714'
     if 'адвент-календар' in n or 'адвент календар' in n:
         return '1100120903'
     if 'подарочная коробка' in n or 'подарункова коробка' in n:
         return '1100106803'
     if 'подарочный пакет' in n or 'подарунковий пакет' in n:
         return '1100112360'
-    if 'карнавальн' in n or 'маскарадн' in n or 'парик' in n or 'парук' in n or 'костюм деда мороза' in n or 'костюм діда мороза' in n or 'борода деда мороза' in n or 'борода діда мороза' in n or 'крылья ангела' in n or 'крила ангела' in n or 'обруч' in n and 'рога' in n or 'маска' in n and 'загадка' in n:
+    if 'сладкая доза' in n or 'солодка доза' in n or 'печенье с' in n or 'печиво з' in n:
+        return '1100123035'
+    if 'карнавальн' in n or 'маскарадн' in n or 'парик' in n or 'парук' in n or 'костюм деда мороза' in n or 'костюм діда мороза' in n or 'борода деда мороза' in n or 'борода діда мороза' in n or 'крылья ангела' in n or 'крила ангела' in n or 'обруч' in n and 'рога' in n or 'шлем для пива' in n or 'шляпа' in n or 'панама' in n:
         return '1100121896'
     if 'хлопушк' in n or 'хлопавк' in n or 'серпантин' in n or 'конфетти' in n or 'спрей со снегом' in n or 'спрей зі снігом' in n:
         return '1100112361'
 
     # 16. Туризм, пляж, спорт
-    if 'надувной матрас' in n or 'надувний матрац' in n or 'надувной круг' in n or 'надувне крісло' in n or 'гамак' in n:
+    if 'шезлонг' in n or 'матрас' in n or 'матрац' in n or 'надувн' in n and ('платформ' in n or 'круг' in n or 'диван' in n or 'крісло' in n or 'кресло' in n) or 'air sofa' in n or 'гамак' in n:
         return '1100121883'
     if 'набор для пикника' in n or 'набір для пікніка' in n:
         return '1100122279'
@@ -1277,6 +1311,8 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
         return '1100121259'
     if 'сетка для сушки' in n or 'сітка для сушіння' in n:
         return '1100119052'
+    if 'душ' in n and ('туристич' in n or 'портатив' in n or 'кемпинг' in n or 'кемпінг' in n):
+        return '1100122925'
 
     # 17. Зоотовари
     if 'вычесыван' in n or 'вичісуван' in n or 'груминг' in n or 'грумінг' in n or 'лапомойк' in n or 'фурминатор' in n:
@@ -1291,11 +1327,13 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
     if 'кошелек' in n or 'гаманець' in n or 'портмоне' in n or 'кардхолдер' in n:
         return '1100100343'
     if 'сумка' in n or 'шопер' in n or 'шоппер' in n:
-        if 'для бега' in n or 'для бігу' in n or 'на пояс' in n:
-            return '110000717'
+        if 'для бега' in n or 'для бігу' in n or 'на пояс' in n or 'бананка' in n:
+            return '1100111752'
         return '1100122918'
 
-    # 19. Канцелярія
+    # 19. Канцелярія, термострічка
+    if 'термолента' in n or 'термострічка' in n or 'бумага для мини принтера' in n:
+        return '1100118308'
     if 'блокнот' in n:
         return '1100106608'
     if 'маркер' in n or 'фломастер' in n or 'ручк' in n and 'пиши' in n:
@@ -1304,7 +1342,7 @@ def resolve_supplier_1100_category(name, vendor="", desc="", orig_cat=""):
         return '110000782'
 
     # 20. Автотовари за замовчуванням
-    if 'авто' in n or 'автомобил' in n or 'машин' in n and 'прикуривател' in n:
+    if 'авто' in n or 'автомобил' in n or 'машин' in n and 'прикуривател' in n or 'буксировочный' in n:
         return '1100104257'
 
     # Fallback

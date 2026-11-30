@@ -415,7 +415,7 @@ class TestCategoryIntegrity(unittest.TestCase):
         mapping = load_eva_category_mapping()
 
         rules_1100 = {k: v for k, v in mapping.items() if str(k).startswith("1100") and k != "1100"}
-        self.assertEqual(len(rules_1100), 344, "Supplier 1100 must have exactly 344 mapped rules (225 base + 119 virtual)")
+        self.assertEqual(len(rules_1100), 360, "Supplier 1100 must have exactly 360 mapped rules (225 base + 135 virtual)")
 
         # Verify critical base categories
         self.assertEqual(rules_1100["1100007108"]["eva_id"], "100943")  # Оригінальні чашки та кружки -> Чашки
@@ -435,9 +435,23 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(rules_1100["1100007318"]["eva_id"], "113707")  # Форми для яєць -> Форми
         self.assertEqual(rules_1100["110000776"]["eva_id"], "118709")   # Все для ванни -> Набори для ванної кімнати
         self.assertEqual(rules_1100["1100007289"]["eva_id"], "118709")  # Ванні приналежності -> Набори для ванної кімнати
+        self.assertEqual(rules_1100["1100007184"]["eva_id"], "101564")  # Гребінці для волосся
+        self.assertEqual(rules_1100["1100007373"]["eva_id"], "100946")  # Склянки для віскі
+        self.assertEqual(rules_1100["1100007384"]["eva_id"], "100292")  # Футболки
+        self.assertEqual(rules_1100["1100007403"]["eva_id"], "100292")  # Парні футболки
+        self.assertEqual(rules_1100["1100007404"]["eva_id"], "122945")  # Труси чоловічі
+        self.assertEqual(rules_1100["1100007123"]["eva_id"], "123035")  # Вкусные подарки -> Жувальні цукерки
+        self.assertEqual(rules_1100["1100007237"]["eva_id"], "123035")  # Печенье с предсказаниями -> Жувальні цукерки
+        self.assertEqual(rules_1100["1100007272"]["eva_id"], "121896")  # Шлемы для пива -> Карнавальні костюми
+        self.assertEqual(rules_1100["1100007296"]["eva_id"], "121896")  # Соломенные шляпы -> Карнавальні костюми
+        self.assertEqual(rules_1100["110000720"]["eva_id"], "102253")   # Будильники -> Нічник
+        self.assertEqual(rules_1100["110000790"]["eva_id"], "112107")   # Настенные часы -> Панно та барельєфи
+        self.assertEqual(rules_1100["1100007206"]["eva_id"], "102253")  # Будильники Механика -> Нічник
+        self.assertEqual(rules_1100["1100007346"]["eva_id"], "112107")  # Часы в Обратную сторону -> Панно та барельєфи
+        self.assertEqual(rules_1100["1100007362"]["eva_id"], "102253")  # Настольные Часы -> Нічник
 
-        # Test non-EVA categories
-        for no_eva_id in ["110000720", "110000790", "1100007272", "1100007346", "1100007362"]:
+        # Test empty non-EVA categories
+        for no_eva_id in ["11001", "11002", "11004", "11007", "110011"]:
             self.assertEqual(rules_1100[no_eva_id]["status"], "NO_EVA_CATEGORY")
             self.assertEqual(rules_1100[no_eva_id]["eva_id"], "")
 
@@ -456,9 +470,11 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(resolve_supplier_1100_category("Набір силіконових кришок 6 шт", orig_cat="007268"), "1100100995")
         self.assertEqual(resolve_supplier_1100_category("Силіконові форми для випікання пасок (3шт.)", orig_cat="99999"), "1100114003")
         self.assertEqual(resolve_supplier_1100_category("Набір посуду похідний Cooking Set DS-301", orig_cat="99999"), "1100113858")
+        self.assertEqual(resolve_supplier_1100_category("Губка для мытья посуды серая Облако", orig_cat="007364"), "1100101136")
 
         # Barware & drinks
         self.assertEqual(resolve_supplier_1100_category("Чашка керамічна Закохане ведмежа", orig_cat="99999"), "1100100943")
+        self.assertEqual(resolve_supplier_1100_category("Набор кружек Веселые Коты", orig_cat="007108"), "1100100943")
         self.assertEqual(resolve_supplier_1100_category("Камені для віскі Whiskey Stones 9 шт", orig_cat="007138"), "1100114012")
         self.assertEqual(resolve_supplier_1100_category("Термос металевий з ситечком 500 мл", orig_cat="007132"), "1100113755")
         self.assertEqual(resolve_supplier_1100_category("Фляга велика сувенірна в шкіряному чохлі", orig_cat="00785"), "1100113805")
@@ -467,27 +483,36 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(resolve_supplier_1100_category("Голографічний зоряний проектор нічник", orig_cat="99999"), "1100102253")
         self.assertEqual(resolve_supplier_1100_category("Світлодіодна гірлянда роса 10 м", orig_cat="007104"), "1100112356")
         self.assertEqual(resolve_supplier_1100_category("Панно декор картини на стіну квітуче кохання", orig_cat="99999"), "1100112107")
+        self.assertEqual(resolve_supplier_1100_category("Скретч карта Discovery Maps Europe на английском", orig_cat="007159"), "1100112102")
         self.assertEqual(resolve_supplier_1100_category("Кошик для білизни та іграшок", orig_cat="99999"), "1100104205")
         self.assertEqual(resolve_supplier_1100_category("Ваза керамічна Ginger рожева", orig_cat="99999"), "1100104309")
         self.assertEqual(resolve_supplier_1100_category("Шторка для ванної кімнати водонепроникна", orig_cat="00776"), "1100118709")
         self.assertEqual(resolve_supplier_1100_category("Дозатор для рідкого мила сенсорний", orig_cat="00776"), "1100118705")
 
-        # Beauty, health, gadgets
+        # Beauty, health, gadgets, apparel
         self.assertEqual(resolve_supplier_1100_category("Маска для сну з охолоджуючим гелем", orig_cat="007265"), "1100117952")
         self.assertEqual(resolve_supplier_1100_category("Електричний вібромасажер ударний", orig_cat="00721"), "1100116273")
         self.assertEqual(resolve_supplier_1100_category("Вакуумний очищувач пор для обличчя", orig_cat="00721"), "1100104266")
         self.assertEqual(resolve_supplier_1100_category("Бездротовий зарядний пристрій Fast Charge", orig_cat="00787"), "1100122716")
         self.assertEqual(resolve_supplier_1100_category("Тримач для смартфона на торпеду авто", orig_cat="00714"), "1100117906")
+        self.assertEqual(resolve_supplier_1100_category("Машинка для снятия катышков YX 5880", orig_cat="007394"), "1100104404")
+        self.assertEqual(resolve_supplier_1100_category("Расческа для волос браш Hair brush", orig_cat="007184"), "1100101564")
+        self.assertEqual(resolve_supplier_1100_category("Футболка универсальная женская мужская Linkin park", orig_cat="007384"), "1100100292")
+        self.assertEqual(resolve_supplier_1100_category("Трусы Мне встать?", orig_cat="007404"), "1100122945")
+        self.assertEqual(resolve_supplier_1100_category("Набор Кремов Для Рук 5в1 One Spring", orig_cat="007"), "1100100212")
 
-        # Games & toys
+        # Games, sweets & outdoor
         self.assertEqual(resolve_supplier_1100_category("Покерний набір на 100 фішок у жерстяній коробці", orig_cat="99999"), "1100104207")
         self.assertEqual(resolve_supplier_1100_category("Гра кубики камасутра для дорослих 18+", orig_cat="007208"), "1100112560")
         self.assertEqual(resolve_supplier_1100_category("Карнавальний костюм Діда Мороза з бородою", orig_cat="007328"), "1100121896")
+        self.assertEqual(resolve_supplier_1100_category("Сладкая доза Для страсти", orig_cat="007123"), "1100123035")
+        self.assertEqual(resolve_supplier_1100_category("Шезлонг складной для пляжа Розовые Фламинго", orig_cat="00765"), "1100121883")
+        self.assertEqual(resolve_supplier_1100_category("Доска для отжиманий складная с упорами", orig_cat="00717"), "1100115804")
 
     def test_supplier_1100_virtual_categories_protected(self):
         """Virtual categories of 1100 must not be pruned by is_thin_category."""
         from masterevaxml import is_thin_category, _SUPPLIER_1100_VIRTUAL_CATEGORIES
-        self.assertEqual(len(_SUPPLIER_1100_VIRTUAL_CATEGORIES), 119, "1100 must have exactly 119 virtual categories")
+        self.assertEqual(len(_SUPPLIER_1100_VIRTUAL_CATEGORIES), 135, "1100 must have exactly 135 virtual categories")
         for v_id in _SUPPLIER_1100_VIRTUAL_CATEGORIES:
             self.assertFalse(is_thin_category(v_id, 1, is_parent=False))
             self.assertFalse(is_thin_category(v_id, 0, is_parent=False))
