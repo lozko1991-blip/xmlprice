@@ -896,16 +896,20 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(rules_yav['200010917']['eva_id'], '100373')  # Одеяла детские
         self.assertEqual(rules_yav['200013102']['eva_id'], '100363')  # Детское постельное белье
 
-        # Verify rescued categories (umbrellas, confectionery, pet supplies)
+        # Verify rescued categories (umbrellas, confectionery, pet supplies, tech & apparel)
         self.assertEqual(rules_yav['200016943']['eva_id'], '100341')  # Зонты -> Парасолі
         self.assertEqual(rules_yav['200017506']['eva_id'], '113904')  # Кондитерские инструменты
         self.assertEqual(rules_yav['200042252']['eva_id'], '121893')  # Свитера и футболки для животных
         self.assertEqual(rules_yav['200042245']['eva_id'], '121898')  # Поводки, ошейники, шлейки
+        self.assertEqual(rules_yav['200013459']['eva_id'], '122725')  # Мыши компьютерные -> Смарт-брелоки
+        self.assertEqual(rules_yav['200014920']['eva_id'], '122853')  # Плиты кухонные -> Настільні плити
+        self.assertEqual(rules_yav['200041485']['eva_id'], '100281')  # Женское белье -> Жіночі боді
+        self.assertEqual(rules_yav['200042248']['eva_id'], '120010')  # Обувь для животных -> Одяг для собак
 
         # Verify legitimate NO_EVA_CATEGORY rules
         self.assertEqual(rules_yav['200042402']['status'], 'NO_EVA_CATEGORY')  # Худи 3D
-        self.assertEqual(rules_yav['200013459']['status'], 'NO_EVA_CATEGORY')  # Мыши компьютерные
-        self.assertEqual(rules_yav['200041485']['status'], 'NO_EVA_CATEGORY')  # Эротическое белье 18+
+        self.assertEqual(rules_yav['200026217']['status'], 'NO_EVA_CATEGORY')  # Товары для взрослых 18+
+        self.assertEqual(rules_yav['200011012']['status'], 'NO_EVA_CATEGORY')  # Кобуры
         self.assertEqual(rules_yav['200042231']['status'], 'NO_EVA_CATEGORY')  # Военная форма
         self.assertEqual(rules_yav['200040863']['status'], 'NO_EVA_CATEGORY')  # Ролеты
 
