@@ -246,6 +246,9 @@ _SUPPLIER_9999_VIRTUAL_CATEGORIES = {
     '9999100911': 'Харчові контейнери',
     '9999120714': 'Іграшкова зброя',
     '9999122925': 'Портативний душ',
+    '9999122725': 'Смарт-пристрої та GPS трекери',
+    '9999105305': 'Треки та автодроми',
+    '9999118652': 'Скребки та прилади для миття вікон',
 }
 
 def resolve_supplier_9999_category(name, vendor="", desc=""):
@@ -263,7 +266,7 @@ def resolve_supplier_9999_category(name, vendor="", desc=""):
         return '9999104075'
     if any(k in nl for k in ['воскоплав', 'pro-wax']):
         return '9999100820'
-    if any(k in nl for k in ['air sofa', 'надувне крісло', 'надувний матрас', 'надувное кресло']):
+    if any(k in nl for k in ['air sofa', 'надувне крісло', 'надувний матрас', 'надувное кресло', 'надувний диван', 'диван-трансформер']):
         return '9999121883'
     if any(k in nl for k in ['дозатор для мила', 'magic soap']):
         return '9999118705'
@@ -301,10 +304,30 @@ def resolve_supplier_9999_category(name, vendor="", desc=""):
         return '9999113805'
     if any(k in nl for k in ['мухобойка', 'мухобійка', 'пастка 3 в 1 з уф-лампою', 'zapp light', 'лампа від комарів']):
         return '9999102253'
-    if any(k in nl for k in ['leatherman', 'швейцарський ніж', 'мультитул-ніж', 'кишеньковий ніж']):
+    if any(k in nl for k in ['leatherman', 'швейцарський ніж', 'мультитул', 'кишеньковий ніж']):
         return '9999122278'
-    if any(k in nl for k in ['цукрової солодкої вати', 'солодкої вати', 'cotton candy maker', 'candy maker']):
+    if any(k in nl for k in ['цукрової солодкої вати', 'солодкої вати', 'cotton candy maker', 'candy maker', 'шоколадний фонтан', 'льодогенератор', 'ледогенератор', 'алкотестер', 'гучномовець', 'мегафон']):
         return '9999122875'
+    if any(k in nl for k in ['проектор', 'проєктор']):
+        return '9999782384383'
+    if any(k in nl for k in ['осушувач повітря', 'осушитель воздуха']):
+        return '99991599812423'
+    if any(k in nl for k in ['велосипедна сумка', 'сумка для велосипеда']):
+        return '99991959715563'
+    if any(k in nl for k in ['для миття скла', 'для миття вікон', 'doublefaced glass clean']):
+        return '9999118652'
+    if any(k in nl for k in ['боксерський набір', 'баскетбольне кільце']):
+        return '9999335198889'
+    if any(k in nl for k in ['автомобільний трек', 'автотрек']):
+        return '9999105305'
+    if any(k in nl for k in ['gps трекер', 'трекер для ключів', 'дверний дзвінок', 'відеодзвінок', 'домофон', 'doorbell', 'сигналізація']):
+        return '9999122725'
+    if any(k in nl for k in ['шапка з навушниками', 'шапки з bluetooth']):
+        return '99993685942478'
+    if any(k in nl for k in ['парова сауна', 'парова лазня']):
+        return '9999122925'
+    if any(k in nl for k in ['ортопедичний', 'комір для шиї']):
+        return '99991851525652'
     if any(k in nl for k in ['сталевих судочків', 'судочки', 'судочків']):
         return '9999100911'
     if any(k in nl for k in ['мильними бульбашками', 'мініган', 'gatling']):

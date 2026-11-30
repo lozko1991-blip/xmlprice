@@ -328,7 +328,7 @@ class TestCategoryIntegrity(unittest.TestCase):
         mapping = load_eva_category_mapping()
 
         rules_9999 = {k: v for k, v in mapping.items() if str(k).startswith("9999")}
-        self.assertEqual(len(rules_9999), 140, "Supplier 9999 must have exactly 140 rules (115 base + 25 virtual)")
+        self.assertEqual(len(rules_9999), 143, "Supplier 9999 must have exactly 143 rules (115 base + 28 virtual)")
 
         # Test refined categories
         self.assertEqual(rules_9999["9999507759522"]["eva_id"], "122875")  # Ваги кухонні -> Інша дрібна техніка
@@ -337,6 +337,13 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(rules_9999["99994107734731"]["eva_id"], "122267") # Пылесосы авто -> Акумуляторні пилососи
         self.assertEqual(rules_9999["99992884069620"]["eva_id"], "119856") # Мікрофони -> Музичні інструменти
         self.assertEqual(rules_9999["99991429839245"]["eva_id"], "100954") # Столові прилади -> Столові прилади
+
+        # Test rescued categories
+        self.assertEqual(rules_9999["99993330400428"]["eva_id"], "122706") # Годинники SKMEI -> Смарт-годинники
+        self.assertEqual(rules_9999["9999459200474"]["eva_id"], "122725")  # Портативні колонки -> Смарт-брелоки
+        self.assertEqual(rules_9999["99993813542800"]["eva_id"], "122725") # Радіоприймачі -> Смарт-брелоки
+        self.assertEqual(rules_9999["99991962343657"]["eva_id"], "117906") # FM модулятори -> Тримачі
+        self.assertEqual(rules_9999["99993144623691"]["eva_id"], "102253") # Відлякувачі -> Нічник
 
         # Test new virtual categories
         self.assertEqual(rules_9999["9999114012"]["eva_id"], "114012") # Камені для віскі
@@ -354,9 +361,12 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(rules_9999["9999100911"]["eva_id"], "100911") # Харчові контейнери
         self.assertEqual(rules_9999["9999120714"]["eva_id"], "120714") # Іграшкова зброя
         self.assertEqual(rules_9999["9999122925"]["eva_id"], "122925") # Портативний душ
+        self.assertEqual(rules_9999["9999122725"]["eva_id"], "122725") # Смарт-пристрої та GPS трекери
+        self.assertEqual(rules_9999["9999105305"]["eva_id"], "105305") # Треки та автодроми
+        self.assertEqual(rules_9999["9999118652"]["eva_id"], "118652") # Скребки та прилади для миття вікон
 
         # Test non-EVA categories
-        for no_eva in ["99993330400428", "99994183355383", "99992722838145", "99993813542800", "9999459200474"]:
+        for no_eva in ["99994183355383", "99992722838145", "99991339229095", "99991677174784"]:
             self.assertEqual(rules_9999[no_eva]["status"], "NO_EVA_CATEGORY")
             self.assertEqual(rules_9999[no_eva]["eva_id"], "")
 
@@ -379,6 +389,15 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(resolve_supplier_9999_category("Набір сталевих судочків з кришками"), "9999100911")
         self.assertEqual(resolve_supplier_9999_category("Дитячий кулемет з мильними бульбашками Gatling"), "9999120714")
         self.assertEqual(resolve_supplier_9999_category("Лійка 4в1 масажна душова лійка з фільтром"), "9999122925")
+
+        # Newly refined resolution rules
+        self.assertEqual(resolve_supplier_9999_category("Портативний смарт-проєктор 4K Ultra HD SMART"), "9999782384383")
+        self.assertEqual(resolve_supplier_9999_category("Надувний диван-трансформер розкладний для відпочинку"), "9999121883")
+        self.assertEqual(resolve_supplier_9999_category("Шоколадний фонтан Camry для свят"), "9999122875")
+        self.assertEqual(resolve_supplier_9999_category("GPS трекер для ключів GF-07 sim"), "9999122725")
+        self.assertEqual(resolve_supplier_9999_category("Бездротовий розумний дверний дзвінок з камерою"), "9999122725")
+        self.assertEqual(resolve_supplier_9999_category("Автомобільний трек ремонт дороги 345 деталей"), "9999105305")
+        self.assertEqual(resolve_supplier_9999_category("Щітка магнітна для миття скла Doublefaced Glass Clean"), "9999118652")
 
         # Unknown / non-matching product
         self.assertEqual(resolve_supplier_9999_category("Перфоратор бочковий Grand ПЕ-1900"), "999999999")
