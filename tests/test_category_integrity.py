@@ -282,7 +282,7 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(rules_7777["7777195"]["eva_id"], "113803")  # Барні аксесуари
         self.assertEqual(rules_7777["7777262"]["eva_id"], "101077")  # Млини для спецій
         self.assertEqual(rules_7777["7777277"]["eva_id"], "101009")  # Миски для змішування
-        self.assertEqual(rules_7777["7777281"]["eva_id"], "112560")  # Еротичні настільні ігри
+        self.assertEqual(rules_7777["7777281"]["eva_id"], "104207")  # Настільні ігри (Товари для дітей / Дитячі іграшки)
 
         # Test parent categories
         for pid in ["777719", "7777272", "777796", "777737", "7777304", "777791", "7777294", "7777252"]:
