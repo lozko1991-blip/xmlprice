@@ -1720,6 +1720,33 @@ def get_name(offer):
     return name
 
 
+GARLAND_OR_LED_STRIP_REGEX = re.compile(
+    r'г[іи]рлянд|'
+    r'led\s*[-–—]?\s*стрічк|led\s*[-–—]?\s*лент|лед\s*[-–—]?\s*стрічк|лед\s*[-–—]?\s*лент|'
+    r'світлодіодн\w*\s+стрічк|світлодіодн\w*\s+лент|светодиодн\w*\s+лент|'
+    r'стрічк\w*\s+світлодіодн|лент\w*\s+светодиодн',
+    re.IGNORECASE
+)
+
+
+def is_garland_or_led_strip(name: str) -> bool:
+    """
+    Перевіряє, чи є товар гірляндою або LED-стрічкою (для застосування спеціальної сезонної націнки).
+    Покриває варіації: гірлянда, гирлянда, led стрічка, led лента, лед стрічка, світлодіодна стрічка тощо.
+    """
+    if not name:
+        return False
+    return bool(GARLAND_OR_LED_STRIP_REGEX.search(name))
+
+
+def apply_garland_pricing(price: float) -> int:
+    """
+    Застосовує сезонну націнку +50 грн та +6% до ціни товару (гірлянди та LED стрічки):
+    round(price * 1.06 + 50)
+    """
+    return round(price * 1.06 + 50)
+
+
 def get_description(offer):
     """
     Читає опис товару.
@@ -2745,6 +2772,12 @@ def process():
                     # Перепризначаємо категорію для товару
                     cat_id = fixed_cat_id
                     is_saved_cat = True
+
+                # Спеціальна сезонна націнка для гірлянд та LED стрічок (+50 грн та +6%)
+                # Вимога користувача: на всі товари де в назві є гірлянда чи гирлянда чи led стрічка робимо націнку ще + 50 грн і + 6%
+                if is_garland_or_led_strip(name_ua) or is_garland_or_led_strip(get_name(offer)):
+                    price = apply_garland_pricing(price)
+                    old_price = max(round(price * OLD_PRICE_MULT), price + 1)
 
                 # -- Збірка XML елемента товару --
                 # Порядок тегів відповідає прикладу з документації EVA

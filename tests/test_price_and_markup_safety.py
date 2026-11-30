@@ -1,6 +1,12 @@
 import unittest
 from markup_config import CUSTOM_MARKUP
-from masterevaxml import SOURCES, OLD_PRICE_MULT, get_markup
+from masterevaxml import (
+    SOURCES,
+    OLD_PRICE_MULT,
+    get_markup,
+    is_garland_or_led_strip,
+    apply_garland_pricing,
+)
 from feed_passport_validator import validate_price_safety
 
 class TestPriceAndMarkupSafety(unittest.TestCase):
@@ -113,6 +119,53 @@ class TestPriceAndMarkupSafety(unittest.TestCase):
         self.assertEqual((pct, fix), (1.35, 50))
         pct, fix = get_markup(5000.0, cfg)
         self.assertEqual((pct, fix), (1.30, 50))
+
+    def test_is_garland_or_led_strip_pattern(self):
+        """Must accurately identify garlands and LED strips while rejecting unrelated items."""
+        # Positive cases
+        positives = [
+            "Новорічна гірлянда штора 3х3 м",
+            "Світлодіодна гірлянда Роса",
+            "Гирлянда нить 100 LED",
+            "Світлодіодна LED стрічка 5м",
+            "LED стрічка RGB 5050 з пультом",
+            "led-стрічка від USB",
+            "Лед стрічка на стелю",
+            "Світлодіодна стрічка 12V",
+            "Стрічка світлодіодна з пультом",
+            "Светодиодная лента 5м",
+        ]
+        for name in positives:
+            self.assertTrue(is_garland_or_led_strip(name), f"Should match: {name}")
+
+        # Negative cases (avoid false positives like 'плед' or 'валентинка')
+        negatives = [
+            "Плед 3D з побажаннями Валентинка для коханого",
+            "Ковдра полуторна зимова",
+            "Постільна білизна ранфорс",
+            "Чохол для телефону",
+            "Настільна лампа акумуляторна",
+            "Кабель USB Type-C",
+        ]
+        for name in negatives:
+            self.assertFalse(is_garland_or_led_strip(name), f"Should not match: {name}")
+
+    def test_apply_garland_pricing_formula(self):
+        """Garland pricing must add +50 UAH and +6% (+6% + 50 грн) and compute valid old price."""
+        test_cases = [
+            (100.0, 156),   # 100 * 1.06 + 50 = 156
+            (200.0, 262),   # 200 * 1.06 + 50 = 262
+            (324.0, 393),   # 324 * 1.06 + 50 = 393.44 -> 393
+            (480.0, 559),   # 480 * 1.06 + 50 = 558.8 -> 559
+            (999.0, 1109),  # 999 * 1.06 + 50 = 1108.94 -> 1109
+        ]
+        for orig, expected in test_cases:
+            new_p = apply_garland_pricing(orig)
+            self.assertEqual(new_p, expected, f"Failed for {orig}: got {new_p}, expected {expected}")
+            
+            old_p = max(round(new_p * OLD_PRICE_MULT), new_p + 1)
+            self.assertGreater(old_p, new_p)
+            self.assertEqual(old_p, max(round(new_p * 1.25), new_p + 1))
 
 if __name__ == '__main__':
     unittest.main()
