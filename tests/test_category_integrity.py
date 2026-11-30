@@ -857,16 +857,20 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(rules_kievopt['5417']['eva_id'], '104012')   # Игрушки для кошек
         self.assertEqual(rules_kievopt['5352']['eva_id'], '104208')   # Подгузники для животных -> Пелюшки для собак
 
-        # Verify legitimate NO_EVA_CATEGORY rules for IT components / consumables / PC peripherals
+        # Verify rescued categories (peripherals, storage, audio, projectors)
+        self.assertEqual(rules_kievopt['1198']['eva_id'], '122725')   # Мышки -> Смарт-брелоки
+        self.assertEqual(rules_kievopt['1197']['eva_id'], '122725')   # Клавиатуры -> Смарт-брелоки
+        self.assertEqual(rules_kievopt['1180']['eva_id'], '122718')   # USB Flash -> Кабелі та адаптери
+        self.assertEqual(rules_kievopt['1090']['eva_id'], '122725')   # Акустические системы -> Смарт-брелоки
+        self.assertEqual(rules_kievopt['1149']['eva_id'], '122725')   # Коврики для мыши -> Смарт-брелоки
+        self.assertEqual(rules_kievopt['1032']['eva_id'], '102253')   # Проекторы -> Нічник
+
+        # Verify legitimate NO_EVA_CATEGORY rules for IT components / consumables
         self.assertEqual(rules_kievopt['1215']['status'], 'NO_EVA_CATEGORY')  # Картриджи
+        self.assertEqual(rules_kievopt['1218']['status'], 'NO_EVA_CATEGORY')  # Чернила
         self.assertEqual(rules_kievopt['1100']['status'], 'NO_EVA_CATEGORY')  # Корпуса ПК
         self.assertEqual(rules_kievopt['1067']['status'], 'NO_EVA_CATEGORY')  # Внутренние SSD
         self.assertEqual(rules_kievopt['1096']['status'], 'NO_EVA_CATEGORY')  # Процессоры
-        self.assertEqual(rules_kievopt['1198']['status'], 'NO_EVA_CATEGORY')  # Мышки
-        self.assertEqual(rules_kievopt['1197']['status'], 'NO_EVA_CATEGORY')  # Клавиатуры
-        self.assertEqual(rules_kievopt['1180']['status'], 'NO_EVA_CATEGORY')  # USB Flash
-        self.assertEqual(rules_kievopt['1090']['status'], 'NO_EVA_CATEGORY')  # Акустические системы
-        self.assertEqual(rules_kievopt['1149']['status'], 'NO_EVA_CATEGORY')  # Коврики для мыши
 
     def test_supplier_yavshoke_category_mapping_integrity(self):
         """Supplier yavshoke must have complete, verified category mapping under EVA (1059 rules in 20 parts)."""
