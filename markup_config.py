@@ -205,4 +205,12 @@ CUSTOM_MARKUP = {
             (999999, 1.25,  50),   # вище 3000 грн  → 25% + 50 грн
         ],
     },
+    "molli.com.ua": {
+        "min_profit_uah": 0,
+        "markup_percent": 1.10,
+        "markup_fixed":   50,
+        "markup_tiers": [
+            (999999, 1.10,  50),   # 10% + 50 грн
+        ],
+    },
 }

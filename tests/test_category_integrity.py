@@ -1060,5 +1060,209 @@ class TestCategoryIntegrity(unittest.TestCase):
         for v_id in _SUPPLIER_1300_VIRTUAL_CATEGORIES:
             self.assertFalse(is_thin_category(v_id, 1, is_parent=False), f"Virtual category {v_id} was pruned by is_thin_category")
 
+    def test_supplier_1400_category_mapping_integrity(self):
+        """Verify that supplier 1400 (molli.com.ua) has complete category mapping for all 54 base + 22 virtual categories."""
+        csv_path = os.path.join(os.path.dirname(__file__), "..", "docs", "eva_category_mapping.csv")
+        rules_1400 = {}
+        with open(csv_path, 'r', encoding='utf-8') as f:
+            reader = csv.DictReader(f)
+            for r in reader:
+                if r.get('supplier') == '1400' and r.get('cat_id') != '1400':
+                    rules_1400[r['cat_id']] = r
+
+        self.assertEqual(len(rules_1400), 76, f"Supplier 1400 must have exactly 76 rules (54 base + 22 virtual), got {len(rules_1400)}")
+
+        # Verify key base categories
+        self.assertEqual(rules_1400['1400273']['eva_id'], '101230')  # Куклы Реборн -> Ляльки
+        self.assertEqual(rules_1400['1400219']['eva_id'], '105752')  # Радиоуправляемые -> Радіокеровані моделі
+        self.assertEqual(rules_1400['1400296']['eva_id'], '101239')  # Коляски Для Кукол -> Аксесуари для ляльок та пупсів
+        self.assertEqual(rules_1400['1400285']['eva_id'], '119856')  # Караоке Микрофоны -> Музичні інструменти
+        self.assertEqual(rules_1400['1400305']['eva_id'], '122717')  # Наушники Вкладыши -> Bluetooth-гарнітури
+        self.assertEqual(rules_1400['1400311']['eva_id'], '102254')  # Массажеры Для Лица -> Гаджети для догляду за обличчям
+        self.assertEqual(rules_1400['1400312']['eva_id'], '104266')  # Приборы Для Чистки Лица -> Очищувачі пор
+        self.assertEqual(rules_1400['1400313']['eva_id'], '104270')  # Косметические Щетки Для Лица -> Щітки для обличчя
+        self.assertEqual(rules_1400['1400316']['eva_id'], '100860')  # Ирригаторы -> Іригатори
+        self.assertEqual(rules_1400['1400318']['eva_id'], '100833')  # Взрослые Зубные Щетки -> Електричні зубні щітки
+        self.assertEqual(rules_1400['1400319']['eva_id'], '103052')  # Детские Зубные Щетки -> Дитячі електричні зубні щітки
+        self.assertEqual(rules_1400['1400322']['eva_id'], '115403')  # Сумки и Переноски -> Переноски для котів
+        self.assertEqual(rules_1400['1400323']['eva_id'], '106954')  # Манежи, Гамаки, Лежанки -> Лежанки для собак
+        self.assertEqual(rules_1400['1400324']['eva_id'], '104022')  # Аксессуары Для Домашних Животных -> Посуд для собак
+        self.assertEqual(rules_1400['1400340']['eva_id'], '120714')  # Гель Бластеры на Орбизах -> Іграшкова зброя
+        self.assertEqual(rules_1400['1400341']['eva_id'], '120714')  # Водные Бластеры -> Іграшкова зброя
+        self.assertEqual(rules_1400['1400344']['eva_id'], '100344')  # Брелоки -> Брелоки
+        self.assertEqual(rules_1400['1400345']['eva_id'], '112110')  # Фигурки и Статуэтки -> Статуетки
+
+        # Verify key virtual categories
+        self.assertEqual(rules_1400['1400104264']['eva_id'], '104264')  # Зволожувач повітря
+        self.assertEqual(rules_1400['1400105853']['eva_id'], '105853')  # Вазони та кашпо
+        self.assertEqual(rules_1400['1400122725']['eva_id'], '122725')  # Клавіатури та миші
+        self.assertEqual(rules_1400['1400119658']['eva_id'], '119658')  # Універсальні мобільні батареї
+        self.assertEqual(rules_1400['1400112356']['eva_id'], '112356')  # Світлодіодні гірлянди
+        self.assertEqual(rules_1400['1400116270']['eva_id'], '116270')  # Ліхтарі та аксесуари
+        self.assertEqual(rules_1400['1400106110']['eva_id'], '106110')  # Інструменти для грумінгу собак
+        self.assertEqual(rules_1400['1400108202']['eva_id'], '108202')  # Повідці для собак
+        self.assertEqual(rules_1400['1400106109']['eva_id'], '106109')  # Переноски для собак
+        self.assertEqual(rules_1400['1400106955']['eva_id'], '106955')  # Лежанки для котів
+        self.assertEqual(rules_1400['1400100879']['eva_id'], '100879')  # Подушка
+        self.assertEqual(rules_1400['1400105924']['eva_id'], '105924')  # Антистрес
+        self.assertEqual(rules_1400['1400105305']['eva_id'], '105305')  # Треки та автодроми
+        self.assertEqual(rules_1400['1400101197']['eva_id'], '101197')  # Іграшки для купання (ванни)
+        self.assertEqual(rules_1400['1400101232']['eva_id'], '101232')  # Розвивальні килимки
+        self.assertEqual(rules_1400['1400117856']['eva_id'], '117856')  # Бізіборди
+        self.assertEqual(rules_1400['1400120713']['eva_id'], '120713')  # Іграшки для малюків
+
+    def test_supplier_1400_category_resolver(self):
+        """Verify that composite and umbrella items of supplier 1400 resolve to accurate EVA categories."""
+        from masterevaxml import resolve_supplier_1400_category
+
+        # 329: Умный дом routing
+        self.assertEqual(resolve_supplier_1400_category("Ультразвуковой USB Увлажнитель Воздуха с LED Подсветкой", orig_cat="329"), "1400104264")
+        self.assertEqual(resolve_supplier_1400_category("Милый Горшок Подставка Для Цветов Кашпо Малыш Грут", orig_cat="329"), "1400105853")
+        self.assertEqual(resolve_supplier_1400_category("Беспроводная Клавиатура и Мышь Bluetooth с UA Раскладкой", orig_cat="329"), "1400122725")
+        self.assertEqual(resolve_supplier_1400_category("ЮСБ Хаб Разветвитель на 4 Порта USB 2.0", orig_cat="329"), "1400122718")
+        self.assertEqual(resolve_supplier_1400_category("Портативная Зарядная Станция Беспроводная Повербанк", orig_cat="329"), "1400119658")
+        self.assertEqual(resolve_supplier_1400_category("Гирлянда Для Сада на Солнечной Батарее Светильники 12 м", orig_cat="329"), "1400112356")
+        self.assertEqual(resolve_supplier_1400_category("Садовый Фонарь на Солнечной Батарее Уличный LED-светильник", orig_cat="329"), "1400116270")
+        self.assertEqual(resolve_supplier_1400_category("Умная Радионяня 2в1 Smart Q Nursery с Ночником", orig_cat="329"), "1400116261")
+        self.assertEqual(resolve_supplier_1400_category("Умный Смарт Ночник Будильник Wake-Up Light Лампа", orig_cat="329"), "1400329")
+
+        # 324: Аксессуары Для Домашних Животных routing
+        self.assertEqual(resolve_supplier_1400_category("Портативная Паровая Спрей Щетка Для Кошек и Собак Расческа", orig_cat="324"), "1400106110")
+        self.assertEqual(resolve_supplier_1400_category("Поводок рулетка для собак 5 м", orig_cat="324"), "1400108202")
+        self.assertEqual(resolve_supplier_1400_category("Светящийся ошейник для собак LED", orig_cat="324"), "1400106052")
+        self.assertEqual(resolve_supplier_1400_category("Поилка Фонтан Для Кошек и Собак Автопоилка 2.5 л", orig_cat="324"), "1400324")
+
+        # 220: Интерактивные routing
+        self.assertEqual(resolve_supplier_1400_category("Электронный Поп Ит Про Интерактивный Pop It Pro", orig_cat="220"), "1400105924")
+        self.assertEqual(resolve_supplier_1400_category("Плавающая Кукла Интерактивная Для Ванной Swimming Doll", orig_cat="220"), "1400101230")
+        self.assertEqual(resolve_supplier_1400_category("Портативное Гибкое Силиконовое Пианино 49 Клавиш Синтезатор", orig_cat="220"), "1400119856")
+
+        # 280: Игровые наборы routing
+        self.assertEqual(resolve_supplier_1400_category("Игровой Набор Полиция 2в1 Детский Гараж Для Машинок Паркинг", orig_cat="280"), "1400105305")
+        self.assertEqual(resolve_supplier_1400_category("Игра Магазин Детский Набор Супермаркет с Кассой", orig_cat="280"), "1400280")
+
+        # 332: Интерьерные Игрушки routing
+        self.assertEqual(resolve_supplier_1400_category("Мягкая Игрушка Подушка Обнимашка Кот Батон Большой 110 см", orig_cat="332"), "1400100879")
+        self.assertEqual(resolve_supplier_1400_category("Большая Мягкая Плюшевая Игрушка Антистресс Гусь Обнимусь", orig_cat="332"), "1400100879")
+        self.assertEqual(resolve_supplier_1400_category("Коллекционная Плюшевая Игрушка Капибара Мягкая", orig_cat="332"), "1400332")
+
+        # 336: Товары Для Праздников routing
+        self.assertEqual(resolve_supplier_1400_category("Генератор Мыльных Пузырей Электрический На Аккумуляторе", orig_cat="336"), "1400101197")
+        self.assertEqual(resolve_supplier_1400_category("Маска Динозавра Детская Теризинозавр с Движимой Челюстью", orig_cat="336"), "1400336")
+
+        # 337: Для Самых Маленьких routing
+        self.assertEqual(resolve_supplier_1400_category("Детский Развивающий Музыкальный Коврик 2в1 Интерактивный", orig_cat="337"), "1400101232")
+        self.assertEqual(resolve_supplier_1400_category("Детский Развивающий Игровой Центр Музыкальный Бизикуб Сортер", orig_cat="337"), "1400117856")
+        self.assertEqual(resolve_supplier_1400_category("Детский Развивающий Игровой Набор Рыбалка на Магнитах", orig_cat="337"), "1400120713")
+
+        # 322 & 323: Переноски та Лежанки
+        self.assertEqual(resolve_supplier_1400_category("Рюкзак переноска для собак малых пород", orig_cat="322"), "1400106109")
+        self.assertEqual(resolve_supplier_1400_category("Мягкая лежанка для кошек круглая пушистая", orig_cat="323"), "1400106955")
+
+    def test_supplier_1400_virtual_categories_protected(self):
+        """Supplier 1400 virtual categories must not be pruned by is_thin_category."""
+        from masterevaxml import is_thin_category, _SUPPLIER_1400_VIRTUAL_CATEGORIES
+        self.assertEqual(len(_SUPPLIER_1400_VIRTUAL_CATEGORIES), 22)
+        for v_id in _SUPPLIER_1400_VIRTUAL_CATEGORIES:
+            self.assertFalse(is_thin_category(v_id, 1, is_parent=False), f"Virtual category {v_id} was pruned by is_thin_category")
+
+    def test_royaltoys_category_mapping_integrity(self):
+        """All RoyalToys (5555) categories in mapping must have valid EVA IDs and matching metadata."""
+        eva_cats = {}
+        with open('docs/eva_categories.csv', 'r', encoding='utf-8') as f:
+            for row in csv.DictReader(f):
+                eva_cats[row['eva_id']] = row
+
+        rt_rows = []
+        with open('docs/eva_category_mapping.csv', 'r', encoding='utf-8') as f:
+            for row in csv.DictReader(f):
+                if row['cat_id'].startswith('5555'):
+                    rt_rows.append(row)
+
+        self.assertGreaterEqual(len(rt_rows), 400)
+        mapped_count = 0
+        for r in rt_rows:
+            status = r['status']
+            cid = r['cat_id']
+            if status == 'MAPPED':
+                mapped_count += 1
+                eid = r['eva_id']
+                self.assertIn(eid, eva_cats, f"Category {cid} references unknown EVA ID {eid}")
+                eva = eva_cats[eid]
+                self.assertEqual(r['eva_name'], eva['eva_name'], f"Name mismatch for {cid}")
+                self.assertTrue(len(r['eva_path']) > 0, f"Path empty for {cid}")
+                self.assertEqual(r['tariff_base'], eva['tariff_base'], f"Tariff base mismatch for {cid}")
+                self.assertEqual(r['tariff_promo'], eva['tariff_promo'], f"Tariff promo mismatch for {cid}")
+            elif status == 'NO_EVA_CATEGORY':
+                self.assertTrue(len(r['notes']) > 0, f"NO_EVA_CATEGORY {cid} must have explanatory notes")
+
+        self.assertGreater(mapped_count, 350)
+
+    def test_resolve_supplier_5555_category(self):
+        """Test fine-grained intelligent router for RoyalToys (5555)."""
+        from masterevaxml import resolve_supplier_5555_category
+
+        # Уцінка
+        self.assertEqual(resolve_supplier_5555_category("УЦЕНКА!!! Развивающая игра-шнуровка MD 0344-UC", orig_cat="263"), "5555263")
+        self.assertEqual(resolve_supplier_5555_category("УЦЕНКА! Ночник Зайченок HB 0009", orig_cat="100"), "5555263")
+
+        # 100: РРЦ
+        self.assertEqual(resolve_supplier_5555_category("Детское автокресло i-PRO ME 1234 Black, ISOFIX", orig_cat="100"), "5555121815")
+        self.assertEqual(resolve_supplier_5555_category("Интерактивная игрушка Кальмарини денсерини Tiki Wiki", orig_cat="100"), "5555121901")
+        self.assertEqual(resolve_supplier_5555_category("Развивающая игра Ассоциации Органы чувств PSD208", orig_cat="100"), "5555104207")
+
+        # 903: Під замовлення
+        self.assertEqual(resolve_supplier_5555_category("Детский электромобиль Джип M 6380EBLR-1(24V)", orig_cat="903"), "5555116265")
+        self.assertEqual(resolve_supplier_5555_category("Приставная кровать DREAM ME 1223 Beige", orig_cat="903"), "5555116256")
+        self.assertEqual(resolve_supplier_5555_category("Велосипед детский BALANCE BL-2001, 20 дюймов", orig_cat="903"), "5555100378")
+
+        # 1185: Брендові іграшки
+        self.assertEqual(resolve_supplier_5555_category("Мягкая коллекционная игрушка Собачка Мама Лабрадор", orig_cat="1185"), "5555101231")
+        self.assertEqual(resolve_supplier_5555_category("Коллекционная фигурка-сюрприз HELLO KITTY", orig_cat="1185"), "5555120707")
+
+        # 1299: Соски та прорізувачі
+        self.assertEqual(resolve_supplier_5555_category("Прорезыватель силиконовый Банан в футляре", orig_cat="1299"), "5555121894")
+        self.assertEqual(resolve_supplier_5555_category("Пустышка силиконовая анатомическая", orig_cat="1299"), "5555101206")
+
+        # 1301: Гігієна та догляд
+        self.assertEqual(resolve_supplier_5555_category("Набор детский расческа и щетка MGZ-0717", orig_cat="1301"), "5555101207")
+        self.assertEqual(resolve_supplier_5555_category("Детский маникюрный набор ножницы и пилочка", orig_cat="1301"), "5555101601")
+        self.assertEqual(resolve_supplier_5555_category("Аспиратор назальный для новорожденных", orig_cat="1301"), "5555101204")
+        self.assertEqual(resolve_supplier_5555_category("Детская водяная грелка с чехлом", orig_cat="1301"), "5555101196")
+        self.assertEqual(resolve_supplier_5555_category("Гигиенический набор для новорожденных MGZ-0700", orig_cat="1301"), "5555101184")
+
+        # 307: Гантелі, штанги, гирі
+        self.assertEqual(resolve_supplier_5555_category("Гантели наборные 2 шт по 13,5 кг", orig_cat="307"), "5555113153")
+        self.assertEqual(resolve_supplier_5555_category("Гиря чугунная 16 кг для кроссфита", orig_cat="307"), "5555115826")
+        self.assertEqual(resolve_supplier_5555_category("Штанга олимпийская с грифом 20 кг", orig_cat="307"), "5555115829")
+        self.assertEqual(resolve_supplier_5555_category("Диск для штанги 5 кг обрезиненный", orig_cat="307"), "5555115828")
+
+        # 5: Столики та стільці
+        self.assertEqual(resolve_supplier_5555_category("Детский игровой стол с настольным хоккеем", orig_cat="5"), "5555104207")
+        self.assertEqual(resolve_supplier_5555_category("Игровой столик-Play Table Mosaic для рисования", orig_cat="5"), "5555107152")
+        self.assertEqual(resolve_supplier_5555_category("Детский стульчик Bambi пластиковый", orig_cat="5"), "5555121861")
+
+        # 229: Настільні ігри
+        self.assertEqual(resolve_supplier_5555_category("Пазл классический 500 элементов Castorland", orig_cat="229"), "5555105311")
+        self.assertEqual(resolve_supplier_5555_category("Деревянная головоломка Танграм для детей", orig_cat="229"), "5555105918")
+        self.assertEqual(resolve_supplier_5555_category("Настольная игра Казацкий поход для всей семьи", orig_cat="229"), "5555104207")
+
+        # 377: Вироби своїми руками
+        self.assertEqual(resolve_supplier_5555_category("Алмазная мозаика со стразами Картина 40х50", orig_cat="377"), "5555107353")
+        self.assertEqual(resolve_supplier_5555_category("Картина по номерам Art Craft Уютный рассвет", orig_cat="377"), "5555105310")
+        self.assertEqual(resolve_supplier_5555_category("Набор для лепки пластилин Play-Doh 4 цвета", orig_cat="377"), "5555105308")
+
+        # Редиректи категорій (автокрісла, кубик рубіка, інтерактивні тварини)
+        self.assertEqual(resolve_supplier_5555_category("Автокресло детское", orig_cat="290"), "5555121815")
+        self.assertEqual(resolve_supplier_5555_category("Кубик Рубика 3х3 скоростной", orig_cat="105"), "5555105918")
+        self.assertEqual(resolve_supplier_5555_category("Интерактивная собачка Bambi", orig_cat="1863"), "5555121901")
+
+    def test_supplier_5555_virtual_categories_protected(self):
+        """Supplier 5555 virtual categories must not be pruned by is_thin_category."""
+        from masterevaxml import is_thin_category, _SUPPLIER_5555_VIRTUAL_CATEGORIES
+        self.assertGreaterEqual(len(_SUPPLIER_5555_VIRTUAL_CATEGORIES), 70)
+        for v_id in _SUPPLIER_5555_VIRTUAL_CATEGORIES:
+            self.assertFalse(is_thin_category(v_id, 1, is_parent=False), f"Virtual category {v_id} was pruned by is_thin_category")
+
 if __name__ == '__main__':
     unittest.main()
