@@ -1213,7 +1213,7 @@ class TestCategoryIntegrity(unittest.TestCase):
 
         # 903: Під замовлення
         self.assertEqual(resolve_supplier_5555_category("Детский электромобиль Джип M 6380EBLR-1(24V)", orig_cat="903"), "5555116265")
-        self.assertEqual(resolve_supplier_5555_category("Приставная кровать DREAM ME 1223 Beige", orig_cat="903"), "5555116256")
+        self.assertEqual(resolve_supplier_5555_category("Приставная кровать DREAM ME 1223 Beige", orig_cat="903"), "5555121858")
         self.assertEqual(resolve_supplier_5555_category("Велосипед детский BALANCE BL-2001, 20 дюймов", orig_cat="903"), "5555100378")
 
         # 1185: Брендові іграшки
@@ -1257,10 +1257,21 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(resolve_supplier_5555_category("Кубик Рубика 3х3 скоростной", orig_cat="105"), "5555105918")
         self.assertEqual(resolve_supplier_5555_category("Интерактивная собачка Bambi", orig_cat="1863"), "5555121901")
 
+        # Нові збірні та прямі корекції (30 груп, 2-й прохід)
+        self.assertEqual(resolve_supplier_5555_category("Настольная игра SEX-Кубики Классические FGS51", orig_cat="223"), "5555112560")
+        self.assertEqual(resolve_supplier_5555_category("Шейкер спортивный Spider EF-7200-BL", orig_cat="115"), "5555104557")
+        self.assertEqual(resolve_supplier_5555_category("Детская Парта N 2071 со стульчиком", orig_cat="5"), "5555121862")
+        self.assertEqual(resolve_supplier_5555_category("Детский слюнявчик силиконовый Бычок", orig_cat="1297"), "5555101223")
+        self.assertEqual(resolve_supplier_5555_category("Тренировочные трусики 5-слойные MGZ-0668", orig_cat="1301"), "5555101242")
+        self.assertEqual(resolve_supplier_5555_category("Планер на магнитной основе с алмазной мозаикой", orig_cat="1095"), "5555107353")
+        self.assertEqual(resolve_supplier_5555_category("Массажный ролик Grid Roller Extreme 33 см", orig_cat="465"), "5555122879")
+        self.assertEqual(resolve_supplier_5555_category("Машинка на радиоуправлении 699-212", orig_cat="66"), "5555105752")
+        self.assertEqual(resolve_supplier_5555_category("Бассейн каркасный Intex 28200", orig_cat="766"), "5555118503")
+
     def test_supplier_5555_virtual_categories_protected(self):
         """Supplier 5555 virtual categories must not be pruned by is_thin_category."""
         from masterevaxml import is_thin_category, _SUPPLIER_5555_VIRTUAL_CATEGORIES
-        self.assertGreaterEqual(len(_SUPPLIER_5555_VIRTUAL_CATEGORIES), 70)
+        self.assertGreaterEqual(len(_SUPPLIER_5555_VIRTUAL_CATEGORIES), 90)
         for v_id in _SUPPLIER_5555_VIRTUAL_CATEGORIES:
             self.assertFalse(is_thin_category(v_id, 1, is_parent=False), f"Virtual category {v_id} was pruned by is_thin_category")
 
