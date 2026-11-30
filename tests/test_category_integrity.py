@@ -181,7 +181,7 @@ class TestCategoryIntegrity(unittest.TestCase):
         mapping = load_eva_category_mapping()
 
         rules_1200 = {k: v for k, v in mapping.items() if str(k).startswith("1200") and k != "1200"}
-        self.assertEqual(len(rules_1200), 137, "Supplier 1200 must have exactly 137 rules (47 base + 90 virtual)")
+        self.assertEqual(len(rules_1200), 196, "Supplier 1200 must have exactly 196 rules (47 base + 149 virtual)")
 
         # Test refined virtual categories
         self.assertEqual(rules_1200["1200122857"]["eva_id"], "122857") # Тостери
@@ -191,6 +191,11 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(rules_1200["1200101257"]["eva_id"], "101257") # Косметички
         self.assertEqual(rules_1200["1200119856"]["eva_id"], "119856") # Музичні інструменти
         self.assertEqual(rules_1200["1200100547"]["eva_id"], "100547") # Манікюрні набори
+        self.assertEqual(rules_1200["1200119352"]["eva_id"], "119352") # Електропростирадла
+        self.assertEqual(rules_1200["1200122668"]["eva_id"], "122668") # Інфрачервоні обігрівачі
+        self.assertEqual(rules_1200["1200101077"]["eva_id"], "101077") # Приладдя для спецій
+        self.assertEqual(rules_1200["1200104113"]["eva_id"], "104113") # Епілятори
+        self.assertEqual(rules_1200["1200121901"]["eva_id"], "121901") # Інтерактивні іграшки
 
         # Test non-EVA categories
         for no_eva in ["120030017035", "1200108482107", "120070180736", "120099320587", "1200108117197"]:
@@ -242,6 +247,29 @@ class TestCategoryIntegrity(unittest.TestCase):
         # Sport & tourism
         self.assertEqual(resolve_supplier_1200_category("Душ туристичний Camp Shower похідний переносний", orig_cat="30017047"), "1200122925")
         self.assertEqual(resolve_supplier_1200_category("Намет автоматичний 2-місний ЗЕЛЕНИЙ", orig_cat="30017047"), "1200122926")
+        self.assertEqual(resolve_supplier_1200_category("Складаний стіл туристичний кемпінговий", orig_cat="30017047"), "1200121267")
+
+        # Newly refined EVA leaf categories (composite category remapping)
+        self.assertEqual(resolve_supplier_1200_category("Простирадло електричне Electric Blanket 150х120 см", orig_cat="30017053"), "1200119352")
+        self.assertEqual(resolve_supplier_1200_category("Інфрачервоний нагрівач Crownberg Quartz 800W", orig_cat="30017053"), "1200122668")
+        self.assertEqual(resolve_supplier_1200_category("Жіночий епілятор Kemei KM-296 від USB", orig_cat="30014688"), "1200104113")
+        self.assertEqual(resolve_supplier_1200_category("Електропемза прилад для педикюру акумуляторна", orig_cat="30014688"), "1200104406")
+        self.assertEqual(resolve_supplier_1200_category("Набір для спецій 16 ємностей на підставці", orig_cat="30018858"), "1200101077")
+        self.assertEqual(resolve_supplier_1200_category("Інтерактивна іграшка Funny Parrot папуга", orig_cat="30017064"), "1200121901")
+        self.assertEqual(resolve_supplier_1200_category("Скарбничка сейф-копилка Number Banc", orig_cat="30017064"), "1200121869")
+        self.assertEqual(resolve_supplier_1200_category("Дитячий манеж ігровий сітчастий", orig_cat="30017064"), "1200121858")
+        self.assertEqual(resolve_supplier_1200_category("Світлодіодна фітолампа для росту рослин", orig_cat="30017053"), "1200122478")
+        self.assertEqual(resolve_supplier_1200_category("Полиця у ванну кімнату на присосках", orig_cat="30017053"), "1200118704")
+        self.assertEqual(resolve_supplier_1200_category("Рідке скло поліроль Willson для автомобіля", orig_cat="30017035"), "1200104212")
+
+        # Newly refined secondary audit categories
+        self.assertEqual(resolve_supplier_1200_category("Циклонний пилосос з телескопічною трубою RAF R.8703", orig_cat="30017053"), "1200122671")
+        self.assertEqual(resolve_supplier_1200_category("Вертикальний відпарювач із прасувальною дошкою і телескопічної стійкої RAF R.3048R", orig_cat="30017053"), "1200110856")
+        self.assertEqual(resolve_supplier_1200_category("Розсувний карниз для ванної та душу 110-200 см", orig_cat="30017053"), "1200122410")
+        self.assertEqual(resolve_supplier_1200_category("Інвертор 12-220V 4500 Вт чистий синус", orig_cat="30018536"), "1200121359")
+        self.assertEqual(resolve_supplier_1200_category("Мережевий подовжувач Power Socket D6 на 6 розеток", orig_cat="30018536"), "1200121358")
+        self.assertEqual(resolve_supplier_1200_category("Дитячий складаний електромобіль Go-Kart з акумулятором", orig_cat="30017064"), "1200116265")
+        self.assertEqual(resolve_supplier_1200_category("Розсувний турнік для підтягування tyrnik 1", orig_cat="30017047"), "1200122063")
 
         # Non-EVA categories
         self.assertEqual(resolve_supplier_1200_category("Автомобільний компресор для підкачування шин", orig_cat="30017035"), "120030017035")
@@ -252,7 +280,7 @@ class TestCategoryIntegrity(unittest.TestCase):
     def test_supplier_1200_virtual_categories_protected(self):
         """Virtual categories of 1200 must not be pruned by is_thin_category."""
         from masterevaxml import is_thin_category, _SUPPLIER_1200_VIRTUAL_CATEGORIES
-        self.assertEqual(len(_SUPPLIER_1200_VIRTUAL_CATEGORIES), 90, "1200 must have exactly 90 virtual categories")
+        self.assertEqual(len(_SUPPLIER_1200_VIRTUAL_CATEGORIES), 149, "1200 must have exactly 149 virtual categories")
         for v_id in _SUPPLIER_1200_VIRTUAL_CATEGORIES:
             self.assertFalse(is_thin_category(v_id, 1, is_parent=False))
             self.assertFalse(is_thin_category(v_id, 0, is_parent=False))
@@ -678,10 +706,80 @@ class TestCategoryIntegrity(unittest.TestCase):
             "4444_v19"
         )
 
+        # 6. New virtual category routing
+        self.assertEqual(
+            resolve_supplier_4444_category("Пластиковий ланч-бокс + столові прибори на 1л", "", "", "132827487"),
+            "4444_v31"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Герметичний харчовий контейнер Fresh 1,2 л", "", "", "133276111"),
+            "4444_v31"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("3D ручка принтер від мережі +3 стержня", "", "", "133276073"),
+            "4444_v32"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Дитячий набір косметичний Fashion Girl", "", "", "133276073"),
+            "4444_v33"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Сушарка для овочів та фруктів 5 ярусів", "", "", "133276074"),
+            "4444_v34"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Електрична сушарка для взуття з регулюванням", "", "", "133276118"),
+            "4444_v35"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Баночний воскоплав з терморегулятором ProWax 200", "", "", "133276069"),
+            "4444_v36"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Дитячий ігровий манеж, 120х75см, Сірий", "", "", "132827487"),
+            "4444_v37"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Тостер на 4 відділення 1300Вт RAF R.505", "", "", "133276117"),
+            "4444_v38"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Кухонний комбайн 5в1 Domotec R-6676B", "", "", "133276117"),
+            "4444_v39"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Електрична пароварка триярусна 1200Вт RAF R.5238", "", "", "132827487"),
+            "4444_v40"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Відро для сміття з імітацією плетіння 18,5*21см", "", "", "132827487"),
+            "4444_v41"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Музична боксерська гра з підсвічуванням TS-5555", "", "", "132827487"),
+            "4444_v42"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Силіконова сумка-гаманець Лабубу 17х14х4см", "", "", "133276073"),
+            "4444_v43"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Коригувальний боді з утяжкою 3XL", "", "", "133276122"),
+            "4444_v44"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Чоловіча куртка з підігрівом від USB", "", "", "133276122"),
+            "4444_v45"
+        )
+        self.assertEqual(
+            resolve_supplier_4444_category("Велотренажер механічний Vel-02", "", "", "133276106"),
+            "4444_v46"
+        )
+
     def test_supplier_4444_virtual_categories_protected(self):
         """Supplier 4444 virtual categories must not be pruned by is_thin_category."""
         from masterevaxml import is_thin_category, _SUPPLIER_4444_VIRTUAL_CATEGORIES
-        self.assertEqual(len(_SUPPLIER_4444_VIRTUAL_CATEGORIES), 30)
+        self.assertEqual(len(_SUPPLIER_4444_VIRTUAL_CATEGORIES), 46)
         for v_id in _SUPPLIER_4444_VIRTUAL_CATEGORIES:
             self.assertFalse(is_thin_category(v_id, 0), f"Virtual category {v_id} must not be thin")
 
