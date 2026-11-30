@@ -882,6 +882,15 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(rules_kievopt['5417']['eva_id'], '104012')   # Игрушки для кошек
         self.assertEqual(rules_kievopt['5352']['eva_id'], '104208')   # Подгузники для животных -> Пелюшки для собак
 
+        # Verify refined categories (laundry gel, knife sets, balls, sledges, bottles, flasks)
+        self.assertEqual(rules_kievopt['1506']['eva_id'], '100574')   # Жидкий порошок -> Гель для прання
+        self.assertEqual(rules_kievopt['4194']['eva_id'], '101097')   # Ножи и наборы -> Набори ножів
+        self.assertEqual(rules_kievopt['1448']['eva_id'], '121881')   # Мячи -> М'ячі для командних ігор
+        self.assertEqual(rules_kievopt['6529']['eva_id'], '113152')   # Мячи для фитнеса -> Фітнес м'ячі
+        self.assertEqual(rules_kievopt['1449']['eva_id'], '105921')   # Санки -> Толокари й чудомобілі
+        self.assertEqual(rules_kievopt['1969']['eva_id'], '100919')   # Бутылка для воды -> Пляшки для води
+        self.assertEqual(rules_kievopt['4097']['eva_id'], '113755')   # Термочашки -> Термоси та термокухлі
+
         # Verify rescued categories (peripherals, storage, audio, projectors)
         self.assertEqual(rules_kievopt['1198']['eva_id'], '122725')   # Мышки -> Смарт-брелоки
         self.assertEqual(rules_kievopt['1197']['eva_id'], '122725')   # Клавиатуры -> Смарт-брелоки
