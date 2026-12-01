@@ -841,7 +841,9 @@ class TestCategoryIntegrity(unittest.TestCase):
                 if r.get('supplier') == 'kievopt':
                     rules_kievopt[r['cat_id']] = r
 
-        self.assertEqual(len(rules_kievopt), 824, f"Supplier kievopt must have exactly 824 rules, got {len(rules_kievopt)}")
+        base_kievopt = {k: v for k, v in rules_kievopt.items() if not k.startswith('kievopt_v')}
+        self.assertEqual(len(base_kievopt), 824, f"Supplier kievopt must have exactly 824 base rules, got {len(base_kievopt)}")
+        self.assertGreaterEqual(len(rules_kievopt), 950)
 
         # Verify leaf node validity against eva_sheet_cache.json
         cache_path = os.path.join(os.path.dirname(__file__), '..', 'scratch', 'eva_sheet_cache.json')
@@ -863,7 +865,7 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(rules_kievopt['1092']['eva_id'], '122717')   # Наушники и гарнитуры
         self.assertEqual(rules_kievopt['1300']['eva_id'], '122876')   # Фены
         self.assertEqual(rules_kievopt['1288']['eva_id'], '121458')   # Электрочайники
-        self.assertEqual(rules_kievopt['1060']['eva_id'], '122716')   # Блоки питания для ноутбуков
+        self.assertEqual(rules_kievopt['1060']['status'], 'NO_EVA_CATEGORY')   # Блоки питания для ноутбуков (поза каталогом EVA)
         self.assertEqual(rules_kievopt['4193']['eva_id'], '100933')   # Сковородки - NEW!
         self.assertEqual(rules_kievopt['6583']['eva_id'], '120713')   # Шарики для сухого бассейна
 
@@ -887,17 +889,17 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(rules_kievopt['4194']['eva_id'], '101097')   # Ножи и наборы -> Набори ножів
         self.assertEqual(rules_kievopt['1448']['eva_id'], '121881')   # Мячи -> М'ячі для командних ігор
         self.assertEqual(rules_kievopt['6529']['eva_id'], '113152')   # Мячи для фитнеса -> Фітнес м'ячі
-        self.assertEqual(rules_kievopt['1449']['eva_id'], '105921')   # Санки -> Толокари й чудомобілі
+        self.assertEqual(rules_kievopt['1449']['eva_id'], '105952')   # Санки -> Ігри для вулиці
         self.assertEqual(rules_kievopt['1969']['eva_id'], '100919')   # Бутылка для воды -> Пляшки для води
         self.assertEqual(rules_kievopt['4097']['eva_id'], '113755')   # Термочашки -> Термоси та термокухлі
 
-        # Verify rescued categories (peripherals, storage, audio, projectors)
-        self.assertEqual(rules_kievopt['1198']['eva_id'], '122725')   # Мышки -> Смарт-брелоки
-        self.assertEqual(rules_kievopt['1197']['eva_id'], '122725')   # Клавиатуры -> Смарт-брелоки
-        self.assertEqual(rules_kievopt['1180']['eva_id'], '122718')   # USB Flash -> Кабелі та адаптери
-        self.assertEqual(rules_kievopt['1090']['eva_id'], '122725')   # Акустические системы -> Смарт-брелоки
-        self.assertEqual(rules_kievopt['1149']['eva_id'], '122725')   # Коврики для мыши -> Смарт-брелоки
-        self.assertEqual(rules_kievopt['1032']['eva_id'], '102253')   # Проекторы -> Нічник
+        # Verify non-EVA IT peripherals / projectors properly set to NO_EVA_CATEGORY (50-group audit)
+        self.assertEqual(rules_kievopt['1198']['status'], 'NO_EVA_CATEGORY')   # Мышки
+        self.assertEqual(rules_kievopt['1197']['status'], 'NO_EVA_CATEGORY')   # Клавиатуры
+        self.assertEqual(rules_kievopt['1180']['status'], 'NO_EVA_CATEGORY')   # USB Flash
+        self.assertEqual(rules_kievopt['1090']['status'], 'NO_EVA_CATEGORY')   # Акустические системы
+        self.assertEqual(rules_kievopt['1149']['status'], 'NO_EVA_CATEGORY')   # Коврики для мыши
+        self.assertEqual(rules_kievopt['1032']['status'], 'NO_EVA_CATEGORY')   # Проекторы
 
         # Verify legitimate NO_EVA_CATEGORY rules for IT components / consumables
         self.assertEqual(rules_kievopt['1215']['status'], 'NO_EVA_CATEGORY')  # Картриджи
@@ -1273,6 +1275,56 @@ class TestCategoryIntegrity(unittest.TestCase):
         from masterevaxml import is_thin_category, _SUPPLIER_5555_VIRTUAL_CATEGORIES
         self.assertGreaterEqual(len(_SUPPLIER_5555_VIRTUAL_CATEGORIES), 90)
         for v_id in _SUPPLIER_5555_VIRTUAL_CATEGORIES:
+            self.assertFalse(is_thin_category(v_id, 1, is_parent=False), f"Virtual category {v_id} was pruned by is_thin_category")
+
+    def test_kievopt_category_mapping_integrity(self):
+        """All kievopt categories in mapping must have valid EVA IDs and matching metadata."""
+        eva_cats = {}
+        with open('docs/eva_categories.csv', 'r', encoding='utf-8') as f:
+            for row in csv.DictReader(f):
+                eva_cats[row['eva_id']] = row
+
+        k_rows = []
+        with open('docs/eva_category_mapping.csv', 'r', encoding='utf-8') as f:
+            for row in csv.DictReader(f):
+                if row['supplier'] == 'kievopt':
+                    k_rows.append(row)
+
+        self.assertGreaterEqual(len(k_rows), 900)
+        mapped_count = 0
+        for r in k_rows:
+            if r['status'] == 'MAPPED':
+                mapped_count += 1
+                eid = r['eva_id']
+                self.assertIn(eid, eva_cats, f"Kievopt category {r['cat_id']} references unknown EVA ID {eid}")
+                eva = eva_cats[eid]
+                self.assertEqual(r['eva_name'], eva['eva_name'], f"Name mismatch for kievopt {r['cat_id']}")
+                self.assertTrue(len(r['eva_path']) > 0, f"Path empty for kievopt {r['cat_id']}")
+                self.assertEqual(r['tariff_base'], eva['tariff_base'], f"Tariff base mismatch for kievopt {r['cat_id']}")
+                self.assertEqual(r['tariff_promo'], eva['tariff_promo'], f"Tariff promo mismatch for kievopt {r['cat_id']}")
+        self.assertGreater(mapped_count, 750)
+
+    def test_resolve_supplier_kievopt_category(self):
+        """Test fine-grained intelligent router for Kievopt."""
+        from masterevaxml import resolve_supplier_kievopt_category
+
+        self.assertEqual(resolve_supplier_kievopt_category("Електрогрілка з підігрівом від USB", orig_cat="4832"), "kievopt_v119353")
+        self.assertEqual(resolve_supplier_kievopt_category("Электропростынь міні Теплий Пан", orig_cat="4832"), "kievopt_v119352")
+        self.assertEqual(resolve_supplier_kievopt_category("Електроковдра для SPA процедур", orig_cat="4832"), "kievopt_v119303")
+        self.assertEqual(resolve_supplier_kievopt_category("Подарочный набор для взрослых 30 желаний", orig_cat="2172"), "kievopt_v112560")
+        self.assertEqual(resolve_supplier_kievopt_category("Набор из двух пустышек латексных", orig_cat="1442"), "kievopt_v101206")
+        self.assertEqual(resolve_supplier_kievopt_category("Прорезыватель силиконовый Зайка", orig_cat="1442"), "kievopt_v121894")
+        self.assertEqual(resolve_supplier_kievopt_category("Пеленка Lionelo BAMBOO SWADDLE", orig_cat="1435"), "kievopt_v101245")
+        self.assertEqual(resolve_supplier_kievopt_category("Кувшин Ardesto 1400мл", orig_cat="5245"), "kievopt_v101133")
+        self.assertEqual(resolve_supplier_kievopt_category("Тарелка Ardesto Trento Soup", orig_cat="5824"), "kievopt_v100942")
+        self.assertEqual(resolve_supplier_kievopt_category("Брелок до ключів CARBON Mazda", orig_cat="5169"), "kievopt_v100344")
+        self.assertEqual(resolve_supplier_kievopt_category("Машинка для видалення катишків", orig_cat="1296"), "kievopt_v104404")
+
+    def test_supplier_kievopt_virtual_categories_protected(self):
+        """Supplier kievopt virtual categories must not be pruned by is_thin_category."""
+        from masterevaxml import is_thin_category, _SUPPLIER_KIEVOPT_VIRTUAL_CATEGORIES
+        self.assertGreaterEqual(len(_SUPPLIER_KIEVOPT_VIRTUAL_CATEGORIES), 100)
+        for v_id in _SUPPLIER_KIEVOPT_VIRTUAL_CATEGORIES:
             self.assertFalse(is_thin_category(v_id, 1, is_parent=False), f"Virtual category {v_id} was pruned by is_thin_category")
 
 if __name__ == '__main__':

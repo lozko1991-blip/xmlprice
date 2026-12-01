@@ -1967,6 +1967,466 @@ def resolve_supplier_1300_category(name, vendor="", desc="", orig_cat=""):
     return f"1300{clean_cat}"
 
 
+_SUPPLIER_KIEVOPT_VIRTUAL_CATEGORIES = {
+    'kievopt_v100344': 'Брелоки',
+    'kievopt_v100833': 'Електричні зубні щітки',
+    'kievopt_v100884': 'Простирадло',
+    'kievopt_v100890': 'Фартух',
+    'kievopt_v100911': 'Харчові контейнери',
+    'kievopt_v100942': 'Тарілки та салатники',
+    'kievopt_v100946': 'Склянки',
+    'kievopt_v100984': 'Дошка обробна',
+    'kievopt_v100994': 'Консервні ножі та ключі',
+    'kievopt_v100996': 'Кухонні ножиці',
+    'kievopt_v101023': 'Підставки для посуду',
+    'kievopt_v101042': 'Точило (мусат)',
+    'kievopt_v101094': 'Набір кухонного приладдя',
+    'kievopt_v101133': 'Глечики, графини, набори для напоїв',
+    'kievopt_v101184': 'Набори (дитячий догляд)',
+    'kievopt_v101196': 'Дитячі грілки',
+    'kievopt_v101197': 'Іграшки для купання (ванни)',
+    'kievopt_v101206': 'Пустушки',
+    'kievopt_v101207': 'Гребінці дитячі',
+    'kievopt_v101212': 'Пляшечки для годування',
+    'kievopt_v101217': 'Набір дитячого посуду',
+    'kievopt_v101223': 'Слинявчики',
+    'kievopt_v101228': 'Соски',
+    'kievopt_v101231': 'Мʼякі іграшки',
+    'kievopt_v101232': 'Розвивальні килимки',
+    'kievopt_v101240': 'Мобілі',
+    'kievopt_v101241': 'Підгузки дитячі',
+    'kievopt_v101245': 'Одноразові пелюшки (дитячі)',
+    'kievopt_v101417': 'Молоковідсмоктувач',
+    'kievopt_v101601': 'Дитячий манікюрний набір',
+    'kievopt_v102201': 'Чайники для плити',
+    'kievopt_v102253': 'Нічник',
+    'kievopt_v102603': 'Непромокаючий наматрацник дитячий',
+    'kievopt_v103202': 'Свічки',
+    'kievopt_v103704': 'Фрезери',
+    'kievopt_v104003': 'Домашні капці жіночі',
+    'kievopt_v104006': 'Йоржик для туалету',
+    'kievopt_v104056': 'Органайзери для зберігання',
+    'kievopt_v104075': 'Дитяча декоративна косметика',
+    'kievopt_v104077': 'Дитяча література',
+    'kievopt_v104207': 'Настільні ігри',
+    'kievopt_v104263': 'Ваги для підлоги',
+    'kievopt_v104307': 'Світлодіодні лампи (LED)',
+    'kievopt_v105308': 'Набір для ліплення',
+    'kievopt_v105309': 'Набори для творчості',
+    'kievopt_v105310': 'Картини за номерами',
+    'kievopt_v105311': 'Пазли',
+    'kievopt_v105924': 'Антистрес',
+    'kievopt_v105952': 'Ігри для вулиці',
+    'kievopt_v106457': 'Фломастери',
+    'kievopt_v106608': 'Блокноти',
+    'kievopt_v106803': 'Подарункові коробки',
+    'kievopt_v107152': 'Столи для малювання',
+    'kievopt_v107353': 'Алмазна мозаїка',
+    'kievopt_v109402': 'Наматрацники та підматрацники',
+    'kievopt_v109405': 'Рушники',
+    'kievopt_v109555': 'Дитячі простирадла',
+    'kievopt_v110859': 'Дитячі фотоапарати та відеокамери',
+    'kievopt_v111704': 'Підставки для книг',
+    'kievopt_v111708': 'Папки шкільні',
+    'kievopt_v112107': 'Панно та барельєфи',
+    'kievopt_v112108': 'Постери',
+    'kievopt_v112152': 'Фотоальбоми',
+    'kievopt_v112153': 'Фоторамки',
+    'kievopt_v112204': 'Картини',
+    'kievopt_v112255': 'Намиста на ялинку',
+    'kievopt_v112260': 'Ялинкові іграшки',
+    'kievopt_v112304': 'Штучні ялинки',
+    'kievopt_v112311': 'Новорічні фігурки',
+    'kievopt_v112313': 'Новорічний декор на стіл',
+    'kievopt_v112356': 'Світлодіодні гірлянди',
+    'kievopt_v112360': 'Подарункові пакети',
+    'kievopt_v112560': 'Еротичні настільні ігри',
+    'kievopt_v113153': 'Гантелі',
+    'kievopt_v113655': 'Кухонні термометри',
+    'kievopt_v113657': 'Кухарські лопатки, ложки, виделки',
+    'kievopt_v113702': 'Сушіння та органайзери для посуду',
+    'kievopt_v113804': 'Барні шейкери',
+    'kievopt_v113857': 'Каструлі, ковші',
+    'kievopt_v114003': 'Форми та листи для випічки',
+    'kievopt_v114011': 'Світлодіодна стрічка',
+    'kievopt_v115652': 'Дитячі нічники',
+    'kievopt_v115705': 'Йога',
+    'kievopt_v115815': 'Аксесуари для басейну та аквафітнесу',
+    'kievopt_v115826': 'Гирі',
+    'kievopt_v115828': 'Диски для штанг та гантелей',
+    'kievopt_v115829': 'Штанги',
+    'kievopt_v116270': 'Ліхтарі та аксесуари',
+    'kievopt_v116271': 'Студійне світло',
+    'kievopt_v116272': 'Вуличне освітлення',
+    'kievopt_v116705': 'Наліпки та стікери',
+    'kievopt_v117861': 'Настільні лампи',
+    'kievopt_v117906': 'Тримачі',
+    'kievopt_v118204': 'Підручники, навчальні посібники',
+    'kievopt_v118252': 'Щоденники шкільні',
+    'kievopt_v118303': 'Набори маркерів',
+    'kievopt_v118308': 'Папір офісний',
+    'kievopt_v118508': 'Дощовики для дівчаток',
+    'kievopt_v118704': 'Полиці у ванну',
+    'kievopt_v118705': 'Дозатори для мила',
+    'kievopt_v118706': 'Підставки для зубних щіток',
+    'kievopt_v118707': 'Тримачі рушників',
+    'kievopt_v118708': 'Тримачі туалетного паперу',
+    'kievopt_v118709': 'Набори для ванної кімнати',
+    'kievopt_v119303': 'Електроковдри',
+    'kievopt_v119352': 'Електропростирадла',
+    'kievopt_v119353': 'Електрогрілки',
+    'kievopt_v119358': 'Теплі комбінезони для малюків',
+    'kievopt_v119956': 'Аксесуари для дитячого посуду',
+    'kievopt_v120704': 'Різні набори для дитячої творчості',
+    'kievopt_v120713': 'Іграшки для малюків',
+    'kievopt_v121260': 'Спальні мішки',
+    'kievopt_v121261': 'Туристичні килимки',
+    'kievopt_v121267': 'Складані меблі',
+    'kievopt_v121421': 'Осушувачі повітря',
+    'kievopt_v121861': 'Дитячі стільці',
+    'kievopt_v121862': 'Парти',
+    'kievopt_v121869': 'Скарбнички',
+    'kievopt_v121874': 'Ракетки для настільного тенісу',
+    'kievopt_v121875': 'М\'ячі для настільного тенісу',
+    'kievopt_v121880': 'Сітки для настільного тенісу',
+    'kievopt_v121882': 'Бадмінтон, спідмінтон, сквош',
+    'kievopt_v121894': 'Брязкальця та прорізувачі',
+    'kievopt_v121896': 'Карнавальні костюми',
+    'kievopt_v121898': 'Дошки для малювання',
+    'kievopt_v121900': 'Розвивальні ігрові центри',
+    'kievopt_v121901': 'Інтерактивні іграшки',
+    'kievopt_v122070': 'М\'ячі для великого тенісу',
+    'kievopt_v122255': 'Вентилятор побутовий',
+    'kievopt_v122278': 'Туристичні ножі',
+    'kievopt_v122363': 'Дзеркала в ванну',
+    'kievopt_v122458': 'Поручні для ванної кімнати',
+    'kievopt_v122459': 'Тримачі для ванної кімнати',
+    'kievopt_v122875': 'Інша дрібна техніка',
+    'kievopt_v122926': 'Намети й аксесуари',
+}
+
+
+def resolve_supplier_kievopt_category(name, vendor="", desc="", orig_cat=""):
+    """
+    Інтелектуальний класифікатор категорій для постачальника Kievopt (kievopt.com.ua).
+    Розподіляє збірні та неспецифічні категорії на точні віртуальні категорії EVA.
+    """
+    n = (name or "").lower()
+    orig = str(orig_cat or "").strip()
+
+    # 1. Домашний текстиль з підігрівом (4832)
+    if orig == "4832":
+        if any(k in n for k in ["грелк", "грілк"]):
+            return "kievopt_v119353"
+        if any(k in n for k in ["простын", "простирад"]):
+            return "kievopt_v119352"
+        return "kievopt_v119303"
+
+    # 2. Соски, пустушки, прорізувачі (1442)
+    if orig == "1442":
+        if any(k in n for k in ["пустыш", "пустушк", "цепочка для пустышки", "держатель для пустышки"]):
+            return "kievopt_v101206"
+        if any(k in n for k in ["соска", "соски"]):
+            return "kievopt_v101228"
+        return "kievopt_v121894"
+
+    # 3. Дитячий посуд (1437)
+    if orig == "1437":
+        if any(k in n for k in ["раскопок", "розкопок", "кристал"]):
+            return "kievopt_v120704"
+        if any(k in n for k in ["термосумка", "термоконтейнер", "ниблер", "ніблер", "сушилка"]):
+            return "kievopt_v119956"
+        if any(k in n for k in ["слюнявчик", "слинявчик", "нагрудник"]):
+            return "kievopt_v101223"
+        if any(k in n for k in ["бутылочк", "пляшечк"]):
+            return "kievopt_v101212"
+        return "kievopt_v101217"
+
+    # 4. Підгузки і пелюшки (1435)
+    if orig == "1435":
+        if any(k in n for k in ["пеленк", "пелюшк", "подстилк", "клеенк", "підкладк"]):
+            return "kievopt_v101245"
+        if any(k in n for k in ["простын", "простирад"]):
+            return "kievopt_v109555"
+        return "kievopt_v101241"
+
+    # 5. Набори по догляду за дитиною (5069)
+    if orig == "5069":
+        if any(k in n for k in ["грелк", "грілк"]):
+            return "kievopt_v101196"
+        if any(k in n for k in ["пакетик", "еды", "їжі"]):
+            return "kievopt_v100911"
+        if any(k in n for k in ["маникюр", "манікюр"]):
+            return "kievopt_v101601"
+        if any(k in n for k in ["расчес", "гребін"]):
+            return "kievopt_v101207"
+        if any(k in n for k in ["нагрудник", "слюнявчик", "слинявчик"]):
+            return "kievopt_v101223"
+        if any(k in n for k in ["ковш для купания", "контейнер для игрушек для купания"]):
+            return "kievopt_v101197"
+        return "kievopt_v101184"
+
+    # 6. Молоковідсмоктувачі (1439)
+    if orig == "1439":
+        if any(k in n for k in ["пищевой контейнер", "харчовий контейнер"]):
+            return "kievopt_v100911"
+        return "kievopt_v101417"
+
+    # 7. Дитяча косметика (4297)
+    if orig == "4297":
+        if any(k in n for k in ["фломастер", "маркер"]):
+            return "kievopt_v106457"
+        return "kievopt_v104075"
+
+    # 8. Ігрові набори (1416)
+    if orig == "1416":
+        if any(k in n for k in ["купания", "купання", "ванн", "водный коврик"]):
+            return "kievopt_v101197"
+        if any(k in n for k in ["погремуш", "брязкальц"]):
+            return "kievopt_v121894"
+        if any(k in n for k in ["мягкая", "м'яка", "плюш"]):
+            return "kievopt_v101231"
+        if any(k in n for k in ["рисован", "малюван"]):
+            return "kievopt_v121898"
+        if any(k in n for k in ["книга", "книжка"]):
+            return "kievopt_v104077"
+        return "kievopt_v121900"
+
+    # 9. Розвиваючі іграшки (1427)
+    if orig == "1427":
+        if any(k in n for k in ["антистресс", "антистрес", "spiner", "спіннер", "сквиш"]):
+            return "kievopt_v105924"
+        return "kievopt_v121900"
+
+    # 10. Іграшки для малюків (1452)
+    if orig == "1452":
+        if any(k in n for k in ["ванн", "купання"]):
+            return "kievopt_v101197"
+        if any(k in n for k in ["погремуш", "брязкальц"]):
+            return "kievopt_v121894"
+        if any(k in n for k in ["мобиль", "мобіль"]):
+            return "kievopt_v101240"
+        return "kievopt_v120713"
+
+    # 11. Подарункові набори (2172)
+    if orig == "2172":
+        if any(k in n for k in ["свеч", "свіч"]):
+            return "kievopt_v103202"
+        if any(k in n for k in ["книг"]):
+            return "kievopt_v104077"
+        if any(k in n for k in ["взрослых", "дорослих", "пикант", "желаний", "бажань", "секс", "18+"]):
+            return "kievopt_v112560"
+        return "kievopt_v106803"
+
+    # 12. Книги (5152)
+    if orig == "5152":
+        if any(k in n for k in ["постер"]):
+            return "kievopt_v112108"
+        if any(k in n for k in ["тренировоч", "математик", "таблица", "таблиця", "класс", "клас", "письм"]):
+            return "kievopt_v118204"
+        if any(k in n for k in ["электронная", "електронна", "музык", "музик"]):
+            return "kievopt_v121901"
+        return "kievopt_v104077"
+
+    # 13. Фотоальбоми та декор (2185)
+    if orig == "2185":
+        if any(k in n for k in ["альбом"]):
+            return "kievopt_v112152"
+        if any(k in n for k in ["постер"]):
+            return "kievopt_v112108"
+        if any(k in n for k in ["панно", "макраме"]):
+            return "kievopt_v112107"
+        return "kievopt_v112204"
+
+    # 14. Закладки для книг (5267)
+    if orig == "5267":
+        if any(k in n for k in ["накле", "наліп", "стикер", "стікер"]):
+            return "kievopt_v116705"
+        return "kievopt_v106608"
+
+    # 15. Світильники, нічники (3386)
+    if orig == "3386":
+        if any(k in n for k in ["лента", "стрічка"]):
+            return "kievopt_v114011"
+        if any(k in n for k in ["детский", "дитячий", "панда", "капибара", "единорог", "єдиноріг"]):
+            return "kievopt_v115652"
+        return "kievopt_v102253"
+
+    # 16. Ялинкові іграшки (5105)
+    if orig == "5105":
+        if any(k in n for k in ["гирлянд", "гірлянд"]):
+            return "kievopt_v112356"
+        if any(k in n for k in ["сапог", "санта", "снеговик", "сніговик"]):
+            return "kievopt_v112311"
+        return "kievopt_v112260"
+
+    # 17. Кухонне приладдя (4308, 2448)
+    if orig in ["4308", "2448"]:
+        if any(k in n for k in ["разделочная доска", "обробна дошка"]):
+            return "kievopt_v100984"
+        if any(k in n for k in ["подставка под горячее", "підставка під гаряче"]):
+            return "kievopt_v101023"
+        if any(k in n for k in ["ножницы", "ножиці"]):
+            return "kievopt_v100996"
+        if any(k in n for k in ["закаточный ключ", "ключ для закат"]):
+            return "kievopt_v100994"
+        if any(k in n for k in ["сушилка", "сушарка", "органайзер для кастрюль", "органайзер для крышек", "подставка для сковородок"]):
+            return "kievopt_v113702"
+        if any(k in n for k in ["шейкер"]):
+            return "kievopt_v113804"
+        if any(k in n for k in ["полка", "полиця"]):
+            return "kievopt_v118704"
+        if any(k in n for k in ["ложка", "лопатка", "щипцы", "щипці"]):
+            return "kievopt_v113657"
+        return "kievopt_v101094"
+
+    # 18. Посуд для кухні (2746)
+    if orig == "2746":
+        if any(k in n for k in ["форм"]):
+            return "kievopt_v114003"
+        if any(k in n for k in ["контейнер"]):
+            return "kievopt_v100911"
+        return "kievopt_v113857"
+
+    # 19. Посуд для чаю та кави (4201)
+    if orig == "4201":
+        if any(k in n for k in ["стакан", "склянк"]):
+            return "kievopt_v100946"
+        return "kievopt_v102201"
+
+    # 20. Все для ванної кімнати (2197, 2446)
+    if orig in ["2197", "2446"]:
+        if any(k in n for k in ["зеркало", "дзеркало"]):
+            return "kievopt_v122363"
+        if any(k in n for k in ["ершик", "йоржик"]):
+            return "kievopt_v104006"
+        if any(k in n for k in ["дозатор", "диспенсер"]):
+            return "kievopt_v118705"
+        if any(k in n for k in ["туалетной бумаги", "туалетного паперу"]):
+            return "kievopt_v118708"
+        if any(k in n for k in ["полотен", "рушник"]):
+            return "kievopt_v118707"
+        if any(k in n for k in ["ручка на присос", "поруч"]):
+            return "kievopt_v122458"
+        if any(k in n for k in ["набор для ванной", "набір для ванної"]):
+            return "kievopt_v118709"
+        if any(k in n for k in ["стакан с держателем"]):
+            return "kievopt_v118706"
+        return "kievopt_v122459"
+
+    # 21. Настільний теніс і бадмінтон (1401)
+    if orig == "1401":
+        if any(k in n for k in ["бадминтон", "бадмінтон", "волан"]):
+            return "kievopt_v121882"
+        if any(k in n for k in ["большого тенниса", "великого тенісу"]):
+            return "kievopt_v122070"
+        if any(k in n for k in ["сетка", "сітка"]):
+            return "kievopt_v121880"
+        return "kievopt_v121874"
+
+    # 22. Гантелі, штанги, гирі (1414)
+    if orig == "1414":
+        if any(k in n for k in ["гиря", "гири", "гирі"]):
+            return "kievopt_v115826"
+        if any(k in n for k in ["штанга", "гриф"]):
+            return "kievopt_v115829"
+        if any(k in n for k in ["диск", "блин"]):
+            return "kievopt_v115828"
+        return "kievopt_v113153"
+
+    # 23. Ваги (1291, 1474)
+    if orig in ["1291", "1474"]:
+        if any(k in n for k in ["ювелир", "ювелір", "карман", "кишеньк"]):
+            return "kievopt_v122875"
+        return "kievopt_v104263"
+
+    # 24. Ігровий коврик / плакати (1767)
+    if orig == "1767":
+        if any(k in n for k in ["плакат"]):
+            return "kievopt_v121901"
+        return "kievopt_v101232"
+
+    # 25. Прикольні подарунки (2181)
+    if orig == "2181":
+        if any(k in n for k in ["лайтбокс", "ночник", "нічник"]):
+            return "kievopt_v102253"
+        if any(k in n for k in ["блокнот"]):
+            return "kievopt_v106608"
+        if any(k in n for k in ["графин"]):
+            return "kievopt_v101133"
+        return "kievopt_v120704"
+
+    # 26. Шкільні набори (4558)
+    if orig == "4558":
+        if any(k in n for k in ["лепки", "ліпки", "скульптур"]):
+            return "kievopt_v105308"
+        return "kievopt_v121900"
+
+    # 27. Прямі виправлення категорій kievopt
+    corrections = {
+        "4521": "kievopt_v106608",  # Записные книги -> Блокноти
+        "1574": "kievopt_v106608",  # Канцелярские книги -> Блокноти
+        "5277": "kievopt_v118252",  # Дневники школьные -> Щоденники шкільні
+        "1603": "kievopt_v111708",  # Папка - конверт -> Папки шкільні
+        "5257": "kievopt_v117906",  # Подставки для книг (тримачі телефонів) -> Тримачі
+        "1619": "kievopt_v106457",  # Маркер -> Фломастери
+        "2037": "kievopt_v118303",  # Набор маркеров -> Набори маркерів
+        "1632": "kievopt_v106457",  # Фломастеры -> Фломастери
+        "1220": "kievopt_v118308",  # Бумага и пленки -> Папір офісний
+        "5195": "kievopt_v100344",  # Брелки -> Брелоки
+        "5169": "kievopt_v100344",  # Брелки -> Брелоки
+        "5107": "kievopt_v112255",  # Ожерелье на елку -> Намиста на ялинку
+        "5113": "kievopt_v112313",  # Декоративные украшения -> Новорічний декор на стіл
+        "3649": "kievopt_v112313",  # Всё для праздника -> Новорічний декор на стіл
+        "5824": "kievopt_v100942",  # Тарелки -> Тарілки та салатники
+        "5245": "kievopt_v101133",  # Кувшины -> Глечики, графини
+        "5811": "kievopt_v118707",  # Держатели бумажных полотенец -> Тримачі рушників
+        "3697": "kievopt_v113655",  # Кухонные термометры -> Кухонні термометри
+        "1376": "kievopt_v122278",  # Ножи (туристичні) -> Туристичні ножі
+        "1292": "kievopt_v100833",  # Зубные щетки (електричні) -> Електричні зубні щітки
+        "5495": "kievopt_v115705",  # Коврики для йоги -> Йога
+        "1412": "kievopt_v121261",  # Туристические коврики -> Туристичні килимки
+        "1405": "kievopt_v122926",  # Палатки и тенты -> Намети й аксесуари
+        "1408": "kievopt_v121260",  # Спальные мешки -> Спальні мішки
+        "6032": "kievopt_v121874",  # Ракетки для настольного тенниса -> Ракетки для НТ
+        "6035": "kievopt_v121874",  # Аксессуары для настольного тенниса -> Ракетки для НТ
+        "6533": "kievopt_v115815",  # Надувные игрушки для бассейна -> Аксесуари для басейну
+        "2155": "kievopt_v104003",  # Прикольные тапки -> Домашні капці жіночі
+        "4584": "kievopt_v100884",  # Простынь -> Простирадло
+        "5189": "kievopt_v100890",  # Фартухи -> Фартух
+        "2173": "kievopt_v100890",  # Прикольные фартуки -> Фартух
+        "5475": "kievopt_v100890",  # Фартуки для творчества -> Фартух
+        "4553": "kievopt_v121861",  # Детские кресла и стулья -> Дитячі стільці
+        "1449": "kievopt_v105952",  # Санки -> Ігри для вулиці
+        "2032": "kievopt_v105952",  # Аксессуары к санкам -> Ігри для вулиці
+        "2187": "kievopt_v121869",  # Книги Сейф -> Скарбнички
+        "3099": "kievopt_v116272",  # Уличные светильники -> Вуличне освітлення
+        "1596": "kievopt_v112360",  # Подарочный пакет -> Подарункові пакети
+        "2442": "kievopt_v106803",  # Подарочные коробки -> Подарункові коробки
+        "2175": "kievopt_v112108",  # Скретч-карты мира -> Постери
+        "5256": "kievopt_v112108",  # Скретч постеры -> Постери
+        "1680": "kievopt_v119358",  # Комбинезоны -> Теплі комбінезони для малюків
+        "5022": "kievopt_v119358",  # Комплекты верхней одежды -> Теплі комбінезони для малюків
+        "5021": "kievopt_v119358",  # Полукомбинезоны -> Теплі комбінезони для малюків
+        "2147": "kievopt_v121896",  # Карнавальные костюмы для взрослых -> Карнавальні костюми
+        "4441": "kievopt_v116271",  # Наборы для блогера -> Студійне світло
+        "1345": "kievopt_v122255",  # Кондиционеры (вентилятори) -> Вентилятор побутовий
+        "1786": "kievopt_v121421",  # Осушитель воздуха -> Осушувачі повітря
+        "4703": "kievopt_v120704",  # Мел (Жидкий мел) -> Різні набори для дитячої творчості
+        "5192": "kievopt_v121898",  # Планшет для рисования -> Дошки для малювання
+        "1457": "kievopt_v105921",  # Чудомобили -> Толокари й чудомобілі
+        "1127": "kievopt_v112153",  # Фоторамки -> Фоторамки
+        "4481": "kievopt_v109402",  # Наматрацник -> Наматрацники та підматрацники
+        "4626": "kievopt_v118704",  # Полки для ванной комнаты -> Полиці у ванну
+        "1296": "kievopt_v104404",  # Машинки для чистки трикотажа -> Машинки для зістригання ковтунців
+    }
+
+    if orig in corrections:
+        return corrections[orig]
+
+    return orig
+
+
 _SUPPLIER_5555_VIRTUAL_CATEGORIES = {
     '5555100341': 'Парасолі',
     '5555100344': 'Брелоки',
@@ -2514,7 +2974,7 @@ def is_thin_category(cat_id, count, is_parent=False):
     """
     if is_parent:
         return False
-    if str(cat_id) in _SUPPLIER_3000_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_9999_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1200_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1100_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_3333_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_4444_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1300_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_5555_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1400_VIRTUAL_CATEGORIES:
+    if str(cat_id) in _SUPPLIER_3000_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_9999_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1200_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1100_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_3333_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_4444_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1300_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_5555_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_KIEVOPT_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1400_VIRTUAL_CATEGORIES:
         return False
     if str(cat_id).startswith("2000"):
         return count < 10
@@ -3715,6 +4175,12 @@ def process():
             v_cat.text = v_name
             final_categories[v_id] = v_cat
 
+    for v_id, v_name in _SUPPLIER_KIEVOPT_VIRTUAL_CATEGORIES.items():
+        if v_id not in final_categories:
+            v_cat = ET.Element("category", id=v_id)
+            v_cat.text = v_name
+            final_categories[v_id] = v_cat
+
     for v_id, v_name in _SUPPLIER_1400_VIRTUAL_CATEGORIES.items():
         if v_id not in final_categories:
             v_cat = ET.Element("category", id=v_id)
@@ -3782,6 +4248,8 @@ def process():
                 cat_id = resolve_supplier_5555_category(get_name(offer), offer.findtext('vendor') or '', '', orig_cat)
             elif prefix == '1400':
                 cat_id = resolve_supplier_1400_category(get_name(offer), offer.findtext('vendor') or '', '', orig_cat)
+            elif prefix == '' and 'kievopt' in domain:
+                cat_id = resolve_supplier_kievopt_category(get_name(offer), offer.findtext('vendor') or '', '', orig_cat)
             cat_element = final_categories.get(cat_id)
             cat_name = cat_element.text if cat_element is not None else ""
             offer_name = get_name(offer)
@@ -3971,6 +4439,8 @@ def process():
                     cat_id = resolve_supplier_5555_category(name_ua, vendor, desc, orig_cat)
                 elif prefix == '1400':
                     cat_id = resolve_supplier_1400_category(name_ua, vendor, desc, orig_cat)
+                elif prefix == '' and 'kievopt' in domain:
+                    cat_id = resolve_supplier_kievopt_category(name_ua, vendor, desc, orig_cat)
 
                 # Якщо категорія відсутня у списку категорій постачальника -
                 # переносимо товар у фіксовану категорію "Інші товари [Постачальник]"
