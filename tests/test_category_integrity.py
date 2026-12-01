@@ -181,7 +181,7 @@ class TestCategoryIntegrity(unittest.TestCase):
         mapping = load_eva_category_mapping()
 
         rules_1200 = {k: v for k, v in mapping.items() if str(k).startswith("1200") and k != "1200"}
-        self.assertEqual(len(rules_1200), 196, "Supplier 1200 must have exactly 196 rules (47 base + 149 virtual)")
+        self.assertEqual(len(rules_1200), 223, "Supplier 1200 must have 223 rules (48 base + 175 virtual)")
 
         # Test refined virtual categories
         self.assertEqual(rules_1200["1200122857"]["eva_id"], "122857") # Тостери
@@ -276,11 +276,19 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(resolve_supplier_1200_category("Уцінка. Пошкоджена упаковка", orig_cat="108482107"), "1200108482107")
         self.assertEqual(resolve_supplier_1200_category("Портативна Bluetooth колонка Boombox", orig_cat="70180736"), "120070180736")
         self.assertEqual(resolve_supplier_1200_category("Вібратор-яйце Spark of love", orig_cat="99320587"), "120099320587")
+        self.assertEqual(resolve_supplier_1200_category("Чайник зі свистком Haus Roland HRS704", orig_cat="152769658"), "1200102201")
+        self.assertEqual(resolve_supplier_1200_category("Мультипіч DENX DX1786", orig_cat="152769665"), "1200121553")
+        self.assertEqual(resolve_supplier_1200_category("Гель для душу Bilou 200 мл", orig_cat="110446915"), "1200100222")
+        self.assertEqual(resolve_supplier_1200_category("Фоторамка Love Crystocraft", orig_cat="99320587"), "1200112153")
+        self.assertEqual(resolve_supplier_1200_category("Дзеркало настільне з підсвіткою LED", orig_cat="30014688"), "1200117902")
+        self.assertEqual(resolve_supplier_1200_category("Окуляри віртуальної реальності VR BOX 2.0", orig_cat="30018536"), "1200121605")
+        self.assertEqual(resolve_supplier_1200_category("Квадрокоптер дрон DM93 Wi-Fi", orig_cat="30017064"), "1200105752")
+        self.assertEqual(resolve_supplier_1200_category("Смарт-годинник дитячий UWatch Q90", orig_cat="30017064"), "1200122706")
 
     def test_supplier_1200_virtual_categories_protected(self):
         """Virtual categories of 1200 must not be pruned by is_thin_category."""
         from masterevaxml import is_thin_category, _SUPPLIER_1200_VIRTUAL_CATEGORIES
-        self.assertEqual(len(_SUPPLIER_1200_VIRTUAL_CATEGORIES), 149, "1200 must have exactly 149 virtual categories")
+        self.assertEqual(len(_SUPPLIER_1200_VIRTUAL_CATEGORIES), 175, "1200 must have 175 virtual categories")
         for v_id in _SUPPLIER_1200_VIRTUAL_CATEGORIES:
             self.assertFalse(is_thin_category(v_id, 1, is_parent=False))
             self.assertFalse(is_thin_category(v_id, 0, is_parent=False))
