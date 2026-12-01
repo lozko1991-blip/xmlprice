@@ -1319,6 +1319,11 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(resolve_supplier_kievopt_category("Тарелка Ardesto Trento Soup", orig_cat="5824"), "kievopt_v100942")
         self.assertEqual(resolve_supplier_kievopt_category("Брелок до ключів CARBON Mazda", orig_cat="5169"), "kievopt_v100344")
         self.assertEqual(resolve_supplier_kievopt_category("Машинка для видалення катишків", orig_cat="1296"), "kievopt_v104404")
+        self.assertEqual(resolve_supplier_kievopt_category("Тісто для ліпки Діно-світ 12 кольорів", orig_cat="1731"), "kievopt_v105308")
+        self.assertEqual(resolve_supplier_kievopt_category("Планшет дитячий кольоровий LCD для малювання", orig_cat="1200"), "kievopt_v121898")
+        self.assertEqual(resolve_supplier_kievopt_category("Детский стол-проектор 050-99-100-1-3", orig_cat="1032"), "kievopt_v107152")
+        self.assertEqual(resolve_supplier_kievopt_category("Настольная игра 100 вопросов друг другу 18+", orig_cat="1425"), "kievopt_v112560")
+        self.assertEqual(resolve_supplier_kievopt_category("Яйцеварка электрическая на 6 яиц", orig_cat="2148"), "kievopt_v122874")
 
     def test_supplier_kievopt_virtual_categories_protected(self):
         """Supplier kievopt virtual categories must not be pruned by is_thin_category."""

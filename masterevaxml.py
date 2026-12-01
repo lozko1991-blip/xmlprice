@@ -1973,8 +1973,10 @@ _SUPPLIER_KIEVOPT_VIRTUAL_CATEGORIES = {
     'kievopt_v100884': 'Простирадло',
     'kievopt_v100890': 'Фартух',
     'kievopt_v100911': 'Харчові контейнери',
+    'kievopt_v100933': 'Сковорода',
     'kievopt_v100942': 'Тарілки та салатники',
     'kievopt_v100946': 'Склянки',
+    'kievopt_v100968': 'Кошики (фруктівниці)',
     'kievopt_v100984': 'Дошка обробна',
     'kievopt_v100994': 'Консервні ножі та ключі',
     'kievopt_v100996': 'Кухонні ножиці',
@@ -2101,6 +2103,7 @@ _SUPPLIER_KIEVOPT_VIRTUAL_CATEGORIES = {
     'kievopt_v122363': 'Дзеркала в ванну',
     'kievopt_v122458': 'Поручні для ванної кімнати',
     'kievopt_v122459': 'Тримачі для ванної кімнати',
+    'kievopt_v122874': 'Яйцеварки',
     'kievopt_v122875': 'Інша дрібна техніка',
     'kievopt_v122926': 'Намети й аксесуари',
 }
@@ -2278,7 +2281,41 @@ def resolve_supplier_kievopt_category(name, vendor="", desc="", orig_cat=""):
             return "kievopt_v118704"
         if any(k in n for k in ["ложка", "лопатка", "щипцы", "щипці"]):
             return "kievopt_v113657"
+        if any(k in n for k in ["фруктов"]):
+            return "kievopt_v100968"
+        if any(k in n for k in ["сковород"]):
+            return "kievopt_v100933"
+        if any(k in n for k in ["судочк", "контейнер"]):
+            return "kievopt_v100911"
         return "kievopt_v101094"
+
+    # 17b. Форми для яєць / Яйцеварки (2148)
+    if orig == "2148":
+        if any(k in n for k in ["яйцеварк", "электрическ", "електричн"]):
+            return "kievopt_v122874"
+        return "kievopt_v114003"
+
+    # 17c. Настільні ігри (1425) - відсіюємо 18+ та пазли
+    if orig == "1425":
+        if any(k in n for k in ["18+", "секс", "sex", "еще ближе", "ще ближче"]):
+            return "kievopt_v112560"
+        if "пазл" in n:
+            return "kievopt_v105311"
+        return "kievopt_v104207"
+
+    # 17d. Дитячі товари, що затесались у не-EVA IT/інструмент категоріях
+    if orig == "1731":
+        if any(k in n for k in ["тесто", "тісто", "ліпки", "лепки"]):
+            return "kievopt_v105308"
+        return orig
+    if orig == "1200":
+        if any(k in n for k in ["детск", "дитяч", "рисован", "малюван"]):
+            return "kievopt_v121898"
+        return orig
+    if orig == "1032":
+        if any(k in n for k in ["детск", "дитяч", "стол-проектор"]):
+            return "kievopt_v107152"
+        return orig
 
     # 18. Посуд для кухні (2746)
     if orig == "2746":
@@ -2419,6 +2456,7 @@ def resolve_supplier_kievopt_category(name, vendor="", desc="", orig_cat=""):
         "4481": "kievopt_v109402",  # Наматрацник -> Наматрацники та підматрацники
         "4626": "kievopt_v118704",  # Полки для ванной комнаты -> Полиці у ванну
         "1296": "kievopt_v104404",  # Машинки для чистки трикотажа -> Машинки для зістригання ковтунців
+        "4632": "kievopt_v105308",  # Пластилин -> Набір для ліплення
     }
 
     if orig in corrections:
