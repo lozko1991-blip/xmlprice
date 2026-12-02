@@ -1,5 +1,9 @@
 # Конфігурація націнок для кожного постачальника
 # 
+# Щоб задати мінімальну ціну товару, від якої він потрапляє в продаж:
+#     "min_price_raw": 600,    # мінімум від вхідної ціни постачальника (до націнки); None = не обмежувати
+#     "min_price_final": 400,  # або мінімум від фінальної ціни (після націнки); якщо обидва None — діє глобальний MIN_PRICE_THRESHOLD (199 грн)
+#
 # Щоб додати мінімальний заробіток, додайте рядок (наприклад, для 120 грн):
 #     "min_profit_uah": 120,
 # Якщо вказано 0 або параметр відсутній - мінімальна націнка не застосовується.
@@ -12,6 +16,7 @@
 
 CUSTOM_MARKUP = {
     "dropt.in.ua": {
+        "min_price_raw":  None,   # мінімум від ціни постачальника (None = не обмежувати)
         "min_profit_uah": 130,
         "markup_percent": 1.27,  # резерв (якщо markup_tiers видалити)
         "markup_fixed":   60,
@@ -26,6 +31,7 @@ CUSTOM_MARKUP = {
         ],
     },
     "opt-drop.com": {
+        "min_price_raw":  None,   # мінімум від ціни постачальника (None = не обмежувати)
         "min_profit_uah": 120,
         "markup_percent": 1.35,
         "markup_fixed":   70,
@@ -39,6 +45,7 @@ CUSTOM_MARKUP = {
         ],
     },
     "kievopt.com.ua": {
+        "min_price_raw":  None,   # мінімум від ціни постачальника (None = не обмежувати)
         "min_profit_uah": 0,
         "markup_percent": 1.0,   # без наценки — ціна постачальника як є
         "markup_fixed":   0,
@@ -52,6 +59,7 @@ CUSTOM_MARKUP = {
         ],
     },
     "dwn.royaltoys.com.ua": {   # домен з url.split('/')[2] — саме dwn.royaltoys.com.ua
+        "min_price_raw":  None,   # мінімум від ціни постачальника (None = не обмежувати)
         "min_profit_uah": 0,
         "markup_percent": 1.01,
         "markup_fixed":   5,
@@ -65,6 +73,7 @@ CUSTOM_MARKUP = {
         ],
     },
     "feed.lugi.com.ua": {
+        "min_price_raw":  600,    # мінімум від ціни постачальника (продаються товари від 600 грн)
         "min_profit_uah": 100,
         "markup_percent": 1.15,
         "markup_fixed":   50,
@@ -78,6 +87,7 @@ CUSTOM_MARKUP = {
         ],
     },
     "dropom.com.ua": {
+        "min_price_raw":  None,   # мінімум від ціни постачальника (None = не обмежувати)
         "min_profit_uah": 10,
         "markup_percent": 1.35,
         "markup_fixed":   60,
@@ -119,6 +129,7 @@ CUSTOM_MARKUP = {
         ],
     },
     "www.websklad.biz.ua": {    # URL має www. — ключ теж має бути з www.
+        "min_price_raw":  None,   # мінімум від ціни постачальника (None = не обмежувати)
         "min_profit_uah": 0,
         "markup_percent": 1.35,
         "markup_fixed":   50,
@@ -132,6 +143,7 @@ CUSTOM_MARKUP = {
         ],
     },
     "www.shkatulka.in.ua": {    # URL має www. — ключ теж має бути з www.
+        "min_price_raw":  None,   # мінімум від ціни постачальника (None = не обмежувати)
         "min_profit_uah": 140,
         "markup_percent": 1.35,
         "markup_fixed":   60,
@@ -145,6 +157,7 @@ CUSTOM_MARKUP = {
         ],
     },
     "forus.com.ua": {           # URL без www. — ключ без www.
+        "min_price_raw":   None,  # мінімум від ціни постачальника (None = не обмежувати)
         "min_profit_uah": 100,
         "markup_percent": 1.10,
         "markup_fixed":   50,
@@ -159,6 +172,7 @@ CUSTOM_MARKUP = {
         ],
     },
     "aveon.net.ua": {
+        "min_price_raw":  None,   # мінімум від ціни постачальника (None = не обмежувати)
         "min_profit_uah": 120,
         "markup_percent": 1.25,
         "markup_fixed":   50,
@@ -172,6 +186,7 @@ CUSTOM_MARKUP = {
         ],
     },
     "sonechko233.com.ua": {
+        "min_price_raw":  None,   # мінімум від ціни постачальника (None = не обмежувати)
         "min_profit_uah": 0,
         "markup_percent": 1.25,
         "markup_fixed":   50,
@@ -185,6 +200,7 @@ CUSTOM_MARKUP = {
         ],
     },
     "crm.yavshoke.ua": {
+        "min_price_raw":   None,  # мінімум від ціни постачальника (None = не обмежувати)
         "min_price_final": 400,
         "min_profit_uah":  100,
         "markup_percent":  1.35,
@@ -196,6 +212,7 @@ CUSTOM_MARKUP = {
         ],
     },
     "api.dropshipping.ua": {
+        "min_price_raw":  None,   # мінімум від ціни постачальника (None = не обмежувати)
         "min_profit_uah": 100,
         "markup_percent": 1.35,
         "markup_fixed":   50,
@@ -206,6 +223,7 @@ CUSTOM_MARKUP = {
         ],
     },
     "molli.com.ua": {
+        "min_price_raw":  None,   # мінімум від ціни постачальника (None = не обмежувати)
         "min_profit_uah": 0,
         "markup_percent": 1.10,
         "markup_fixed":   50,
