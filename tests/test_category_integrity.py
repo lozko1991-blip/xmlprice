@@ -299,7 +299,7 @@ class TestCategoryIntegrity(unittest.TestCase):
         mapping = load_eva_category_mapping()
 
         rules_7777 = {k: v for k, v in mapping.items() if str(k).startswith("7777")}
-        self.assertEqual(len(rules_7777), 106, "Supplier 7777 must have exactly 106 mapped rules")
+        self.assertEqual(len(rules_7777), 126, "Supplier 7777 must have exactly 126 mapped rules (106 base + 20 virtual)")
 
         # Test core tableware mapping
         self.assertEqual(rules_7777["7777218"]["eva_id"], "100942")  # Тарілки
@@ -318,7 +318,7 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(rules_7777["7777195"]["eva_id"], "113803")  # Барні аксесуари
         self.assertEqual(rules_7777["7777262"]["eva_id"], "101077")  # Млини для спецій
         self.assertEqual(rules_7777["7777277"]["eva_id"], "101009")  # Миски для змішування
-        self.assertEqual(rules_7777["7777281"]["eva_id"], "104207")  # Настільні ігри (Товари для дітей / Дитячі іграшки)
+        self.assertEqual(rules_7777["7777281"]["eva_id"], "112560")  # Настільні ігри (18+ / Еротичні настільні ігри)
 
         # Test parent categories
         for pid in ["777719", "7777272", "777796", "777737", "7777304", "777791", "7777294", "7777252"]:
@@ -329,6 +329,71 @@ class TestCategoryIntegrity(unittest.TestCase):
         for no_eva_id in ["7777209", "777774"]:
             self.assertEqual(rules_7777[no_eva_id]["status"], "NO_EVA_CATEGORY")
             self.assertEqual(rules_7777[no_eva_id]["eva_id"], "")
+
+    def test_supplier_7777_router_and_virtual_categories(self):
+        """Supplier 7777 router must split composite categories and protect virtual categories."""
+        from masterevaxml import (
+            resolve_supplier_7777_category,
+            is_thin_category,
+            _SUPPLIER_7777_VIRTUAL_CATEGORIES,
+        )
+        self.assertEqual(len(_SUPPLIER_7777_VIRTUAL_CATEGORIES), 20)
+        for v_id in _SUPPLIER_7777_VIRTUAL_CATEGORIES:
+            self.assertFalse(is_thin_category(v_id, 1, is_parent=False))
+
+        # Adult drinking/strip game split from 7777281
+        self.assertEqual(resolve_supplier_7777_category("Алко-гра 18+ на роздягання", orig_cat="7777281"), "7777112560")
+        self.assertEqual(resolve_supplier_7777_category("Настільна гра Монополія", orig_cat="7777281"), "7777281")
+        # Composite 7777268 (Посуд багаторазовий пластиковий)
+        self.assertEqual(resolve_supplier_7777_category("Тарілка пластикова 24 см", orig_cat="7777268"), "7777100942")
+        self.assertEqual(resolve_supplier_7777_category("Миска для міксера", orig_cat="7777268"), "7777101009")
+        self.assertEqual(resolve_supplier_7777_category("Контейнер харчовий", orig_cat="7777268"), "7777100911")
+        # Composite 7777282 (Дозатори і мильниці)
+        self.assertEqual(resolve_supplier_7777_category("Набір для ванної", orig_cat="7777282"), "7777118709")
+        self.assertEqual(resolve_supplier_7777_category("Дозатор для мила", orig_cat="7777282"), "7777118705")
+        # Composite 7777298 (Ковдри і подушки)
+        self.assertEqual(resolve_supplier_7777_category("Ковдра зимова", orig_cat="7777298"), "7777100876")
+        self.assertEqual(resolve_supplier_7777_category("Подушка ортопедична", orig_cat="7777298"), "7777100879")
+        # Composite 7777295 (Постільна білизна)
+        self.assertEqual(resolve_supplier_7777_category("Постільна білизна дитяча", orig_cat="7777295"), "7777100363")
+        self.assertEqual(resolve_supplier_7777_category("Комплект постільної білизни", orig_cat="7777295"), "7777100875")
+
+    def test_supplier_8888_category_mapping_integrity(self):
+        """Supplier 8888 (i-posud.com.ua) must have complete, verified category mapping under EVA."""
+        from masterevaxml import load_eva_category_mapping
+        mapping = load_eva_category_mapping()
+
+        rules_8888 = {k: v for k, v in mapping.items() if str(k).startswith("8888")}
+        self.assertGreaterEqual(len(rules_8888), 275)
+
+        # Verify critical fixes (previously mis-mapped to Cars / Hair Wax / invalid EVA ID)
+        self.assertEqual(rules_8888["8888497"]["eva_id"], "104152")  # Машинки для стрижки -> Тримери та машинки для стрижки
+        self.assertEqual(rules_8888["8888455"]["eva_id"], "122876")  # Прилади для укладання волосся -> Фени та фени-щітки
+        self.assertEqual(rules_8888["8888118"]["eva_id"], "100935")  # Келихи -> Келихи та фужери
+
+    def test_supplier_8888_router_and_virtual_categories(self):
+        """Supplier 8888 router must split composite categories and protect virtual categories."""
+        from masterevaxml import (
+            resolve_supplier_8888_category,
+            is_thin_category,
+            _SUPPLIER_8888_VIRTUAL_CATEGORIES,
+        )
+        self.assertGreaterEqual(len(_SUPPLIER_8888_VIRTUAL_CATEGORIES), 50)
+        for v_id in _SUPPLIER_8888_VIRTUAL_CATEGORIES:
+            self.assertFalse(is_thin_category(v_id, 1, is_parent=False))
+
+        # Composite 8888455 (Прилади для укладання волосся)
+        self.assertEqual(resolve_supplier_8888_category("Фен для волосся 2000W", orig_cat="8888455"), "8888122876")
+        self.assertEqual(resolve_supplier_8888_category("Плойка щипці для завивки", orig_cat="8888455"), "8888104116")
+        # Composite 8888466 (Настільні плити)
+        self.assertEqual(resolve_supplier_8888_category("Електропіч настільна", orig_cat="8888466"), "8888122852")
+        self.assertEqual(resolve_supplier_8888_category("Плита індукційна", orig_cat="8888466"), "8888122853")
+        # Composite 8888118 (Склянки, чарки, келихи)
+        self.assertEqual(resolve_supplier_8888_category("Набір келихів для вина", orig_cat="8888118"), "8888100935")
+        self.assertEqual(resolve_supplier_8888_category("Набір склянок 6 шт", orig_cat="8888118"), "8888100946")
+        # Composite 888837 (Столові прилади)
+        self.assertEqual(resolve_supplier_8888_category("Набір ножів кухонних", orig_cat="888837"), "8888101097")
+        self.assertEqual(resolve_supplier_8888_category("Набір ложок столових", orig_cat="888837"), "8888100954")
 
     def test_supplier_9999_category_mapping_integrity(self):
         """Supplier 9999 (WebSklad) must have complete, verified category mapping under EVA."""
