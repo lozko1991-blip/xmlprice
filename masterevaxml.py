@@ -1571,9 +1571,23 @@ def resolve_supplier_3333_category(name, vendor="", desc="", orig_cat=""):
     n = (name or "").lower()
     clean_cat = orig_cat[4:] if orig_cat.startswith('3333') else orig_cat
 
+    # Сезонні новорічні категорії Lugi (301, 398, 293)
+    if clean_cat == '301':
+        if any(k in n for k in ('куля', 'кульк', 'куль', 'шар')):
+            return '3333112302'
+        return '3333301'
+    if clean_cat == '398':
+        if 'вінок' in n or 'венок' in n:
+            return '3333112355'
+        return '3333398'
+    if clean_cat == '293':
+        if 'вінок' in n or 'венок' in n:
+            return '3333112355'
+        return '3333293'
+
     # 1. Category 273: Коврики для кухни и ванной
     if clean_cat == '273':
-        if 'сервірувальн' in n or 'сервировочн' in n or 'під тарілк' in n or 'под тарелк' in n or ('бамбук' in n and ('килим' in n or 'салфет' in n)):
+        if 'сервірувальн' in n or 'сервировочн' in n or 'під тарілк' in n or 'под тарелк' in n or 'christmas' in n or ('бамбук' in n and ('килим' in n or 'салфет' in n)):
             return '3333_v1' # 101149 Скатертини та серветки
         return '3333273' # 100878 Килимок
 
@@ -1662,6 +1676,14 @@ def resolve_supplier_4444_category(name, vendor="", desc="", orig_cat=""):
     """
     n = (name or "").lower()
     clean_cat = orig_cat[4:] if orig_cat.startswith('4444') else orig_cat
+
+    # 0. Сезонні та зимові товари (термобілизна, гірлянди, грілки)
+    if 'термобілизн' in n and 'жіноч' in n:
+        return '4444119361'
+    if 'гірлянд' in n or 'гирлянд' in n:
+        return '4444112356'
+    if any(k in n for k in ['електрична грілка', 'грілка-муфта']):
+        return '4444119353'
 
     # 1. Category 132827487: Велика збірна категорія різного призначення
     if clean_cat in ('132827487', '99999'):
@@ -1970,6 +1992,16 @@ def resolve_supplier_1300_category(name, vendor="", desc="", orig_cat=""):
     """
     n = (name or "").lower()
     clean_cat = str(orig_cat)[4:] if str(orig_cat).startswith('1300') else str(orig_cat)
+
+    # 0. Сезонні та зимові товари (електропростирадла, грілки, термобілизна, обігрівачі)
+    if any(k in n for k in ['електропростирад', 'электропростын']):
+        return '1300119352'
+    if any(k in n for k in ['хімічні грілк', 'термостілк', 'одноразові грілк']):
+        return '1300121269'
+    if any(k in n for k in ['електрична грілка', 'електрогрілка', 'грілка для ніг']):
+        return '1300119353'
+    if 'термобілизн' in n and 'чоловіч' in n:
+        return '1300119362'
 
     # 1. Hair styling & personal care tech
     if any(k in n for k in ['фен-щітка', 'фен-щетка', 'фен щітка', 'стайлер для волос', 'стайлер для уклад', 'фен для волос', 'професійний фен', 'профессиональный фен', 'фен gemei', 'фен vgr', 'фен kemei', 'фен cronier', 'фен для укладання', 'фен браш', 'фен-браш']):
@@ -2280,6 +2312,7 @@ _SUPPLIER_KIEVOPT_VIRTUAL_CATEGORIES = {
     'kievopt_v119303': 'Електроковдри',
     'kievopt_v119352': 'Електропростирадла',
     'kievopt_v119353': 'Електрогрілки',
+    'kievopt_v121269': 'Туристичні грілки',
     'kievopt_v119358': 'Теплі комбінезони для малюків',
     'kievopt_v119956': 'Аксесуари для дитячого посуду',
     'kievopt_v120704': 'Різні набори для дитячої творчості',
@@ -2320,8 +2353,20 @@ def resolve_supplier_kievopt_category(name, vendor="", desc="", orig_cat=""):
     n = (name or "").lower()
     orig = str(orig_cat or "").strip()
 
-    # 1. Домашний текстиль з підігрівом (4832)
-    if orig == "4832":
+    # 1. Домашній текстиль з підігрівом (4832, 2754) та гірлянди/грілки
+    if orig in ("4832", "2754"):
+        if any(k in n for k in ["пояс-грілка", "водян"]):
+            return "kievopt_v121269"
+        if any(k in n for k in ["грелк", "грілк"]):
+            return "kievopt_v119353"
+        if any(k in n for k in ["простын", "простирад", "простинь"]):
+            return "kievopt_v119352"
+        return "kievopt_v119303"
+    if orig == "3386" and ("гірлянд" in n or "гирлянд" in n):
+        return "kievopt_v112356"
+    if orig == "1410" and ("грілк" in n or "грелк" in n):
+        return "kievopt_v121269"
+    if False:
         if any(k in n for k in ["грелк", "грілк"]):
             return "kievopt_v119353"
         if any(k in n for k in ["простын", "простирад"]):
@@ -2668,6 +2713,151 @@ def resolve_supplier_kievopt_category(name, vendor="", desc="", orig_cat=""):
     return orig
 
 
+_SEASONAL_VIRTUAL_CATEGORIES = {
+    '1000112304': 'Штучні ялинки',
+    '1000112311': 'Новорічні фігурки',
+    '1000112313': 'Новорічний декор на стіл',
+    '1000112352': 'Новорічний вуличний декор',
+    '1000112356': 'Світлодіодні гірлянди',
+    '1000112260': 'Ялинкові іграшки',
+    '1000119352': 'Електропростирадла',
+    '1000119303': 'Електроковдри',
+    '1000119353': 'Електрогрілки',
+    '1000121269': 'Туристичні грілки',
+    '1000122667': 'Тепловентилятори',
+    '1000122668': 'Інфрачервоні обігрівачі',
+    '1000102253': 'Нічник',
+    '1111112304': 'Штучні ялинки',
+    '1111112311': 'Новорічні фігурки',
+    '1111112313': 'Новорічний декор на стіл',
+    '1111112352': 'Новорічний вуличний декор',
+    '1111112356': 'Світлодіодні гірлянди',
+    '1111112260': 'Ялинкові іграшки',
+    '1111119352': 'Електропростирадла',
+    '1111119303': 'Електроковдри',
+    '1111119353': 'Електрогрілки',
+    '1111121269': 'Туристичні грілки',
+    '1111122667': 'Тепловентилятори',
+    '1111122668': 'Інфрачервоні обігрівачі',
+    '1111102253': 'Нічник',
+    '2000112302': 'Ялинкові кулі',
+    '2000112305': 'Штучні сосни',
+    '2000112256': 'Верхівки на ялинку',
+    '2000112255': 'Намиста на ялинку',
+    '2000112308': 'Стрічка на ялинку',
+    '2000112259': 'Дощ на ялинку',
+    '2000112356': 'Світлодіодні гірлянди',
+    '2000112355': 'Різдвяні вінки',
+    '2000112312': 'Новорічний декор на стіну',
+    '2000112352': 'Новорічний вуличний декор',
+    '2000112258': 'Декоративні гілки',
+    '2000119352': 'Електропростирадла',
+    '2000119303': 'Електроковдри',
+    '2000119353': 'Електрогрілки',
+    '2222112304': 'Штучні ялинки',
+    '2222112311': 'Новорічні фігурки',
+    '2222112313': 'Новорічний декор на стіл',
+    '2222112352': 'Новорічний вуличний декор',
+    '2222112356': 'Світлодіодні гірлянди',
+    '2222112260': 'Ялинкові іграшки',
+    '2222119352': 'Електропростирадла',
+    '2222119303': 'Електроковдри',
+    '2222119353': 'Електрогрілки',
+    '2222121269': 'Туристичні грілки',
+    '2222122667': 'Тепловентилятори',
+    '2222122668': 'Інфрачервоні обігрівачі',
+    '2222102253': 'Нічник',
+    '3333112302': 'Ялинкові кулі',
+    '3333112355': 'Різдвяні вінки',
+    '1300119352': 'Електропростирадла',
+    '1300119353': 'Електрогрілки',
+    '1300119362': 'Термобілизна чоловіча',
+    '1300121269': 'Туристичні грілки',
+    '4444119361': 'Термобілизна жіноча',
+    '4444112356': 'Світлодіодні гірлянди',
+    '4444119353': 'Електрогрілки',
+}
+
+def resolve_seasonal_category_for_prefix(prefix, name, vendor="", desc="", orig_cat=""):
+    """
+    Уніфікований сезонний роутер (новорічні, різдвяні та зимові товари) для постачальників 1000, 1111, 2000, 2222.
+    Розкладає збірні новорічні категорії та рятує зимові/різдвяні товари, що потрапили не в ті гілки.
+    """
+    n = (name or "").lower()
+    orig = str(orig_cat or "").strip()
+    if prefix and orig.startswith(prefix):
+        orig = orig[len(prefix):]
+
+    # 1. Порятунок електропростирадл, електроковдр, електрогрілок та хімічних грілок із будь-яких категорій
+    if any(k in n for k in ["електропростирад", "электропростын", "електричне зігрівальне простирад"]):
+        return f"{prefix}119352"
+    if any(k in n for k in ["електроковдр", "электроодеял", "ковдра з підігрівом"]):
+        return f"{prefix}119303"
+    if any(k in n for k in ["муфта для рук", "грілка-масажер", "usb-грілка", "нагрівальний наколінник", "електрогрілк", "электрогрелк"]):
+        return f"{prefix}119353"
+    if any(k in n for k in ["хімічні грілк", "термостілк", "самоклеючі грілк", "грілки для рук aptonia"]):
+        return f"{prefix}121269"
+
+    # 2. Специфічні збірні категорії постачальників
+    if (prefix == "1000" and orig == "432") or (prefix == "1111" and orig == "1292") or (prefix == "2222" and orig == "223"):
+        if "гірлянд" in n or "гирлянд" in n:
+            return f"{prefix}112356"
+        if any(k in n for k in ["штучна ялинка", "елка искусственная", "ялинка 1,", "ялинка 2,"]):
+            return f"{prefix}112304"
+        if any(k in n for k in ["ялинкова прикраса", "ялинкова іграшка", "куля на ялин"]):
+            return f"{prefix}112260"
+        if any(k in n for k in ["нічник", "світильник", "ліхтар", "свічка", "водяний шар", "сніжний шар"]):
+            return f"{prefix}112313"
+        return f"{prefix}112311"
+
+    # Ліхтарі / освітлення зі схованими гірляндами або різдвяним декором (1000: 152, 149; 1111: 1250, 1123; 2222: 207, 213, 214, 3)
+    if (prefix == "1000" and orig in ("152", "149", "169")) or (prefix == "1111" and orig in ("1250", "1123", "1124")) or (prefix == "2222" and orig in ("207", "213", "214", "3", "1")):
+        if "гірлянд" in n or "гирлянд" in n:
+            return f"{prefix}112356"
+        if any(k in n for k in ["різдвян", "новоріч", "сніговик", "санта"]):
+            return f"{prefix}112352" if ("вулич" in n or "садов" in n) else f"{prefix}112313"
+
+    # 2000 (crm.yavshoke.ua) збірні новорічні категорії
+    if prefix == "2000":
+        if orig == "28239":  # Игрушки на ёлку
+            if "гірлянд" in n or "гирлянд" in n:
+                return "2000112356"
+            if "верхівк" in n or "верхушк" in n:
+                return "2000112256"
+            if "намист" in n or "буси" in n:
+                return "2000112255"
+            if "стрічк" in n or "лента" in n:
+                return "2000112308"
+            if "дощ" in n or "дождик" in n:
+                return "2000112259"
+            if any(k in n for k in ["куля", "кульк", "куль", "шар"]):
+                return "2000112302"
+            return "200028239"
+        if orig == "28691":  # Ёлки и сосны
+            if "сосн" in n:
+                return "2000112305"
+            return "200028691"
+        if orig == "28238":  # Новогодний декор
+            if "гірлянд" in n or "гирлянд" in n:
+                return "2000112356"
+            if "вінок" in n or "венок" in n:
+                return "2000112355"
+            if "вулич" in n:
+                return "2000112352"
+            if "стін" in n or "настін" in n:
+                return "2000112312"
+            return "200028238"
+        if orig == "42419" and "гілка" in n:
+            return "2000112356"
+
+    # Обігрівачі (інфрачервоні vs тепловентилятори)
+    if (prefix == "1000" and orig == "85") or (prefix == "1111" and orig == "1097") or (prefix == "2222" and orig == "9"):
+        if any(k in n for k in ["інфрачерв", "инфракрас", "кварц", "карбон", "маслян", "керамічн"]):
+            return f"{prefix}122668"
+        return f"{prefix}122667"
+
+    return f"{prefix}{orig}"
+
 _SUPPLIER_7777_VIRTUAL_CATEGORIES = {
     '7777100363': 'Комплект постільної білизни дитячої',
     '7777100875': 'Комплект постільної білизни',
@@ -2682,6 +2872,7 @@ _SUPPLIER_7777_VIRTUAL_CATEGORIES = {
     '7777112260': 'Ялинкові іграшки',
     '7777112311': 'Новорічні фігурки',
     '7777112356': 'Світлодіодні гірлянди',
+    '7777112357': 'Хвойні гірлянди',
     '7777112560': 'Еротичні настільні ігри',
     '7777113657': 'Кухарські лопатки, ложки, виделки',
     '7777113857': 'Каструлі, ковші',
@@ -2758,6 +2949,8 @@ def resolve_supplier_7777_category(name, vendor="", desc="", orig_cat=""):
     # 10. Категорія 311: Новорічний декор та прикраси (Збірна)
     if orig == "311":
         if "гірлянд" in n:
+            if any(k in n for k in ["хво", "ялинов", "шишк", "лито", "лита"]):
+                return "7777112357"
             return "7777112356"
         if any(k in n for k in ["ялинков", "куля", "кульк", "прикраса на ялин"]):
             return "7777112260"
@@ -3649,7 +3842,7 @@ def is_thin_category(cat_id, count, is_parent=False):
     """
     if is_parent:
         return False
-    if str(cat_id) in _SUPPLIER_3000_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_9999_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1200_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1100_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_3333_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_4444_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1300_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_5555_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_7777_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_8888_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_KIEVOPT_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1400_VIRTUAL_CATEGORIES:
+    if str(cat_id) in _SUPPLIER_3000_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_9999_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1200_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1100_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_3333_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_4444_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1300_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_5555_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_7777_VIRTUAL_CATEGORIES or str(cat_id) in _SEASONAL_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_8888_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_KIEVOPT_VIRTUAL_CATEGORIES or str(cat_id) in _SUPPLIER_1400_VIRTUAL_CATEGORIES:
         return False
     if str(cat_id).startswith("2000"):
         return count < 10
@@ -4850,6 +5043,11 @@ def process():
             v_cat.text = v_name
             final_categories[v_id] = v_cat
 
+    for v_id, v_name in _SEASONAL_VIRTUAL_CATEGORIES.items():
+        if v_id not in final_categories:
+            el = ET.Element('category', id=v_id)
+            el.text = v_name
+            final_categories[v_id] = el
     for v_id, v_name in _SUPPLIER_7777_VIRTUAL_CATEGORIES.items():
         if v_id not in final_categories:
             v_cat = ET.Element("category", id=v_id)
@@ -4933,6 +5131,8 @@ def process():
                 cat_id = resolve_supplier_1300_category(get_name(offer), offer.findtext('vendor') or '', '', orig_cat)
             elif prefix == '5555':
                 cat_id = resolve_supplier_5555_category(get_name(offer), offer.findtext('vendor') or '', '', orig_cat)
+            elif prefix in ('1000', '1111', '2000', '2222'):
+                cat_id = resolve_seasonal_category_for_prefix(prefix, get_name(offer), offer.findtext('vendor') or '', '', orig_cat)
             elif prefix == '7777':
                 cat_id = resolve_supplier_7777_category(get_name(offer), offer.findtext('vendor') or '', '', orig_cat)
             elif prefix == '8888':
@@ -5128,6 +5328,8 @@ def process():
                     cat_id = resolve_supplier_1300_category(name_ua, vendor, desc, orig_cat)
                 elif prefix == '5555':
                     cat_id = resolve_supplier_5555_category(name_ua, vendor, desc, orig_cat)
+                elif prefix in ('1000', '1111', '2000', '2222'):
+                    cat_id = resolve_seasonal_category_for_prefix(prefix, name_ua, vendor, desc, orig_cat)
                 elif prefix == '7777':
                     cat_id = resolve_supplier_7777_category(name_ua, vendor, desc, orig_cat)
                 elif prefix == '8888':

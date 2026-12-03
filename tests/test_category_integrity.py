@@ -299,7 +299,7 @@ class TestCategoryIntegrity(unittest.TestCase):
         mapping = load_eva_category_mapping()
 
         rules_7777 = {k: v for k, v in mapping.items() if str(k).startswith("7777")}
-        self.assertEqual(len(rules_7777), 126, "Supplier 7777 must have exactly 126 mapped rules (106 base + 20 virtual)")
+        self.assertEqual(len(rules_7777), 127, "Supplier 7777 must have exactly 127 mapped rules (106 base + 21 virtual)")
 
         # Test core tableware mapping
         self.assertEqual(rules_7777["7777218"]["eva_id"], "100942")  # Тарілки
@@ -337,7 +337,7 @@ class TestCategoryIntegrity(unittest.TestCase):
             is_thin_category,
             _SUPPLIER_7777_VIRTUAL_CATEGORIES,
         )
-        self.assertEqual(len(_SUPPLIER_7777_VIRTUAL_CATEGORIES), 20)
+        self.assertEqual(len(_SUPPLIER_7777_VIRTUAL_CATEGORIES), 21)
         for v_id in _SUPPLIER_7777_VIRTUAL_CATEGORIES:
             self.assertFalse(is_thin_category(v_id, 1, is_parent=False))
 
@@ -597,7 +597,7 @@ class TestCategoryIntegrity(unittest.TestCase):
         mapping = load_eva_category_mapping()
 
         rules_3333 = {k: v for k, v in mapping.items() if str(k).startswith("3333") and k != "3333"}
-        self.assertEqual(len(rules_3333), 253, "Supplier 3333 must have exactly 253 mapped rules (247 base + 6 virtual)")
+        self.assertEqual(len(rules_3333), 258, "Supplier 3333 must have exactly 258 mapped rules (250 base + 8 virtual)")
 
         # Verify critical corrected categories
         self.assertEqual(rules_3333["3333149"]["eva_id"], "122926")  # Палатки -> Намети й аксесуари (not child toilet stool!)
@@ -772,7 +772,7 @@ class TestCategoryIntegrity(unittest.TestCase):
         )
         self.assertEqual(
             resolve_supplier_4444_category("Електрична грілка для ніг від USB", "", "", "132827487"),
-            "4444_v25"
+            "4444119353"
         )
         self.assertEqual(
             resolve_supplier_4444_category("Вішалка для одягу підлогова на 2 яруси", "", "", "132827487"),
@@ -1055,7 +1055,7 @@ class TestCategoryIntegrity(unittest.TestCase):
                 if r.get('supplier') == '1300' and r.get('cat_id') != '1300':
                     rules_1300[r['cat_id']] = r
 
-        self.assertEqual(len(rules_1300), 101, f"Supplier 1300 must have exactly 101 rules, got {len(rules_1300)}")
+        self.assertEqual(len(rules_1300), 104, f"Supplier 1300 must have exactly 104 rules, got {len(rules_1300)}")
 
         # Verify key base categories
         self.assertEqual(rules_1300['1300132409354']['eva_id'], '104056')  # Товари для дому та саду -> Органайзери
@@ -1404,6 +1404,48 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertGreaterEqual(len(_SUPPLIER_KIEVOPT_VIRTUAL_CATEGORIES), 100)
         for v_id in _SUPPLIER_KIEVOPT_VIRTUAL_CATEGORIES:
             self.assertFalse(is_thin_category(v_id, 1, is_parent=False), f"Virtual category {v_id} was pruned by is_thin_category")
+
+    def test_seasonal_winter_routers_and_mapping(self):
+        """New Year, Christmas and winter products across all suppliers must map to accurate EVA categories."""
+        from masterevaxml import (
+            load_eva_category_mapping,
+            is_thin_category,
+            _SEASONAL_VIRTUAL_CATEGORIES,
+            resolve_seasonal_category_for_prefix,
+            resolve_supplier_7777_category,
+            resolve_supplier_3333_category,
+            resolve_supplier_1300_category,
+            resolve_supplier_kievopt_category,
+        )
+        for v_id in _SEASONAL_VIRTUAL_CATEGORIES:
+            self.assertFalse(is_thin_category(v_id, 1, is_parent=False))
+
+        mapping = load_eva_category_mapping()
+        # Verify critical mapping fixes across 1000, 1111, 2000, 2222, 3000, 3333
+        self.assertEqual(mapping["1000436"]["eva_id"], "112356")  # dropt Новорічні гірлянди
+        self.assertEqual(mapping["11111294"]["eva_id"], "112356") # shkatulka Новогодние гирлянды
+        self.assertEqual(mapping["2222225"]["eva_id"], "112356")  # opt-drop Гірлянди
+        self.assertEqual(mapping["300037919"]["eva_id"], "112356")# dropshipping.ua гірлянди
+        self.assertEqual(mapping["200042399"]["eva_id"], "120903")# yavshoke Новогодний адвент-календарь
+        self.assertEqual(mapping["200028367"]["eva_id"], "105952")# yavshoke Санки и снегокаты
+        self.assertEqual(mapping["200028291"]["eva_id"], "116266")# yavshoke Роликовые коньки
+        self.assertEqual(mapping["200042414"]["eva_id"], "112258")# yavshoke Декоративные новогодние ветки
+        self.assertEqual(mapping["200014354"]["eva_id"], "122667")# yavshoke Конвекторы электрические
+        self.assertEqual(mapping["3333190"]["eva_id"], "112304")  # lugi Искусственные ели и сосны
+        self.assertEqual(mapping["3333291"]["eva_id"], "100943")  # lugi Новогодние чашки
+        self.assertEqual(mapping["3333294"]["eva_id"], "112304")  # lugi Новогодние елки
+
+        # Verify seasonal router splits & rescues
+        self.assertEqual(resolve_seasonal_category_for_prefix("1000", "Електропростирадло Electric Blanket 7420", orig_cat="348"), "1000119352")
+        self.assertEqual(resolve_seasonal_category_for_prefix("1111", "Хімічні грілки для рук Warm Touch", orig_cat="1313"), "1111121269")
+        self.assertEqual(resolve_seasonal_category_for_prefix("2000", "Ялинка штучна сосна 180 см", orig_cat="28691"), "2000112305")
+        self.assertEqual(resolve_seasonal_category_for_prefix("2000", "Верхівка на ялинку Зірка", orig_cat="28239"), "2000112256")
+        self.assertEqual(resolve_seasonal_category_for_prefix("2222", "Гірлянда Штора LED 3х2м", orig_cat="223"), "2222112356")
+        self.assertEqual(resolve_supplier_7777_category("Декоративна гірлянда зі штучної хвої 190см", orig_cat="311"), "7777112357")
+        self.assertEqual(resolve_supplier_3333_category("Набір ялинкових куль 12 шт", orig_cat="301"), "3333112302")
+        self.assertEqual(resolve_supplier_3333_category("Вінок хвойний різдвяний 50 см", orig_cat="293"), "3333112355")
+        self.assertEqual(resolve_supplier_1300_category("Одноразові хімічні грілки для ніг (термостілки)", orig_cat="132413062"), "1300121269")
+        self.assertEqual(resolve_supplier_kievopt_category("Каталітична грілка Voltronic HWP-CAT-70C", orig_cat="1410"), "kievopt_v121269")
 
 if __name__ == '__main__':
     unittest.main()
