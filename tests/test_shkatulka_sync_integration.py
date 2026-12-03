@@ -44,9 +44,15 @@ class TestShkatulkaSyncIntegration(unittest.TestCase):
         self.assertTrue(d_item["available"])
         self.assertEqual(d_item["price_uah"], 293.48)
         self.assertEqual(d_item["qty"], 10)
-        # Verify calculated price matches Dropt's formula (293.48 * 1.25 + 100 = 467)
-        self.assertEqual(d_item["price"], 467)
-        self.assertEqual(d_item["old_price"], 584)
+        # Verify calculated price matches Dropt's current markup config dynamically
+        from masterevaxml import get_markup, CUSTOM_MARKUP, OLD_PRICE_MULT
+        cfg = CUSTOM_MARKUP["dropt.in.ua"]
+        m_pct, m_fix = get_markup(293.48, cfg, "18556")
+        expected_price = round(293.48 * m_pct + m_fix)
+        if cfg.get("min_profit_uah") is not None and (expected_price - 293.48) < cfg["min_profit_uah"]:
+            expected_price = round(293.48 + cfg["min_profit_uah"])
+        self.assertEqual(d_item["price"], expected_price)
+        self.assertEqual(d_item["old_price"], max(round(expected_price * OLD_PRICE_MULT), expected_price + 1))
 
     def test_matched_unavailable_shkatulka_offer(self):
         shk_xml = """

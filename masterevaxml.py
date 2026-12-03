@@ -4192,7 +4192,8 @@ def get_qty(offer):
     - amount          (загальний)
     - outlets count="" (kievopt YML формат)
 
-    Якщо кількість = 0 або тег відсутній → повертає DEFAULT_QTY.
+    Якщо тег відсутній або порожній → повертає DEFAULT_QTY.
+    Якщо кількість явно вказана як 0 → повертає (0, False), щоб товар з нульовим залишком не потрапив у продаж.
     Повертає (qty: int, used_default: bool).
     """
     qty_nodes = offer.xpath(
@@ -4203,8 +4204,7 @@ def get_qty(offer):
         if node_text:
             try:
                 qty = int(re.sub(r'\D', '', node_text))
-                if qty > 0:
-                    return qty, False
+                return qty, False
             except (ValueError, TypeError):
                 pass
 
@@ -4212,8 +4212,9 @@ def get_qty(offer):
     outlets = offer.xpath(".//outlets")
     if outlets:
         try:
-            qty = int(outlets[0].get('count', '0'))
-            if qty > 0:
+            count_raw = outlets[0].get('count')
+            if count_raw is not None and str(count_raw).strip() != '':
+                qty = int(re.sub(r'\D', '', str(count_raw)))
                 return qty, False
         except (ValueError, TypeError):
             pass
@@ -4751,8 +4752,8 @@ def build_dropt_catalog(dropt_root, currency_rates, domain="dropt.in.ua"):
         if not base_art:
             continue
             
-        avail = get_availability(offer)
         qty, _ = get_qty(offer)
+        avail = get_availability(offer) and qty > 0
         
         price_nodes = offer.xpath('./price')
         if not price_nodes or not (price_nodes[0].text or '').strip():
@@ -5217,6 +5218,9 @@ def process():
 
                 # -- Кількість на складі --
                 qty, used_default = get_qty(offer)
+                if qty <= 0:
+                    count_no += 1
+                    continue
                 if used_default:
                     count_default_qty += 1
 
