@@ -113,6 +113,10 @@ def resolve_supplier_3000_category(name, vendor, desc=""):
     if any(k in nl for k in ['пенал шкільний', 'пенал для дівчинки', 'пенал для хлопчика', 'пенал дитячий', 'пенал з принтом', 'пенал']):
         return '3000101509'
 
+    # 1b. Новорічний декор / банти на ялинку
+    if any(k in nl for k in ['бант', 'ялинк']) and any(k in nl for k in ['декор', 'ялинк', 'новоріч']):
+        return '3000112260'
+
     # 2. Ігрові фігурки, роботи, трансформери
     if any(k in nl for k in ['funko pop', 'funko', 'ігрова фігурка', 'колекційна фігурка', 'фігурка серії', 'фігурка funko', 'фігурка базз', 'фігурка дісней', 'фігурка марвел', 'черепашок-ніндзя', 'фігурка sonic', 'фігурка fortnite', 'фігурка roblox', 'dinoster', 'sbabam', '#sbabam', 'робот-трансформер', 'робот трансформер', 'superthings', 'ooshies']) or vl in ['funko', 'dinoster', '#sbabam', 'pop top', 'superthings']:
         return '300012136'
@@ -680,9 +684,13 @@ def resolve_supplier_1200_category(name, vendor="", desc="", orig_cat=""):
         return '1200122717'
 
     # Новорічні товари та LED стрічки / гірлянди
-    if orig_cat == '101985757' or any(k in n for k in ['гірлянда', 'водоспад штора', 'світлодіодна нитка', 'rgb-стрічка', 'led стрічка', 'неонова led']):
+    if orig_cat == '101985757':
+        if 'нічник' in n or 'ночник' in n:
+            return '1200102253'
         return '1200112356'
-    if any(k in n for k in ['новорічн', 'ялинков']):
+    if any(k in n for k in ['гірлянда', 'водоспад штора', 'світлодіодна нитка', 'rgb-стрічка', 'led стрічка', 'неонова led']):
+        return '1200112356'
+    if any(k in n for k in ['новорічн', 'ялинков', 'різдвян']) and not any(k in n for k in ['таріл', 'страв', 'чашк', 'посуд', 'сервіз']):
         return '1200112311'
 
     # Тварини
@@ -818,6 +826,8 @@ def resolve_supplier_1200_category(name, vendor="", desc="", orig_cat=""):
         return '1200112154'
     if any(k in n for k in ['глюкометр', 'вимірювач рівня глюкози']):
         return '1200105653'
+    if any(k in n for k in ['хімічні грілк', 'грілки-устілки', 'foot warmers']):
+        return '1200121269'
     if any(k in n for k in ['устілки', 'стельки']):
         return '1200100321'
     if any(k in n for k in ['кушон', 'тональний крем', 'крем пудра', 'тональний засіб']):
@@ -832,17 +842,19 @@ def resolve_supplier_1200_category(name, vendor="", desc="", orig_cat=""):
         return '1200103352'
     if any(k in n for k in ['зволожувач', 'увлажнитель', 'ароматизатор повітря', 'аромодифузор']):
         return '1200104264'
-    if any(k in n for k in ['вентилятор', 'вентилятор настільний', 'портативний вентилятор']):
-        return '1200122255'
     if any(k in n for k in ['тепловентилятор', 'дуйка']):
         return '1200122667'
+    if any(k in n for k in ['вентилятор', 'вентилятор настільний', 'портативний вентилятор']):
+        return '1200122255'
     if any(k in n for k in ['обігрівач', 'нагрівач', 'конвектор', 'кварцовий нагрівач', 'інфрачервоний нагрівач', 'pure warmth', 'auto heater', 'air heater']):
         return '1200122668'
     if any(k in n for k in ['електропростирадл', 'електричне простирадло', 'простирадло електричне', 'electric blanket']):
         return '1200119352'
     if any(k in n for k in ['електроковдр', 'електрична ковдра', 'ковдра електрична']):
         return '1200119303'
-    if any(k in n for k in ['електрогрілк', 'електрична грілка', 'грілка електрична']):
+    if any(k in n for k in ['хімічні грілк', 'грілки-устілки', 'foot warmers']):
+        return '1200121269'
+    if any(k in n for k in ['електрогрілк', 'електрична грілка', 'грілка електрична', 'грілка для ніг', 'foot warmer']):
         return '1200119353'
     if any(k in n for k in ['електросушарка для білизни', 'електрична складана сушарка']):
         return '1200121271'
@@ -1587,7 +1599,7 @@ def resolve_supplier_3333_category(name, vendor="", desc="", orig_cat=""):
 
     # 1. Category 273: Коврики для кухни и ванной
     if clean_cat == '273':
-        if 'сервірувальн' in n or 'сервировочн' in n or 'під тарілк' in n or 'под тарелк' in n or 'christmas' in n or ('бамбук' in n and ('килим' in n or 'салфет' in n)):
+        if 'сервірувальн' in n or 'сервировочн' in n or 'під тарілк' in n or 'под тарелк' in n or 'christmas' in n or 'snowflake' in n or ('бамбук' in n and ('килим' in n or 'салфет' in n)):
             return '3333_v1' # 101149 Скатертини та серветки
         return '3333273' # 100878 Килимок
 
@@ -2776,6 +2788,12 @@ _SEASONAL_VIRTUAL_CATEGORIES = {
     '4444119361': 'Термобілизна жіноча',
     '4444112356': 'Світлодіодні гірлянди',
     '4444119353': 'Електрогрілки',
+    '1000121896': 'Карнавальні костюми',
+    '1111121896': 'Карнавальні костюми',
+    '2000121896': 'Карнавальні костюми',
+    '2000112310': 'Новорічні наклейки',
+    '3000112260': 'Ялинкові іграшки',
+    '1200121269': 'Туристичні грілки',
 }
 
 def resolve_seasonal_category_for_prefix(prefix, name, vendor="", desc="", orig_cat=""):
@@ -2811,14 +2829,23 @@ def resolve_seasonal_category_for_prefix(prefix, name, vendor="", desc="", orig_
         return f"{prefix}112311"
 
     # Ліхтарі / освітлення зі схованими гірляндами або різдвяним декором (1000: 152, 149; 1111: 1250, 1123; 2222: 207, 213, 214, 3)
-    if (prefix == "1000" and orig in ("152", "149", "169")) or (prefix == "1111" and orig in ("1250", "1123", "1124")) or (prefix == "2222" and orig in ("207", "213", "214", "3", "1")):
+    if (prefix == "1000" and orig in ("152", "149", "169", "348")) or (prefix == "1111" and orig in ("1250", "1123", "1124", "1165", "1172", "1200")) or (prefix == "2222" and orig in ("207", "213", "214", "215", "216", "771", "3", "1")):
         if "гірлянд" in n or "гирлянд" in n:
             return f"{prefix}112356"
         if any(k in n for k in ["різдвян", "новоріч", "сніговик", "санта"]):
-            return f"{prefix}112352" if ("вулич" in n or "садов" in n) else f"{prefix}112313"
+            return f"{prefix}112352" if ("вулич" in n or "садов" in n or "лазер" in n) else f"{prefix}112313"
+
+    # Карнавальні крила / обручі (1000: 306, 1111: 1315, 2000: 41964)
+    if (prefix == "1000" and orig == "306") or (prefix == "1111" and orig == "1315") or (prefix == "2000" and orig == "41964"):
+        if "карнавальн" in n:
+            return f"{prefix}121896"
 
     # 2000 (crm.yavshoke.ua) збірні новорічні категорії
     if prefix == "2000":
+        if orig == "28317" and any(k in n for k in ["christmas", "snowman", "новоріч", "різдв", "ялинк"]):
+            return "2000112310"
+        if orig == "40839" and any(k in n for k in ["новоріч", "різдв"]):
+            return "2000112352" if ("вулич" in n or "лазер" in n or "проектор" in n) else "2000112313"
         if orig == "28239":  # Игрушки на ёлку
             if "гірлянд" in n or "гирлянд" in n:
                 return "2000112356"
@@ -2850,11 +2877,12 @@ def resolve_seasonal_category_for_prefix(prefix, name, vendor="", desc="", orig_
         if orig == "42419" and "гілка" in n:
             return "2000112356"
 
-    # Обігрівачі (інфрачервоні vs тепловентилятори)
-    if (prefix == "1000" and orig == "85") or (prefix == "1111" and orig == "1097") or (prefix == "2222" and orig == "9"):
-        if any(k in n for k in ["інфрачерв", "инфракрас", "кварц", "карбон", "маслян", "керамічн"]):
-            return f"{prefix}122668"
-        return f"{prefix}122667"
+    # Обігрівачі (інфрачервоні vs тепловентилятори, включно з вентиляторами-обігрівачами 1000: 239, 1111: 1095, 2222: 5)
+    if (prefix == "1000" and orig in ("85", "239")) or (prefix == "1111" and orig in ("1097", "1095")) or (prefix == "2222" and orig in ("9", "5")):
+        if "обігрівач" in n or "обогревател" in n or "тепловентилятор" in n or orig in ("85", "1097", "9"):
+            if any(k in n for k in ["інфрачерв", "инфракрас", "кварц", "карбон", "маслян", "керамічн"]):
+                return f"{prefix}122668"
+            return f"{prefix}122667"
 
     return f"{prefix}{orig}"
 

@@ -181,7 +181,7 @@ class TestCategoryIntegrity(unittest.TestCase):
         mapping = load_eva_category_mapping()
 
         rules_1200 = {k: v for k, v in mapping.items() if str(k).startswith("1200") and k != "1200"}
-        self.assertEqual(len(rules_1200), 223, "Supplier 1200 must have 223 rules (48 base + 175 virtual)")
+        self.assertEqual(len(rules_1200), 224, "Supplier 1200 must have 224 rules (48 base + 176 virtual)")
 
         # Test refined virtual categories
         self.assertEqual(rules_1200["1200122857"]["eva_id"], "122857") # Тостери
@@ -1446,6 +1446,18 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(resolve_supplier_3333_category("Вінок хвойний різдвяний 50 см", orig_cat="293"), "3333112355")
         self.assertEqual(resolve_supplier_1300_category("Одноразові хімічні грілки для ніг (термостілки)", orig_cat="132413062"), "1300121269")
         self.assertEqual(resolve_supplier_kievopt_category("Каталітична грілка Voltronic HWP-CAT-70C", orig_cat="1410"), "kievopt_v121269")
+
+        # Second-pass EN/UA/RU fixes
+        from masterevaxml import resolve_supplier_1200_category, resolve_supplier_3000_category
+        self.assertEqual(resolve_supplier_1200_category("Підлоговий тепловентилятор Rainberg FH-313 2000W", orig_cat="30018536"), "1200122667")
+        self.assertEqual(resolve_supplier_1200_category("Хімічні грілки-устілки для ніг Foot Warmers", orig_cat="30017047"), "1200121269")
+        self.assertNotEqual(resolve_supplier_1200_category("Набір новорічних десертних тарілок Royal Grace RG3010", orig_cat="30018858"), "1200112311")
+        self.assertEqual(resolve_supplier_3000_category("Оксамитовий бант бордовий для декору ялинки Yiwu", vendor="Yiwu"), "3000112260")
+        self.assertEqual(resolve_supplier_3333_category("Килимок для сервірування столу Snowflake 38 см", orig_cat="273"), "3333_v1")
+        self.assertEqual(resolve_seasonal_category_for_prefix("2000", "Наклейки для декору поверхонь SANTI Snowman", orig_cat="28317"), "2000112310")
+        self.assertEqual(resolve_seasonal_category_for_prefix("1000", "Карнавальні крила феї з підсвіткою", orig_cat="306"), "1000121896")
+        self.assertEqual(mapping["3333324"]["eva_id"], "112110")
+        self.assertEqual(mapping["200017729"]["eva_id"], "105310")
 
 if __name__ == '__main__':
     unittest.main()
