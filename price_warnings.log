@@ -29,7 +29,7 @@
 [БЕЗ ФОТО] kievopt.com.ua offer=738333-05 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=867003-05 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1016176-10 — пропускаємо
-[БЕЗ ФОТО] kievopt.com.ua offer=1080623-12 — пропускаємо
+[БЕЗ ФОТО] kievopt.com.ua offer=1139800-11 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1080619-12 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1020864-13 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1020669-13 — пропускаємо
@@ -65,14 +65,10 @@
 [БЕЗ ФОТО] kievopt.com.ua offer=1120787-17 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=440589-01 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=871780-01 — пропускаємо
-[БЕЗ ФОТО] kievopt.com.ua offer=478625-01 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1140103-01 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=809248-01 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=809251-01 — пропускаємо
-[БЕЗ ФОТО] kievopt.com.ua offer=1086561-01 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1140104-01 — пропускаємо
-[БЕЗ ФОТО] kievopt.com.ua offer=1086562-01 — пропускаємо
-[БЕЗ ФОТО] kievopt.com.ua offer=213334-01 — пропускаємо
 [ПІДОЗРІЛА ЦІНА] i-posud.com.ua offer=8888_PL-17 price=8.59 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] i-posud.com.ua offer=8888_PL-18 price=7.44 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] i-posud.com.ua offer=8888_PL-19 price=6.87 UAH < 10.0 грн — пропускаємо
@@ -110,6 +106,7 @@
 [БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5251251 — пропускаємо
 [ПІДОЗРІЛА ЦІНА] crm.yavshoke.ua offer=2000_5313538 price=5.0 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] crm.yavshoke.ua offer=2000_1506867536 price=4.0 UAH < 10.0 грн — пропускаємо
+[ПІДОЗРІЛА ЦІНА] crm.yavshoke.ua offer=2000_4714090 price=5.0 UAH < 10.0 грн — пропускаємо
 [БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5278442 — пропускаємо
 [БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5334118 — пропускаємо
 [ПІДОЗРІЛА ЦІНА] crm.yavshoke.ua offer=2000_5314212 price=5.0 UAH < 10.0 грн — пропускаємо
@@ -134,6 +131,8 @@
 [БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5337013 — пропускаємо
 [БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5337005 — пропускаємо
 [БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5337006 — пропускаємо
+[БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5337016 — пропускаємо
+[БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5337014 — пропускаємо
 [БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5337015 — пропускаємо
 [ПІДОЗРІЛА ЦІНА] crm.yavshoke.ua offer=2000_5289972 price=9.0 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] crm.yavshoke.ua offer=2000_5289974 price=9.0 UAH < 10.0 грн — пропускаємо
@@ -142,6 +141,5 @@
 [ПІДОЗРІЛА ЦІНА] crm.yavshoke.ua offer=2000_4508298 price=7.0 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] crm.yavshoke.ua offer=2000_5314204 price=5.0 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] api.dropshipping.ua offer=3000_30635 price=7.0 UAH < 10.0 грн — пропускаємо
-[ПІДОЗРІЛА ЦІНА] api.dropshipping.ua offer=3000_206564 price=6.0 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] api.dropshipping.ua offer=3000_29837 price=8.0 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] api.dropshipping.ua offer=3000_678961 price=9.0 UAH < 10.0 грн — пропускаємо
