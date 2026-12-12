@@ -221,6 +221,24 @@ def main() -> int:
             false_positives.append(("non_massager_in_116273", oid, cid, name))
         if eid == "119658" and re.match(r"^кабель\s+usb\s+dc\b", nl):
             false_positives.append(("cable_in_powerbank", oid, cid, name))
+        if eid == "100173" and any(w in nl for w in ("oled", "lcd", "tft", "екран", "об'єктив", "cleaning kit")):
+            false_positives.append(("screen_cleaner_in_100173", oid, cid, name))
+        if eid == "105855" and any(w in nl for w in ("шланг для полив", "садовий шланг", "xhose", "x hose")):
+            false_positives.append(("garden_hose_in_105855", oid, cid, name))
+        if eid == "112110" and any(w in nl for w in ("автомат калашникова", "набір магнітів")):
+            false_positives.append(("weapon_or_magnet_in_112110", oid, cid, name))
+        if eid == "116261" and any(w in nl for w in ("відеоспостережен", "ip-камера", "ip камера", "wifi камера")) and "радіонян" not in nl:
+            false_positives.append(("cctv_in_116261", oid, cid, name))
+        if eid == "120712" and any(w in nl for w in ("настільна лампа", "гірлянда", "дверний дзвінок", "скарбничка", "ваги електронні", "щітка для видалення шерсті")):
+            false_positives.append(("powered_device_in_120712", oid, cid, name))
+        if eid == "115814" and any(w in nl for w in ("велотренажер", "віброплатформ")):
+            false_positives.append(("fitness_machine_in_115814", oid, cid, name))
+        if eid in ("100946", "100935") and "кухонна мийка" in nl:
+            false_positives.append(("kitchen_sink_in_glassware", oid, cid, name))
+        if eid == "119658" and ("tws" in nl or "bluetooth" in nl) and any(w in nl for w in ("навушники", "наушники", "гарнітура")):
+            false_positives.append(("tws_earbuds_in_119658", oid, cid, name))
+        if eid == "108205" and any(w in nl for w in ("морських свин", "для щурів", "для гризунів")) and "собак" not in nl:
+            false_positives.append(("rodent_harness_in_108205", oid, cid, name))
 
     # Every canonical 900* leaf must have >= 1 direct offer; every 910* ancestor must have 0 direct offers
     for cid in cats:

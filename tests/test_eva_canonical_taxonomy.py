@@ -1,6 +1,8 @@
 import csv
 import io
+import re
 import subprocess
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -321,6 +323,132 @@ class TestEvaCanonicalTaxonomy(unittest.TestCase):
         c_frozen = frozen_subset(cur_rows)
         self.assertEqual(len(c_frozen), 1398)
         self.assertEqual(c_frozen, h_frozen)
+
+    def test_tree_lock_stability_on_shuffled_csv(self):
+        base_locked = etax.load_eva_taxonomy()
+        base_unlocked = etax.load_eva_taxonomy(lock_path=False)
+        self.assertEqual(set(base_locked["leaves"].keys()), set(base_unlocked["leaves"].keys()))
+
+        with etax.DEFAULT_TAXONOMY_CSV.open("r", encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            fieldnames = reader.fieldnames
+            rows = list(reader)
+
+        # Group by eva_id preserving intra-group order for duplicate IDs, reverse group order
+        groups = []
+        by_eid = {}
+        for r in rows:
+            eid = (r.get("eva_id") or "").strip()
+            if eid not in by_eid:
+                by_eid[eid] = []
+                groups.append(by_eid[eid])
+            by_eid[eid].append(r)
+        shuffled_rows = [r for g in reversed(groups) for r in g]
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp_csv = Path(td) / "eva_categories_shuffled.csv"
+            with tmp_csv.open("w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=fieldnames)
+                w.writeheader()
+                w.writerows(shuffled_rows)
+
+            shuf_locked = etax.load_eva_taxonomy(tmp_csv)
+            shuf_unlocked = etax.load_eva_taxonomy(tmp_csv, lock_path=False)
+            self.assertEqual(shuf_locked["ancestors"], base_locked["ancestors"])
+            self.assertEqual(shuf_locked["leaves"], base_locked["leaves"])
+            self.assertEqual(shuf_unlocked["ancestors"], base_unlocked["ancestors"])
+            self.assertEqual(shuf_unlocked["leaves"], base_unlocked["leaves"])
+
+    def test_virtual_category_dicts_match_csv(self):
+        import masterevaxml
+
+        tax = etax.load_eva_taxonomy()
+        open_eids = set(tax["leaves"].keys())
+        with (ROOT / "docs" / "eva_category_mapping.csv").open("r", encoding="utf-8", newline="") as f:
+            csv_by_id = {r["cat_id"].strip(): r for r in csv.DictReader(f) if r.get("cat_id")}
+
+        emb_re = re.compile(
+            r"^(?:1100|1200|1300|1400|3000|3333|4444|5555|7777|8888|9999|kievopt_v)(\d{6})$"
+        )
+        vdicts = {
+            name: val
+            for name, val in vars(masterevaxml).items()
+            if re.fullmatch(r"_SUPPLIER_[A-Z0-9]+_VIRTUAL_CATEGORIES", name) and isinstance(val, dict)
+        }
+        self.assertGreaterEqual(len(vdicts), 10)
+        for dict_name, vmap in vdicts.items():
+            for key in vmap:
+                row = csv_by_id.get(key)
+                self.assertIsNotNone(row, f"{key} from {dict_name} missing in CSV")
+                self.assertIn(row["status"], ("MAPPED", "NO_EVA_CATEGORY"))
+                if row["status"] == "MAPPED":
+                    eid = row["eva_id"].strip()
+                    self.assertIn(eid, open_eids)
+                    self.assertNotEqual(eid, "106316")
+                    m = emb_re.match(key)
+                    if m and m.group(1) in open_eids:
+                        self.assertEqual(eid, m.group(1), f"{key} mismatch")
+
+    def test_stage3_regression_guards(self):
+        import masterevaxml
+
+        self.assertNotEqual(
+            masterevaxml.resolve_supplier_1200_category(
+                "Настільна лампа MINI X-7188 світлодіодна з механічним вимикачем на батарейках"
+            ),
+            "1200120712",
+        )
+        self.assertEqual(
+            masterevaxml.resolve_supplier_1200_category(
+                "Бездротові Bluetooth-навушники з дисплеєм TWS M10 з функцією PowerBank"
+            ),
+            "1200122717",
+        )
+        self.assertEqual(
+            masterevaxml.resolve_supplier_1300_category("Велотренажер механічний Q7 для схуднення"),
+            "1300122057",
+        )
+        self.assertEqual(
+            masterevaxml.resolve_supplier_1300_category("Віброплатформа для схуднення (S132)"),
+            "1300122060",
+        )
+
+        eva_map = {
+            "1100_v1": {"status": "MAPPED", "eva_id": "112112", "eva_name": "Таблички та наклейки"},
+            "kievopt_v105309": {"status": "MAPPED", "eva_id": "105309", "eva_name": "Набори для творчості"},
+            "3000108205": {"status": "MAPPED", "eva_id": "108205", "eva_name": "Шлейки для собак"},
+            "5555104053": {"status": "MAPPED", "eva_id": "104053", "eva_name": "Кошики для зберігання"},
+        }
+        fc = {}
+        cid = masterevaxml.resolve_eva_mixed_category_override(
+            "1100", "1100_v1", "Спрей зі снігом та трафарети 8шт", eva_map, fc
+        )
+        self.assertEqual(eva_map[cid]["eva_id"], "112307")
+
+        cid_3d = masterevaxml.resolve_eva_mixed_category_override(
+            "kievopt", "kievopt_v105309", "3D ручка з LED екраном AK0010, тип філаменту(пластик)-PLA", eva_map, fc
+        )
+        self.assertEqual(eva_map[cid_3d]["eva_id"], "117852")
+
+        cid_dogcat = masterevaxml.resolve_eva_mixed_category_override(
+            "3000", "3000108205", "Шлея для котів та дрібних порід собак WAUDOG", eva_map, fc
+        )
+        self.assertEqual(cid_dogcat, "3000108205")
+
+        cid_rodent = masterevaxml.resolve_eva_mixed_category_override(
+            "3000", "3000108205", "Шлея Dog Extreme для морських свинок", eva_map, fc
+        )
+        self.assertEqual(eva_map[cid_rodent]["status"], "NO_EVA_CATEGORY")
+
+        cid_basket = masterevaxml.resolve_eva_mixed_category_override(
+            "5555", "5555104053", "Кошик для іграшок Bambi M 1302", eva_map, fc
+        )
+        self.assertEqual(cid_basket, "5555104053")
+
+        cid_box = masterevaxml.resolve_eva_mixed_category_override(
+            "5555", "5555104053", "Ящик для зберігання іграшок Doloni", eva_map, fc
+        )
+        self.assertEqual(eva_map[cid_box]["eva_id"], "121863")
 
 
 if __name__ == "__main__":

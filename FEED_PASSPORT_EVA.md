@@ -137,8 +137,10 @@
    - Закрита категорія `106316 Жироспалювачі` виключена; дублікат `104080` закріплений на `'Художня література'`.
    - Усі не-EVA, немаплені та fallback `99999` товари не-заморожених постачальників карантиняться (не потрапляють у фід).
    - Точкові SKU-перевизначення задаються у `docs/eva_sku_overrides.json` (`<offer_id>: "<eva_id>" | "NO_EVA_CATEGORY"`).
+   - Детерміновані `910XXXXXX` ID предків та `900<eva_id>` листки зафіксовані у `docs/eva_tree_lock.json`, щоб перестановка або редагування рядків CSV не викликали зсуву ID.
    - При виявленні електричної техніки у посуді (`Rule 9`) заборонено спрацьовувати на маркування плит (`для електричної плити`), гібридні артикули з `W` наприкінці (напр. `HP-4-410W`) або `"сендвіч" дно`.
 3. **Обов'язковий чеклист верифікації перед публікацією:**
-   - `python -m unittest discover tests` (`100` тестів, вихід `0`).
+   - `python -m unittest discover tests` (`100+` тестів, вихід `0`).
    - `python scripts/eva_audit/audit_eva_xml_compliance.py` (`0` помилок, унікальні `<offer id>`, `frozen_csv_head_match=True`).
    - `python scripts/eva_audit/audit_dormant_csv.py --strict` (`Structural errors: 0`).
+   - `python scripts/eva_audit/check_eva_drift.py` (перевірка lockfile `docs/eva_tree_lock.json`, віртуальних словників, SKU overrides і заморожених рядків, вихід `0`).

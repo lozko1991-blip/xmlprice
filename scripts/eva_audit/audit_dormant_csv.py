@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import math
 import re
 import xml.etree.ElementTree as ET
@@ -84,9 +85,26 @@ def load_live_cat_ids(xml_path: Path) -> set[str]:
     return live
 
 
+def load_trace_cat_ids(trace_path: Path | None) -> set[str]:
+    if not trace_path or not trace_path.exists():
+        return set()
+    seen = set()
+    with trace_path.open("r", encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            for key in ("orig_cat_id", "layer1_cid", "layer3_cid", "final_xml_cid"):
+                val = str(rec.get(key) or "").strip()
+                if val:
+                    seen.add(val)
+    return seen
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--xml", type=Path, default=DEFAULT_XML)
+    ap.add_argument("--trace", type=Path, default=None)
     ap.add_argument("--limit", type=int, default=80)
     ap.add_argument("--strict", action="store_true")
     args = ap.parse_args()
@@ -116,6 +134,8 @@ def main():
         rows = list(csv.DictReader(f))
 
     live_cids = load_live_cat_ids(args.xml)
+    trace_cids = load_trace_cat_ids(args.trace)
+    active_cids = live_cids | trace_cids
 
     dormant_mapped = [
         r for r in rows
@@ -129,7 +149,7 @@ def main():
         if not is_frozen_row(r) and r["status"] == "MAPPED"
     ]
     dormant_all = [
-        r for r in all_non_frozen_mapped if r["cat_id"] not in live_cids
+        r for r in all_non_frozen_mapped if r["cat_id"] not in active_cids
     ]
 
     structural_errors = []
@@ -186,7 +206,8 @@ def main():
         if len(eids) > 1:
             consensus_conflicts.append((k, dict(eids), [(x["cat_id"], x["supplier"], x["eva_id"], x["eva_name"]) for x in grp]))
 
-    print(f"Total non-frozen MAPPED: {len(all_non_frozen_mapped)} | Dormant (not in XML): {len(dormant_all)}")
+    trace_info = f" (trace_active={len([r for r in all_non_frozen_mapped if r['cat_id'] in trace_cids])})" if args.trace else ""
+    print(f"Total non-frozen MAPPED: {len(all_non_frozen_mapped)} | Dormant (not in XML): {len(dormant_all)}{trace_info}")
     print(f"Structural errors: {len(structural_errors)}")
     for x in structural_errors[:25]:
         print("  STRUCT:", x)

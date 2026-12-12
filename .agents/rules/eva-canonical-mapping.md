@@ -14,9 +14,11 @@ description: Guardrails for EVA marketplace canonical category mapping and the 4
    - Leaves (`900<eva_id>`) come strictly from open rows of `docs/eva_categories.csv` (never unopened `106316`, `104080` stays `'Художня література'`).
    - Non-frozen offers in `NO_EVA_CATEGORY`, unmapped, or fallback `99999` categories are quarantined and must never leak into `Masterevanew.xml`.
    - Exact per-offer fixes go into `docs/eva_sku_overrides.json`.
+   - Canonical `910XXXXXX` ancestor IDs and `900<eva_id>` leaves are locked in `docs/eva_tree_lock.json`.
    - When adding cookware/electric guards in `eva_taxonomy.py` or `masterevaxml.py`, never match cookware stove compatibility (`"для електричної плити"`), SKU suffixes (`HP-4-410W`), `"сендвіч" дно`, or non-electric `<param>` compatibility flags as electric appliances.
 
 3. **Always run strict QA gates before pushing to `main`**:
    - `python -m unittest discover tests`
    - `python scripts/eva_audit/audit_eva_xml_compliance.py` (must exit `0`)
    - `python scripts/eva_audit/audit_dormant_csv.py --strict` (must exit `0`)
+   - `python scripts/eva_audit/check_eva_drift.py` (must exit `0`)
