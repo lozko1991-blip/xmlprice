@@ -1650,6 +1650,18 @@ class TestCategoryIntegrity(unittest.TestCase):
         self.assertEqual(mapping[cid_furd]['eva_id'], '106110')
         cid_dec = m.resolve_eva_mixed_category_override('', '1741', 'Прикраса декоративна YES! Fun композиція Подарунок на санках', mapping, final_cats)
         self.assertEqual(mapping[cid_dec]['eva_id'], '112313')
+        cid_jew = m.resolve_eva_mixed_category_override('7777', '7777112110', 'Підставка для прикрас "Хризантема"', mapping, final_cats)
+        self.assertEqual(mapping[cid_jew]['eva_id'], '112006')
+        self.assertEqual(m.resolve_eva_mixed_category_override('5555', '5555121900', 'Футболка бавовняна біла розмір L ROLY', mapping, final_cats), '5555_no_eva')
+        cid_tramp13 = m.resolve_eva_mixed_category_override('1300', '1300132412823', 'Батут дитячий (Batt-1122 RED)', mapping, final_cats)
+        self.assertEqual(mapping[cid_tramp13]['eva_id'], '122061')
+        cid_matt = m.resolve_eva_mixed_category_override('1300', '1300116273', 'Двомісний надувний матрац (NMN-208)', mapping, final_cats)
+        self.assertEqual(mapping[cid_matt]['eva_id'], '121883')
+        self.assertEqual(m.resolve_eva_mixed_category_override('1300', '1300116273', 'Надувна боксерська груша на підставці 160 см', mapping, final_cats), '1300_no_eva')
+        self.assertEqual(m.resolve_eva_mixed_category_override('1300', '1300122267', 'Набір ел. (5в1) (БАЗА+Шуруповерт, Гайковерт)', mapping, final_cats), '1300_no_eva')
+        self.assertEqual(m.resolve_eva_mixed_category_override('8888', '8888122875', 'Ваги-кантер Ardesto SC10GREEN', mapping, final_cats), '8888_no_eva')
+        cid_rcab = m.resolve_eva_mixed_category_override('1200', '1200119658', 'Кабель usb dc 12 v для роутера до повербанка', mapping, final_cats)
+        self.assertEqual(mapping[cid_rcab]['eva_id'], '122718')
 
 if __name__ == '__main__':
     unittest.main()

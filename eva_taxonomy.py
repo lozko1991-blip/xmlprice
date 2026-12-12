@@ -99,12 +99,24 @@ _RC_TOY_RE = re.compile(
 # Kitchen appliance detection inside cookware/tableware buckets
 _ELECTRIC_HINT_RE = re.compile(
     r"(?<!\w)(?:електрич\w*|електро\w*|электрич\w*|электро\w*|220\s*[вv]|"
-    r"\d{3,4}\s*(?:вт|w)|аерогриль\w*|аерофрит\w*|аэрогриль\w*|кавомашин\w*|кофемашин\w*|"
+    r"аерогриль\w*|аерофрит\w*|аэрогриль\w*|кавомашин\w*|кофемашин\w*|"
     r"кавовар\w*|кофевар\w*|кавомолк\w*|кофемолк\w*|блендер\w*|міксер\w*|миксер\w*|"
-    r"мультиварк\w*|вафельниц\w*|сендвіч\w*|бутерброд\w*|мультипекар\w*|млинниц\w*|"
-    r"тостер\w*|вакууматор\w*|мікрохвильов\w*|фритюрниц\w*|прес-гриль\w*)(?!\w)",
+    r"мультиварк\w*|вафельниц\w*|сендвічниц\w*|сендвічмейкер\w*|сендвичниц\w*|сендвичмейкер\w*|"
+    r"бутербродниц\w*|мультипекар\w*|млинниц\w*|"
+    r"тостер\w*|вакууматор\w*|мікрохвильов\w*|фритюрниц\w*|прес-гриль\w*)(?!\w)|"
+    r"(?<![\w-])\d{3,4}\s*(?:вт|ват\w*)(?!\w)|(?<![\w-])\d{3,4}\s+w(?!\w)",
     re.IGNORECASE,
 )
+
+_STOVE_COMPAT_RE = re.compile(
+    r"для\s+(?:всіх\s+видів\s+|газов\w*\s+(?:та|і)\s+|індукційн\w*\s+(?:та|і)\s+)?"
+    r"електрич\w*(?:\s+(?:та|і)\s+газов\w*)?(?:\s+плит\w*)?",
+    re.IGNORECASE,
+)
+
+
+def _strip_stove_compat(text: str) -> str:
+    return _STOVE_COMPAT_RE.sub(" ", text or "")
 
 
 def is_frozen_supplier(prefix: str = "", domain: str = "") -> bool:
@@ -289,7 +301,7 @@ def _route_electric_cookware(text: str) -> str:
         return "122806"
     if re.search(r"мультиварк", text, re.IGNORECASE):
         return "121555"
-    if re.search(r"(?:вафельниц|сендвіч|бутерброд|мультипекар|горішниц)", text, re.IGNORECASE):
+    if re.search(r"(?:вафельниц|сендвічниц|сендвічмейкер|сендвичниц|сендвичмейкер|бутербродниц|мультипекар|горішниц)", text, re.IGNORECASE):
         return "121553"
     if re.search(r"(?:прес-гриль|електрогриль|гриль\s+електр)", text, re.IGNORECASE):
         return "121552"
@@ -478,8 +490,9 @@ def apply_eva_semantic_policy(
 
     # 9. Electric kitchen appliances trapped inside non-electric cookware categories (title only)
     if eid in ("101008", "101094", "114002", "101013", "100933", "113857"):
-        if _ELECTRIC_HINT_RE.search(title):
-            return _route_electric_cookware(title)
+        cleaned_title = _strip_stove_compat(title)
+        if _ELECTRIC_HINT_RE.search(cleaned_title):
+            return _route_electric_cookware(cleaned_title)
 
     return eid
 

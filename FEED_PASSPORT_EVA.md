@@ -125,3 +125,20 @@
 | `ERR_CATEGORY_UNRESOLVED` | 🔴 Critical | `categoryId` товару відсутній у секції `<categories>` |
 | `ERR_PICTURE_EMPTY` | 🔴 Critical | Товар не має жодного валідного зображення |
 | `ERR_PARAM_INVALID` | 🟡 Warning | Порожній атрибут `name` або порожнє значення у `<param>` |
+
+---
+
+## 7. Канонічна таксономія EVA та ізоляція 4 заморожених складів
+
+1. **Заморожені склади (100% недоторканість):**
+   - Префікси/домени **`1000` (`dropt.in.ua`)**, **`1111` (`www.shkatulka.in.ua`)**, **`2222` (`opt-drop.com`)** та **`2000` (`crm.yavshoke.ua`)** ніколи не змінюються ані у `docs/eva_category_mapping.csv` (`1,398` рядків ідентичні `git HEAD`), ані у структурі категорій/оферів XML (`eva_taxonomy.is_frozen_supplier`, `resolve_eva_mixed_category_override`, `canonicalize_non_frozen_eva_feed`).
+2. **Канонічне дерево EVA для 12 не-заморожених постачальників ([eva_taxonomy.py](eva_taxonomy.py)):**
+   - Кінцеві листки формуються виключно з відкритих категорій `docs/eva_categories.csv` у форматі `900<eva_id>` (з точним `eva_id` та `eva_name`), а батьківська ієрархія — у форматі `910XXXXXX` (без атрибута `eva_id`).
+   - Закрита категорія `106316 Жироспалювачі` виключена; дублікат `104080` закріплений на `'Художня література'`.
+   - Усі не-EVA, немаплені та fallback `99999` товари не-заморожених постачальників карантиняться (не потрапляють у фід).
+   - Точкові SKU-перевизначення задаються у `docs/eva_sku_overrides.json` (`<offer_id>: "<eva_id>" | "NO_EVA_CATEGORY"`).
+   - При виявленні електричної техніки у посуді (`Rule 9`) заборонено спрацьовувати на маркування плит (`для електричної плити`), гібридні артикули з `W` наприкінці (напр. `HP-4-410W`) або `"сендвіч" дно`.
+3. **Обов'язковий чеклист верифікації перед публікацією:**
+   - `python -m unittest discover tests` (`100` тестів, вихід `0`).
+   - `python scripts/eva_audit/audit_eva_xml_compliance.py` (`0` помилок, унікальні `<offer id>`, `frozen_csv_head_match=True`).
+   - `python scripts/eva_audit/audit_dormant_csv.py --strict` (`Structural errors: 0`).

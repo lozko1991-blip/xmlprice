@@ -205,6 +205,22 @@ def main() -> int:
             false_positives.append(("non_travel_bag_in_107703", oid, cid, name))
         if eid == "106052" and any(w in nl for w in ("лежак", "видалення шерсті")):
             false_positives.append(("misbucket_in_106052", oid, cid, name))
+        if eid == "112110" and "підставка для прикрас" in nl:
+            false_positives.append(("jewelry_stand_in_figurines", oid, cid, name))
+        if eid == "121900" and "футболк" in nl and not any(w in nl for w in ("розмальов", "для розпису")):
+            false_positives.append(("tshirt_in_playcenter", oid, cid, name))
+        if eid == "122804" and "батут" in nl:
+            false_positives.append(("trampoline_in_roleplay", oid, cid, name))
+        if eid == "122267" and any(w in nl for w in ("шуруповерт", "гайковерт")):
+            false_positives.append(("powertool_in_vacuum", oid, cid, name))
+        if eid == "122875" and ("кантер" in nl or "hp-4-4" in nl or "для електрич" in nl):
+            false_positives.append(("non_electric_or_scale_in_122875", oid, cid, name))
+        if eid == "121553" and ('"сендвіч" дном' in nl or "сендвіч дном" in nl):
+            false_positives.append(("sandwich_bottom_pan_in_121553", oid, cid, name))
+        if eid == "116273" and any(w in nl for w in ("надувний матрац", "матрац надувний", "боксерська груша", "надувний човен")):
+            false_positives.append(("non_massager_in_116273", oid, cid, name))
+        if eid == "119658" and re.match(r"^кабель\s+usb\s+dc\b", nl):
+            false_positives.append(("cable_in_powerbank", oid, cid, name))
 
     # Every canonical 900* leaf must have >= 1 direct offer; every 910* ancestor must have 0 direct offers
     for cid in cats:

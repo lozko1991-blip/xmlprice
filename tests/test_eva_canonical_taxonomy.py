@@ -191,6 +191,25 @@ class TestEvaCanonicalTaxonomy(unittest.TestCase):
             etax.apply_eva_semantic_policy("101094", "Електрочайник скляний 1.8л 2000Вт"),
             "121458",
         )
+        # Stove compatibility phrasing, SKU suffix '410W', and sandwich bottom must NOT trigger electric appliance routing
+        self.assertEqual(
+            etax.apply_eva_semantic_policy(
+                "100933", "Чавунна сковорода з силіконовою ручкою Ø21 см для електричної та газової плити 0,5 л"
+            ),
+            "100933",
+        )
+        self.assertEqual(
+            etax.apply_eva_semantic_policy(
+                "100933", "Набір алюмінієвих сковорідок з товстим дном із 3 предметів MGC, білий HP-4-410W"
+            ),
+            "100933",
+        )
+        self.assertEqual(
+            etax.apply_eva_semantic_policy(
+                "100933", 'Сковорода Lacor н/ж з "сендвіч" дном d 36 cm, 6.5 cm (51636)'
+            ),
+            "100933",
+        )
 
     def test_canonicalize_non_frozen_eva_feed_preserves_frozen_and_quarantines(self):
         tax = etax.load_eva_taxonomy()
