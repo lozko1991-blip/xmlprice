@@ -1,0 +1,7 @@
+{
+  "_notes": "Exact SKU-level EVA leaf category overrides keyed by final XML offer id. Value may be a 6-digit eva_id or 'NO_EVA_CATEGORY'.",
+  "offers": {
+    "1100_129019": "NO_EVA_CATEGORY",
+    "1100_127297": "104257"
+  }
+}
