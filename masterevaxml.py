@@ -98,7 +98,7 @@ SOURCES = [
     ("5555", "",      "https://dwn.royaltoys.com.ua/my/export/v2/e6f6dcf6-2539-4a43-a285-32667169f0db.xml"),
     ("7777", "7777",  "https://posudograd.ua/dropship/19155/prom"),
     ("8888", "8888",  "https://i-posud.com.ua/assets/export/xml/prom_export_sklad.xml"),
-    ("9999", "9999",  "https://www.websklad.biz.ua/wp-content/uploads/randomize_prom_84230.xml"),
+    ("9999", "9999",  "https://www.websklad.biz.ua/wp-content/uploads/randomize_prom_84230_2026_09_25_07_02.xml"),
     ("1111", "1111",  "https://www.shkatulka.in.ua/content/export/cb28b41c71e755eab59d094a399ecfd8.xml"),
     ("1100", "1100",  "https://forus.com.ua/vugruzka/forus_opt_prom_stock.xml"),
     ("1200", "1200",  "https://aveon.net.ua/products_feed.xml?hash_tag=7b71fadcc4a12f03cf26a304da032fba&sales_notes=&product_ids=&label_ids=&exclude_fields=&html_description=0&yandex_cpa=&process_presence_sure=&languages=uk&group_ids="),
@@ -5757,6 +5757,7 @@ _EVA_PRODUCT_REROUTE_RULES = [
     ("122926", ["туристичний душ", "душ для кемпінгу"], [], "122925"),
     ("122926", ["самонадувний матрац"], [], "121261"),
     ("122310", ["вентилятор на шию", "міні вентилятор"], [], "122255"),
+    ("100877", ["електроковдр", "электроодіял", "електроодіял", "ковдра з підігрівом"], [], "119303"),
 ]
 
 
@@ -7102,7 +7103,7 @@ def process():
             cat_id   = f"{prefix}{orig_cat}" if prefix else orig_cat
             if prefix == '3000' and orig_cat in ('836', '3732', '9614', '2320', '32825'):
                 cat_id = resolve_supplier_3000_category(get_name(offer), offer.findtext('vendor') or '', '', orig_cat)
-            elif prefix == '9999' and orig_cat == '99999':
+            elif prefix == '9999' and orig_cat in ('99999', '922025299', '1124413100', '1599032772', '3298115416', '4235805818', '3915786201', '3925347513', '2455880213'):
                 cat_id = resolve_supplier_9999_category(get_name(offer), offer.findtext('vendor') or '', '')
             elif prefix == '1200':
                 cat_id = resolve_supplier_1200_category(get_name(offer), offer.findtext('vendor') or '', '', orig_cat)
@@ -7302,7 +7303,7 @@ def process():
                 cat_id   = f"{prefix}{orig_cat}" if prefix else orig_cat
                 if prefix == '3000' and orig_cat in ('836', '3732', '9614', '2320', '32825'):
                     cat_id = resolve_supplier_3000_category(name_ua, vendor, desc, orig_cat)
-                elif prefix == '9999' and orig_cat == '99999':
+                elif prefix == '9999' and orig_cat in ('99999', '922025299', '1124413100', '1599032772', '3298115416', '4235805818', '3915786201', '3925347513', '2455880213'):
                     cat_id = resolve_supplier_9999_category(name_ua, vendor, desc)
                 elif prefix == '1200':
                     cat_id = resolve_supplier_1200_category(name_ua, vendor, desc, orig_cat)
