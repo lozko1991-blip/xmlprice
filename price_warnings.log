@@ -17,17 +17,6 @@
 [БЕЗ ФОТО] opt-drop.com offer=2222_108443 — пропускаємо
 [БЕЗ ФОТО] opt-drop.com offer=2222_108444 — пропускаємо
 [БЕЗ ФОТО] opt-drop.com offer=2222_109157 — пропускаємо
-[НЕМОЖЛИВО РОЗПАРСИТИ] feed.lugi.com.ua offer=3333_SJ-0029-1 raw='0'
-[НЕМОЖЛИВО РОЗПАРСИТИ] feed.lugi.com.ua offer=3333_SJ-0029-2 raw='0'
-[НЕМОЖЛИВО РОЗПАРСИТИ] feed.lugi.com.ua offer=3333_LC-710 raw='0'
-[НЕМОЖЛИВО РОЗПАРСИТИ] feed.lugi.com.ua offer=3333_LT-3PCS-11 raw='0'
-[НЕМОЖЛИВО РОЗПАРСИТИ] feed.lugi.com.ua offer=3333_LT-3PCS-13 raw='0'
-[НЕМОЖЛИВО РОЗПАРСИТИ] feed.lugi.com.ua offer=3333_LT-3PCS-15 raw='0'
-[НЕМОЖЛИВО РОЗПАРСИТИ] feed.lugi.com.ua offer=3333_ML-77A-11 raw='0'
-[НЕМОЖЛИВО РОЗПАРСИТИ] feed.lugi.com.ua offer=3333_ML-77A-13 raw='0'
-[НЕМОЖЛИВО РОЗПАРСИТИ] feed.lugi.com.ua offer=3333_HNG-112-11 raw='0'
-[НЕМОЖЛИВО РОЗПАРСИТИ] feed.lugi.com.ua offer=3333_HNG-112-13 raw='0'
-[НЕМОЖЛИВО РОЗПАРСИТИ] feed.lugi.com.ua offer=3333_HNG-112-15 raw='0'
 [НЕМОЖЛИВО РОЗПАРСИТИ] feed.lugi.com.ua offer=3333_28124203 raw='0'
 [БЕЗ ФОТО] kievopt.com.ua offer=297825-05 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=288375-05 — пропускаємо
@@ -172,5 +161,6 @@
 [БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5341450 — пропускаємо
 [ПІДОЗРІЛА ЦІНА] crm.yavshoke.ua offer=2000_5314204 price=5.0 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] api.dropshipping.ua offer=3000_30635 price=7.0 UAH < 10.0 грн — пропускаємо
+[ПІДОЗРІЛА ЦІНА] api.dropshipping.ua offer=3000_206564 price=6.0 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] api.dropshipping.ua offer=3000_29837 price=8.0 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] api.dropshipping.ua offer=3000_678961 price=9.0 UAH < 10.0 грн — пропускаємо
