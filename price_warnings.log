@@ -156,6 +156,7 @@
 [ПІДОЗРІЛА ЦІНА] crm.yavshoke.ua offer=2000_5267701 price=9.0 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] crm.yavshoke.ua offer=2000_4508298 price=7.0 UAH < 10.0 грн — пропускаємо
 [БЕЗ ФОТО] crm.yavshoke.ua offer=2000_1550839520 — пропускаємо
+[БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5176455 — пропускаємо
 [БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5341459 — пропускаємо
 [БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5341450 — пропускаємо
 [ПІДОЗРІЛА ЦІНА] crm.yavshoke.ua offer=2000_5314204 price=5.0 UAH < 10.0 грн — пропускаємо
