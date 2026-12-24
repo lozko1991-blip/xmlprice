@@ -37,7 +37,6 @@
 [БЕЗ ФОТО] kievopt.com.ua offer=1021090-13 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1021302-13 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1021304-13 — пропускаємо
-[БЕЗ ФОТО] kievopt.com.ua offer=1021306-13 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1020361-13 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1021298-13 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1020133-13 — пропускаємо
@@ -68,6 +67,8 @@
 [БЕЗ ФОТО] kievopt.com.ua offer=478625-01 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=809248-01 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=809251-01 — пропускаємо
+[БЕЗ ФОТО] kievopt.com.ua offer=1148106-01 — пропускаємо
+[БЕЗ ФОТО] kievopt.com.ua offer=1148107-01 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1144354-01 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1144356-01 — пропускаємо
 [БЕЗ ФОТО] kievopt.com.ua offer=1144355-01 — пропускаємо
@@ -138,5 +139,6 @@
 [БЕЗ ФОТО] crm.yavshoke.ua offer=2000_5341450 — пропускаємо
 [ПІДОЗРІЛА ЦІНА] crm.yavshoke.ua offer=2000_5314204 price=5.0 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] api.dropshipping.ua offer=3000_30635 price=7.0 UAH < 10.0 грн — пропускаємо
+[ПІДОЗРІЛА ЦІНА] api.dropshipping.ua offer=3000_206564 price=6.0 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] api.dropshipping.ua offer=3000_29837 price=8.0 UAH < 10.0 грн — пропускаємо
 [ПІДОЗРІЛА ЦІНА] api.dropshipping.ua offer=3000_678961 price=9.0 UAH < 10.0 грн — пропускаємо
