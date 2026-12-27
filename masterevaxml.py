@@ -113,6 +113,19 @@ OLD_PRICE_MULT      = 1.25     # old_price = price × 1.25 для всіх
 MIN_PRICE_THRESHOLD = 199      # мінімальна ціна в грн
 MIN_OFFERS_PER_CATEGORY = 3   # категорії з ≤ N прямих товарів видаляються (якщо не батьківські)
 
+# Постачальники, для яких тимчасово примусово виставляється available="false" та stock_quantity="0"
+# (щоб зняти товари з наявності на EVA без видалення карток; для повернення достатньо прибрати домен зі списку).
+FORCE_ZERO_STOCK_SUPPLIERS = frozenset({
+    "dropom.com.ua",
+})
+
+
+def resolve_offer_availability_and_stock(domain: str, qty: int) -> tuple[str, str]:
+    """Повертає (available_attr, stock_quantity_text) для офера з урахуванням FORCE_ZERO_STOCK_SUPPLIERS."""
+    if (domain or "").strip().lower() in FORCE_ZERO_STOCK_SUPPLIERS:
+        return "false", "0"
+    return "true", str(min(qty, 9999))
+
 _SUPPLIER_3000_VIRTUAL_CATEGORIES = {
     '3000101230': 'Ляльки та пупси',
     '3000101241': 'Підгузки дитячі',
@@ -7360,14 +7373,15 @@ def process():
                 # -- Збірка XML елемента товару --
                 # Порядок тегів відповідає прикладу з документації EVA
                 # https://sellersupport.eva.ua/article/pidhotovka-prays-listu-xml
-                new_off = ET.Element("offer", id=offer_id, available="true")
+                offer_avail, offer_stock = resolve_offer_availability_and_stock(domain, qty)
+                new_off = ET.Element("offer", id=offer_id, available=offer_avail)
                 raw_group = offer.get("group_id")
                 if raw_group:
                     new_off.set("group_id", f"{id_prefix}_{raw_group}" if id_prefix else raw_group)
 
                 ET.SubElement(new_off, "price").text          = str(price)
                 ET.SubElement(new_off, "price_old").text      = str(old_price)
-                ET.SubElement(new_off, "stock_quantity").text = str(min(qty, 9999))
+                ET.SubElement(new_off, "stock_quantity").text = offer_stock
                 ET.SubElement(new_off, "currencyId").text     = "UAH"
                 ET.SubElement(new_off, "categoryId").text     = cat_id
 

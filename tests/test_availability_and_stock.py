@@ -6,6 +6,8 @@ from masterevaxml import (
     DEFAULT_QTY,
     build_dropt_catalog,
     load_eva_category_mapping,
+    FORCE_ZERO_STOCK_SUPPLIERS,
+    resolve_offer_availability_and_stock,
 )
 
 
@@ -82,6 +84,22 @@ class TestAvailabilityAndStock(unittest.TestCase):
         mapping = load_eva_category_mapping()
         self.assertEqual(mapping["5555263"]["status"], "NO_EVA_CATEGORY")
         self.assertIn(mapping["5555263"]["eva_id"], ("", "NO_EVA_CATEGORY"))
+
+    def test_force_zero_stock_suppliers_only_affects_dropom(self):
+        """Temporary zero-stock override must apply strictly to dropom.com.ua."""
+        self.assertEqual(FORCE_ZERO_STOCK_SUPPLIERS, frozenset({"dropom.com.ua"}))
+        self.assertEqual(resolve_offer_availability_and_stock("dropom.com.ua", 15), ("false", "0"))
+        self.assertEqual(resolve_offer_availability_and_stock("DROPOM.COM.UA", 1), ("false", "0"))
+        for other in (
+            "dropt.in.ua",
+            "opt-drop.com",
+            "crm.yavshoke.ua",
+            "www.shkatulka.in.ua",
+            "aveon.net.ua",
+            "sonechko233.com.ua",
+            "www.websklad.biz.ua",
+        ):
+            self.assertEqual(resolve_offer_availability_and_stock(other, 15), ("true", "15"))
 
 
 if __name__ == "__main__":
