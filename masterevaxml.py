@@ -113,6 +113,12 @@ OLD_PRICE_MULT      = 1.25     # old_price = price × 1.25 для всіх
 MIN_PRICE_THRESHOLD = 199      # мінімальна ціна в грн
 MIN_OFFERS_PER_CATEGORY = 3   # категорії з ≤ N прямих товарів видаляються (якщо не батьківські)
 
+# Глобальний перемикач паузи продажів:
+#   True  — УСІ товари ВСІХ складів вивантажуються з available="false" та stock_quantity="0"
+#   False — звичайний режим (діє лише список FORCE_ZERO_STOCK_SUPPLIERS нижче)
+# Щоб увімкнути наявність назад, змініть True на False і збережіть (commit) у GitHub.
+FORCE_ZERO_STOCK_ALL = True
+
 # Постачальники, для яких тимчасово примусово виставляється available="false" та stock_quantity="0"
 # (щоб зняти товари з наявності на EVA без видалення карток; для повернення достатньо прибрати домен зі списку).
 FORCE_ZERO_STOCK_SUPPLIERS = frozenset({
@@ -121,8 +127,8 @@ FORCE_ZERO_STOCK_SUPPLIERS = frozenset({
 
 
 def resolve_offer_availability_and_stock(domain: str, qty: int) -> tuple[str, str]:
-    """Повертає (available_attr, stock_quantity_text) для офера з урахуванням FORCE_ZERO_STOCK_SUPPLIERS."""
-    if (domain or "").strip().lower() in FORCE_ZERO_STOCK_SUPPLIERS:
+    """Повертає (available_attr, stock_quantity_text) з урахуванням FORCE_ZERO_STOCK_ALL та FORCE_ZERO_STOCK_SUPPLIERS."""
+    if FORCE_ZERO_STOCK_ALL or (domain or "").strip().lower() in FORCE_ZERO_STOCK_SUPPLIERS:
         return "false", "0"
     return "true", str(min(qty, 9999))
 

@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 import lxml.etree as ET
 from masterevaxml import (
     get_availability,
@@ -85,21 +86,27 @@ class TestAvailabilityAndStock(unittest.TestCase):
         self.assertEqual(mapping["5555263"]["status"], "NO_EVA_CATEGORY")
         self.assertIn(mapping["5555263"]["eva_id"], ("", "NO_EVA_CATEGORY"))
 
-    def test_force_zero_stock_suppliers_only_affects_dropom(self):
-        """Temporary zero-stock override must apply strictly to dropom.com.ua."""
+    def test_force_zero_stock_all_and_suppliers(self):
+        """Global switch sets all suppliers out-of-stock; when False, only FORCE_ZERO_STOCK_SUPPLIERS is zeroed."""
         self.assertEqual(FORCE_ZERO_STOCK_SUPPLIERS, frozenset({"dropom.com.ua"}))
-        self.assertEqual(resolve_offer_availability_and_stock("dropom.com.ua", 15), ("false", "0"))
-        self.assertEqual(resolve_offer_availability_and_stock("DROPOM.COM.UA", 1), ("false", "0"))
-        for other in (
+        suppliers = (
             "dropt.in.ua",
             "opt-drop.com",
             "crm.yavshoke.ua",
             "www.shkatulka.in.ua",
+            "dropom.com.ua",
             "aveon.net.ua",
-            "sonechko233.com.ua",
             "www.websklad.biz.ua",
-        ):
-            self.assertEqual(resolve_offer_availability_and_stock(other, 15), ("true", "15"))
+        )
+        with patch("masterevaxml.FORCE_ZERO_STOCK_ALL", True):
+            for sup in suppliers:
+                self.assertEqual(resolve_offer_availability_and_stock(sup, 15), ("false", "0"))
+
+        with patch("masterevaxml.FORCE_ZERO_STOCK_ALL", False):
+            self.assertEqual(resolve_offer_availability_and_stock("dropom.com.ua", 15), ("false", "0"))
+            self.assertEqual(resolve_offer_availability_and_stock("DROPOM.COM.UA", 1), ("false", "0"))
+            for other in (s for s in suppliers if s != "dropom.com.ua"):
+                self.assertEqual(resolve_offer_availability_and_stock(other, 15), ("true", "15"))
 
 
 if __name__ == "__main__":
